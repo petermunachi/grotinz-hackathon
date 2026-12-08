@@ -1,0 +1,6 @@
+.root-portal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  @apply z-40;
+}

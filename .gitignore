@@ -1,0 +1,42 @@
+node_modules/
+.pnpm-store/
+.turbo/
+dist/
+build/
+.next/
+*.log
+.env
+.env.local
+.env.*.local
+.DS_Store
+coverage/
+artifacts/
+cache/
+packages/stpm-contracts/platform/artifacts/
+packages/stpm-contracts/platform/cache/
+packages/stpm-contracts/platform/typechain-types/
+
+# Env / secrets (all variants)
+.env.*
+!.env.example
+!.env.template
+!**/.env.example
+!**/.env.template
+**/private.export
+**/*.pem
+**/*credentials*.json
+**/.checker-wallets.json
+**/.env.checker-*
+**/.demo-*-market.json
+packages/stpm-contracts/platform/.demo-*.json
+
+# Local IDE / tooling noise
+.vscode/
+.idea/
+**/.watchman-cookie*
+**/.turbo/
+*.tsbuildinfo
+
+# Contracts local deploy artifacts with env-ish backups
+**/.env.bak*
+packages/stpm-contracts/platform/.deploy-*.json

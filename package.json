@@ -1,0 +1,47 @@
+{
+  "name": "grotinz-hackathon",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "dev:stack": "docker compose -f infra/docker-compose.yml up -d",
+    "dev:relayer": "docker compose -f infra/openzeppelin-relayer/docker-compose.yml up -d --build",
+    "dev:relayer:logs": "docker compose -f infra/openzeppelin-relayer/docker-compose.yml logs -f oz-relayer",
+    "dev:relayer:down": "docker compose -f infra/openzeppelin-relayer/docker-compose.yml down",
+    "dev:relayer:sync": "infra/openzeppelin-relayer/sync-whitelist.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "prettier": "^3.3.3",
+    "turbo": "^2.3.0",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=22.14.0",
+    "pnpm": ">=9"
+  },
+  "pnpm": {
+    "overrides": {
+      "ox": "0.14.67",
+      "@types/react": "18.3.23",
+      "@walletconnect/core": "2.26.0",
+      "@walletconnect/sign-client": "2.26.0",
+      "@walletconnect/types": "2.26.0",
+      "@walletconnect/utils": "2.26.0",
+      "@walletconnect/universal-provider": "2.26.0"
+    },
+    "packageExtensions": {
+      "@graphql-tools/graphql-tag-pluck": {
+        "dependencies": {
+          "@babel/core": "^7.20.0",
+          "@babel/traverse": "^7.20.0"
+        }
+      }
+    }
+  }
+}

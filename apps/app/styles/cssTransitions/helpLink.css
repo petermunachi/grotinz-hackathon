@@ -1,0 +1,46 @@
+/* Accordion effect */
+.help-link-enter {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.help-link-enter-active {
+  transition: all 200ms ease-out;
+  transform: translateY(0);
+  opacity: 100%;
+}
+
+.help-link-exit {
+  transform: translateY(0);
+  opacity: 100%;
+}
+
+.help-link-exit-active {
+  transition: all 200ms ease-out;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+@media only screen and (max-width: 767.9px) {
+  .help-link-enter {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  .help-link-enter-active {
+    transition: all 200ms ease-out;
+    transform: translateY(0);
+    opacity: 100%;
+  }
+
+  .help-link-exit {
+    transform: translateY(0);
+    opacity: 100%;
+  }
+
+  .help-link-exit-active {
+    transition: all 200ms ease-out;
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}

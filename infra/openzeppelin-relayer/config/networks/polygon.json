@@ -1,0 +1,25 @@
+{
+  "networks": [
+    {
+      "type": "evm",
+      "network": "polygon",
+      "chain_id": 137,
+      "symbol": "POL",
+      "is_testnet": false,
+      "average_blocktime_ms": 2100,
+      "required_confirmations": 1,
+      "features": [
+        "eip1559"
+      ],
+      "explorer_urls": [
+        "https://api.polygonscan.com/api",
+        "https://polygonscan.com"
+      ],
+      "rpc_urls": [
+        "https://polygon-bor-rpc.publicnode.com",
+        "https://polygon.drpc.org",
+        "https://1rpc.io/matic"
+      ]
+    }
+  ]
+}

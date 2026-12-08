@@ -1,0 +1,113 @@
+scalar BigDecimal
+scalar BigInt
+scalar Bytes
+type ProfileSubmission @entity(immutable: false) {
+  id: ID! # Format: {userAddress}-{ipfsHash}
+  user: String! # User address (lowercase hex)
+  ipfsHash: String!
+  status: String! # PENDING, APPROVED, or REJECTED
+  submittedAt: BigInt!
+  submittedAtBlock: BigInt!
+  submittedTransaction: Bytes!
+  reviewedAt: BigInt
+  reviewedAtBlock: BigInt
+  reviewedTransaction: Bytes
+  reviewedBy: Bytes
+  rejectionReason: String
+}
+
+
+type User @entity(immutable: false) {
+  id: ID! # User address (lowercase)
+  address: Bytes!
+  currentProfileHash: String
+  currentProfileApprovedAt: BigInt
+  currentProfileApprovedAtBlock: BigInt
+  hasApprovedProfile: Boolean!
+  
+  # Statistics
+  totalSubmissions: Int!
+  pendingSubmissions: Int!
+  approvedSubmissions: Int!
+  rejectedSubmissions: Int!
+  
+  # Timestamps
+  firstSubmissionAt: BigInt
+  lastSubmissionAt: BigInt
+  
+  # Metadata
+  createdAt: BigInt!
+  createdAtBlock: BigInt!
+  updatedAt: BigInt!
+}
+
+type Reviewer @entity(immutable: false) {
+  id: ID! # Reviewer address (lowercase)
+  address: Bytes!
+  
+  # Statistics
+  totalReviews: Int!
+  totalApprovals: Int!
+  totalRejections: Int!
+  
+  # Timestamps
+  firstReviewAt: BigInt
+  lastReviewAt: BigInt
+  
+  # Metadata
+  createdAt: BigInt!
+  createdAtBlock: BigInt!
+  updatedAt: BigInt!
+}
+
+type GlobalStats @entity(immutable: false) {
+  id: ID! # Always "global"
+  
+  # Counts
+  totalUsers: Int!
+  totalSubmissions: Int!
+  totalPendingSubmissions: Int!
+  totalApprovedProfiles: Int!
+  totalRejectedSubmissions: Int!
+  totalReviewers: Int!
+  
+  # Latest activity
+  lastSubmissionAt: BigInt
+  lastReviewAt: BigInt
+  
+  # Metadata
+  updatedAt: BigInt!
+  updatedAtBlock: BigInt!
+}
+
+type ProfileSubmittedEvent @entity(immutable: true) {
+  id: ID! # Transaction hash + log index
+  user: Bytes!
+  ipfsHash: String!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}
+
+type ProfileReviewedEvent @entity(immutable: true) {
+  id: ID! # Transaction hash + log index
+  user: Bytes!
+  ipfsHash: String!
+  status: String! # APPROVED or REJECTED
+  reviewer: Bytes!
+  rejectionReason: String
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}
+
+type CurrentProfileUpdatedEvent @entity(immutable: true) {
+  id: ID! # Transaction hash + log index
+  user: Bytes!
+  oldHash: String!
+  newHash: String!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}
+

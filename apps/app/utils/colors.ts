@@ -1,0 +1,18 @@
+export const colors = [
+  "Green",
+  "Red",
+  "Yellow",
+  "Blue",
+  "Orange",
+  "Purple",
+  "Cyan",
+  "Magenta",
+  "Lime",
+  "Pink",
+  "Teal",
+  "Lavender",
+  "Brown",
+  "Beige",
+  "Maroon",
+  "Mint",
+];

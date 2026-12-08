@@ -1,0 +1,12 @@
+.git
+.gitmodules
+**/.git
+.understand-anything
+.vscode
+.cursor
+.ai
+**/.turbo
+**/.next
+**/node_modules
+apps/app/build
+apps/cricket-resolver/dist

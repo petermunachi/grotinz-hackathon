@@ -1,0 +1,21 @@
+---
+description: Grotinz hackathon monorepo core — pnpm, turbo
+alwaysApply: true
+---
+
+# Grotinz monorepo core
+
+Read `AGENTS.md` at repo root for full context.
+
+## Tooling
+
+- pnpm + Turborepo from repo root; Node 22.18.0.
+- `pnpm contracts:build` before app builds when contracts/subgraph changed.
+- Filter: `pnpm --filter <package-name> <script>`.
+
+## Scope
+
+- Minimal diffs; match existing patterns.
+- Do not commit unless the user asks.
+- Docker builds use monorepo root context + `infra/docker/*.Dockerfile`.
+- Never commit secrets (`.env`, private keys, Concordium `private.export`).

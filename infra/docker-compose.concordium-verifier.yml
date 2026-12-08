@@ -1,0 +1,22 @@
+# Local Concordium Credential Verification Service (testnet).
+# Run from repo root — see infra/concordium-verifier/README.md.
+services:
+  concordium-verifier:
+    image: concordium/credential-verification-service:0.1.0
+    platform: linux/amd64
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+    environment:
+      CREDENTIAL_VERIFICATION_SERVICE_NODE_GRPC_ENDPOINT: "https://grpc.testnet.concordium.com:20000"
+      CREDENTIAL_VERIFICATION_SERVICE_API_ADDRESS: "0.0.0.0:8000"
+      CREDENTIAL_VERIFICATION_SERVICE_MONITORING_ADDRESS: "0.0.0.0:8001"
+      CREDENTIAL_VERIFICATION_SERVICE_ACCOUNT: "/keys/private.export"
+      # Defaults are far too aggressive for Docker Desktop + amd64 emulation on Apple Silicon
+      # (grpc node timeout defaults to 1000ms → frequent "Timeout expired" on anchors).
+      CREDENTIAL_VERIFICATION_GRPC_NODE_REQUEST_TIMEOUT: "60000"
+      CREDENTIAL_VERIFICATION_SERVICE_REQUEST_TIMEOUT: "90000"
+      CREDENTIAL_VERIFICATION_SERVICE_TRANSACTION_EXPIRY: "120"
+      CREDENTIAL_VERIFICATION_SERVICE_LOG_LEVEL: "info"
+    volumes:
+      - ./concordium-verifier/keys/private.export:/keys/private.export:ro

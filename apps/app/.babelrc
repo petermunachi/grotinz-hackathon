@@ -1,0 +1,17 @@
+{
+  "presets": [
+    [
+      "next/babel",
+      {
+        "preset-env": {
+          "useBuiltIns": "entry", //tells the preset to look for browserslist config source
+          "corejs": "3.26"
+        }
+      }
+    ]
+  ],
+  "plugins": [
+    "@lingui/babel-plugin-lingui-macro",
+    ["styled-components", { "ssr": true, "displayName": true }]
+  ]
+}

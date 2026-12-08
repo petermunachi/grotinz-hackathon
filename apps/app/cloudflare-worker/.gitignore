@@ -1,0 +1,9 @@
+# Cloudflare Worker
+.wrangler/
+node_modules/
+*.log
+.DS_Store
+
+# Environment variables for local development
+.dev.vars
+

@@ -1,0 +1,29 @@
+---
+description: Hardhat contracts and subgraph in @stpm/contracts
+globs: packages/stpm-contracts/**/*
+alwaysApply: false
+---
+
+# @stpm/contracts
+
+Package path: `packages/stpm-contracts/platform`.
+
+## Commands
+
+```bash
+pnpm --filter @stpm/contracts build    # compile + graph:codegen
+pnpm --filter @stpm/contracts test
+```
+
+## Outputs
+
+- `artifacts/`, `lib/generated/` (Typechain)
+- `subgraph/generated/` (Graph codegen)
+
+Downstream apps import `@stpm/contracts`. After ABI/schema changes, rebuild contracts then rebuild consuming apps.
+
+## Deploy
+
+Network scripts under `scripts/` (e.g. `contracts:deploy:baseMainnet`). Subgraph deploy via Goldsky/graph CLI — see package.json scripts.
+
+Do not hand-edit generated Typechain or subgraph schema files.

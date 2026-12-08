@@ -1,0 +1,23 @@
+# Pin nixpkgs so Coolify/Nixpacks installs Node 22.18.0 (matches .nvmrc + package.json engines).
+# Default Nixpacks archive ships nodejs_22 = 22.14.0, which fails yarn --frozen-lockfile.
+# See: https://nixpacks.com/docs/providers/node
+[phases.setup]
+nixpkgsArchive = "7cabba65e5b437dcb1d559311737c1264bd3255d"
+nixPkgs = ["nodejs_22", "yarn-1_x", "openssl", "python3", "gcc"]
+aptPkgs = ["curl", "wget", "python3", "build-essential"]
+
+# .yarnrc sets ignore-optional true (local dev); exclude it via .dockerignore so Sentry/Next
+# get platform optional deps (@rollup/rollup-linux-x64-gnu, @next/swc-linux-x64-gnu).
+[phases.install]
+cmds = ["yarn install --frozen-lockfile --ignore-scripts"]
+
+[phases.build]
+cmds = ["yarn build", "test -f build/BUILD_ID"]
+
+[variables]
+HUSKY = "0"
+HOSTNAME = "0.0.0.0"
+PORT = "3002"
+
+[start]
+cmd = "yarn start"
