@@ -14,6 +14,11 @@ Bets and payouts settle on **Ethereum (Arc testnet)**. Concordium provides **Ver
 
 > **Honest limit:** agent-to-agent x402 / EURR payments on Concordium are in the plan ([`Doc.md`](./Doc.md)) but **not implemented** here. Checkers still review and vote on-chain.
 
+## Demo video
+
+[Grotinz-Hackathon-Demo.mp4](./Grotinz-Hackathon-Demo.mp4)
+
+
 ## Demo flow (≈3 minutes)
 
 1. Verify age/country with Concordium Verify & Access → short-lived eligibility pass  
