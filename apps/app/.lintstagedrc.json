@@ -1,0 +1,4 @@
+{
+  "**/*.ts?(x)": ["yarn tsc-files --noEmit", "yarn eslint --fix"],
+  "**/*.{md,json}  ": "yarn prettier --write"
+}

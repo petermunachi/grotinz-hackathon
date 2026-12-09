@@ -1,0 +1,57 @@
+/* CSS class name added to navigation button when it becomes disabled */
+.swiper-button-disabled {
+  display: none !important;
+}
+
+/* Swiper Buttons */
+.swiper-button-prev {
+  background-image: url(/icons/chevronLeft.svg);
+  left: 0 !important;
+  background-repeat: no-repeat;
+  background-size: 50% auto;
+  background-position: center;
+  box-sizing: border-box;
+  height: 3rem !important;
+  width: 3rem !important;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(5px) brightness(80%);
+  transition: all 0.2s ease-out;
+}
+
+.swiper-button-prev:hover {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.swiper-button-next {
+  background-image: url(/icons/chevronRight.svg);
+  right: 0 !important;
+  background-repeat: no-repeat;
+  background-size: 50% auto;
+  background-position: center;
+  box-sizing: border-box;
+  height: 3rem !important;
+  width: 3rem !important;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(5px) brightness(80%);
+  transition: all 0.2s ease-out;
+}
+
+.swiper-button-next:hover {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.swiper-button-prev::after {
+  display: none;
+}
+
+.swiper-button-next::after {
+  display: none;
+}
+
+#bet-page-header-opponents-image .swiper-slide-active,
+#bet-page-header-opponents-image .swiper-wrapper .swiper-slide.swiper-slide-next,
+#bet-page-header-opponents-image .swiper-wrapper .swiper-slide.swiper-slide-prev {
+  margin: 0 !important;
+}

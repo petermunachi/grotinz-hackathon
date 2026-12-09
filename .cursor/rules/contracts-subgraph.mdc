@@ -1,0 +1,29 @@
+---
+description: Contract bindings in @grotinz/contracts
+globs: apps/grotinz-contracts/**/*
+alwaysApply: false
+---
+
+# @grotinz/contracts
+
+Package path: `apps/grotinz-contracts`.
+
+## Commands
+
+```bash
+pnpm --filter @grotinz/contracts build    # compile + graph:codegen
+pnpm --filter @grotinz/contracts test
+```
+
+## Outputs
+
+- `artifacts/`, `lib/generated/` (Typechain)
+- `subgraph/generated/` (Graph codegen)
+
+Downstream apps import `@grotinz/contracts`. After ABI/schema changes, rebuild contracts then rebuild consuming apps.
+
+## Deploy
+
+Network scripts under `scripts/` (e.g. `contracts:deploy:baseMainnet`). Subgraph deploy via Goldsky/graph CLI — see package.json scripts.
+
+Do not hand-edit generated Typechain or subgraph schema files.

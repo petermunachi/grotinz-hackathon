@@ -1,0 +1,19 @@
+{
+  "recommendations": [
+    "github.codespaces",
+    "formulahendry.auto-rename-tag",
+    "streetsidesoftware.code-spell-checker",
+    "adam-bender.commit-message-editor",
+    "pranaygp.vscode-css-peek",
+    "editorconfig.editorconfig",
+    "donjayamanne.githistory",
+    "github.vscode-pull-request-github",
+    "ms-vscode.vscode-typescript-next",
+    "rvest.vs-code-prettier-eslint",
+    "miclo.sort-typescript-imports",
+    "mariusschulz.yarn-lock-syntax",
+    "bradlc.vscode-tailwindcss",
+    "jpoissonnier.vscode-styled-components",
+    "ms-vscode.js-debug-nightly"
+  ]
+}

@@ -1,0 +1,7 @@
+# Copy this file to .dev.vars and fill in your values
+# .dev.vars is used for local development with wrangler dev
+# This file should NOT be committed to git (already in .gitignore)
+
+GRAPHQL_QUERIES_URL=https://api.goldsky.com/api/public/project_cmhwetjkbv3k701vt0ipk0bck/subgraphs/<proj-name>/1.0.0/gn
+SITE_URL=http://localhost:8787
+

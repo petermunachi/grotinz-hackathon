@@ -1,0 +1,27 @@
+{
+  "name": "@grotinz/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vendored ABI/types bindings for Grotinz (no Solidity sources)",
+  "main": "./lib/index.ts",
+  "exports": {
+    ".": "./lib/index.ts",
+    "./contracts": "./lib/contracts.ts",
+    "./graph": "./lib/graph.ts",
+    "./metadata": "./lib/metadata.ts",
+    "./schema.graphql": "./lib/generated/schema.graphql",
+    "./abis/*": "./generated/abi/*"
+  },
+  "files": [
+    "lib",
+    "generated/abi"
+  ],
+  "dependencies": {
+    "assert": "^2.0.0",
+    "bignumber.js": "^9.0.2",
+    "ethers": "5.6.8",
+    "ajv": "^8.11.0",
+    "ajv-formats": "^2.1.1",
+    "axios": "^0.27.2"
+  }
+}

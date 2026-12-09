@@ -1,0 +1,23 @@
+/* Add option effect */
+.global-add-option-enter {
+  opacity: 0;
+  max-height: 0;
+}
+
+.global-add-option-enter-active {
+  opacity: 1;
+  transition: all 500ms ease-out;
+  max-height: 20rem;
+}
+
+.global-add-option-exit {
+  opacity: 1;
+  max-height: 20rem;
+}
+
+.global-add-option-exit-active {
+  opacity: 0;
+  transition: all 500ms ease-out;
+  max-height: 0;
+  padding-bottom: 0 !important;
+}

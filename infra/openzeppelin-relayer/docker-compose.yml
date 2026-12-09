@@ -1,0 +1,74 @@
+---
+# OpenZeppelin Relayer — local Polygon dev stack.
+# Run from repo root: pnpm dev:relayer
+# Prerequisite: ./setup.sh (clones vendor + generates keystore)
+services:
+  oz-relayer-redis:
+    image: redis:7-bookworm
+    security_opt:
+      - no-new-privileges
+    volumes:
+      - oz_relayer_redis_data:/data
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --save
+      - "60"
+      - "1"
+    networks:
+      - oz-relayer-network
+    restart: on-failure:5
+
+  oz-relayer:
+    build:
+      context: ./vendor/openzeppelin-relayer
+      dockerfile: Dockerfile.development
+    ports:
+      - "8080:8080/tcp"
+    env_file:
+      - .env
+    secrets:
+      - api_key
+      - webhook_signing_key
+      - keystore_passphrase
+    environment:
+      APP_PORT: ${APP_PORT:-8080}
+      REDIS_URL: redis://oz-relayer-redis:6379
+      REPOSITORY_STORAGE_TYPE: ${REPOSITORY_STORAGE_TYPE:-redis}
+      CONFIG_DIR: ${CONFIG_DIR:-/app/config}
+      CONFIG_FILE_NAME: ${CONFIG_FILE_NAME:-config.json}
+      RATE_LIMIT_REQUESTS_PER_SECOND: ${RATE_LIMIT_REQUESTS_PER_SECOND:-100}
+      RATE_LIMIT_BURST_SIZE: ${RATE_LIMIT_BURST_SIZE:-300}
+      METRICS_ENABLED: ${METRICS_ENABLED:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      LOG_MODE: ${LOG_MODE:-stdout}
+      IN_DOCKER: "true"
+      WEBHOOK_SIGNING_KEY: ${WEBHOOK_SIGNING_KEY}
+      API_KEY: ${API_KEY}
+      KEYSTORE_PASSPHRASE: ${KEYSTORE_PASSPHRASE}
+    security_opt:
+      - no-new-privileges
+    volumes:
+      - ./config:/app/config
+    depends_on:
+      - oz-relayer-redis
+    networks:
+      - oz-relayer-network
+    restart: on-failure:5
+
+networks:
+  oz-relayer-network:
+    driver: bridge
+
+volumes:
+  oz_relayer_redis_data:
+    driver: local
+
+secrets:
+  api_key:
+    environment: API_KEY
+  webhook_signing_key:
+    environment: WEBHOOK_SIGNING_KEY
+  keystore_passphrase:
+    environment: KEYSTORE_PASSPHRASE

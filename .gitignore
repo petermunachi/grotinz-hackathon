@@ -1,0 +1,42 @@
+node_modules/
+.pnpm-store/
+.turbo/
+dist/
+build/
+.next/
+*.log
+.env
+.env.local
+.env.*.local
+.DS_Store
+coverage/
+artifacts/
+cache/
+
+# Env / secrets (all variants)
+.env.*
+!.env.example
+!.env.template
+!**/.env.example
+!**/.env.template
+**/private.export
+**/*.pem
+**/*credentials*.json
+**/.checker-wallets.json
+**/.env.checker-*
+**/.demo-*-market.json
+apps/grotinz-contracts/.demo-*.json
+
+# Local IDE / tooling noise
+.vscode/
+.idea/
+**/.watchman-cookie*
+**/.turbo/
+*.tsbuildinfo
+
+# Contracts local deploy artifacts with env-ish backups
+**/.env.bak*
+apps/grotinz-contracts/.deploy-*.json
+
+# local seed artifacts
+scripts/.seed-lobby-markets.json

@@ -1,0 +1,45 @@
+{
+  "relayers": [
+    {
+      "id": "grotinz-polygon",
+      "name": "Grotinz Polygon",
+      "network": "polygon",
+      "paused": false,
+      "notification_id": "grotinz-webhook",
+      "signer_id": "local-dev-signer",
+      "network_type": "evm",
+      "policies": {
+        "eip1559_pricing": true,
+        "gas_limit_estimation": true,
+        "gas_price_cap": 500000000000,
+        "min_balance": 100000000000000000
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "id": "grotinz-webhook",
+      "type": "webhook",
+      "url": "http://127.0.0.1:65534/grotinz-webhook",
+      "signing_key": {
+        "type": "env",
+        "value": "WEBHOOK_SIGNING_KEY"
+      }
+    }
+  ],
+  "signers": [
+    {
+      "id": "local-dev-signer",
+      "type": "local",
+      "config": {
+        "path": "config/keys/local-signer.json",
+        "passphrase": {
+          "type": "env",
+          "value": "KEYSTORE_PASSPHRASE"
+        }
+      }
+    }
+  ],
+  "networks": "./config/networks",
+  "plugins": []
+}

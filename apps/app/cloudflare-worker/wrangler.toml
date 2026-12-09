@@ -1,0 +1,25 @@
+# Cloudflare Worker configuration for Open Graph previews
+
+name = "og-preview"
+main = "og-preview.ts"
+compatibility_date = "2025-11-17"
+
+# Route configuration - adjust based on your domain
+# Uncomment and replace with your actual dev domain
+# The domain must be managed by Cloudflare (DNS on Cloudflare)
+# routes = [
+#   { pattern = "your-dev-domain.com/m/*", zone_name = "your-dev-domain.com" }
+# ]
+
+# Example for dev/staging:
+# routes = [
+#   { pattern = "localhost/m/*", zone_name = "localhost" }
+# ]
+
+[observability]
+[observability.logs]
+enabled = false
+head_sampling_rate = 1
+invocation_logs = true
+persist = true
+

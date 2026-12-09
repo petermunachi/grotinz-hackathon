@@ -1,0 +1,15 @@
+.git
+.github
+.husky
+node_modules
+build
+.next
+coverage
+.storybook
+*.md
+.env
+.env.*
+!.env.example
+public.env.*
+tsconfig.tsbuildinfo
+.yarnrc

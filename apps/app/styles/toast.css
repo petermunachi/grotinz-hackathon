@@ -1,0 +1,8 @@
+.Toastify {
+  position: absolute;
+  z-index: 999999;
+}
+
+.Toastify__toast-body > div:last-child {
+  font-size: 1rem;
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.log
+.data/
+
+registry/out/
+registry/out-*.json
+registry/last-mcp-payload-*.json

@@ -1,0 +1,53 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "noImplicitThis": false,
+    "baseUrl": ".",
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@grotinz/contracts/contracts": [
+        "node_modules/@grotinz/contracts/lib/contracts.ts"
+      ],
+      "@grotinz/contracts/graph": [
+        "node_modules/@grotinz/contracts/lib/graph.ts"
+      ],
+      "@grotinz/contracts/metadata": [
+        "node_modules/@grotinz/contracts/lib/metadata.ts"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "build/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "lib",
+    "build",
+    "out",
+    "dist"
+  ]
+}

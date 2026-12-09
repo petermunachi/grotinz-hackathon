@@ -1,0 +1,29 @@
+/* Dropdown effect */
+.global-drop-down-enter {
+  display: block;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.global-drop-down-enter-active {
+  display: block;
+  opacity: 1;
+  transition: all 400ms ease-out;
+  transform: translateY(0);
+}
+
+.global-drop-down-exit {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.global-drop-down-exit-active {
+  opacity: 0;
+  transition: all 400ms ease-out;
+  transform: translateY(-10px);
+}
+
+.global-drop-down-exit-done {
+  display: none;
+}

@@ -1,0 +1,837 @@
+scalar BigDecimal
+scalar BigInt
+scalar Bytes
+# References:
+# - https://thegraph.com/docs/developer/assemblyscript-api
+# - https://thegraph.academy/developers/defining-a-subgraph/
+# - https://dev.to/dabit3/building-graphql-apis-on-ethereum-4poa
+# - https://github.com/ensdomains/ens-subgraph
+# - https://github.com/graphprotocol/dharma-subgraph
+
+type Category @entity {
+  id: ID!
+  slug: String! @deprecated(reason: "Use `id`")
+
+  # children
+  subcategories: [Subcategory!]! @derivedFrom(field: "category")
+  virtualMarkets: [VirtualMarket!]! @derivedFrom(field: "category")
+}
+
+type Subcategory @entity {
+  """
+  Unique across all categories.
+  Currently formed by combining `subcategory.category.id + '/' + subcategory.subid`,
+  but this could change, so frontend code should treat this as an opaque string.
+  """
+  id: ID!
+
+  # parents
+  category: Category!
+
+  # children
+  virtualMarkets: [VirtualMarket!]! @derivedFrom(field: "subcategory")
+
+  # properties
+
+  """Unique only within the parent category."""
+  subid: String!
+
+  slug: String! @deprecated(reason: "Use `subid`")
+}
+
+enum VirtualMarketStateEnum {
+  Active_ResultNone,                   # formerly RUNNING_OR_CLOSED__RESULT_NONE
+  Active_ResultSet,                    # formerly RUNNING_OR_CLOSED__RESULT_SET
+  Active_ResultChallenged,             # formerly RUNNING_OR_CLOSED__RESULT_CHALLENGED
+  Claimable_Refunds_ResolvableNever,   # formerly CANCELLED_BECAUSE_UNRESOLVABLE
+  Claimable_Refunds_ResolvedNoWinners, # formerly CANCELLED_BECAUSE_RESOLVED_NO_WINNERS
+  Claimable_Refunds_Flagged,           # formerly CANCELLED_BECAUSE_FLAGGED
+  Claimable_Payouts                    # formerly RESOLVED_WINNERS
+}
+
+enum ResultUpdateAction {
+  AdminFinalizedUnsetResult,
+  CreatorSetResult,
+  SomeoneConfirmedUnchallengedResult,
+  SomeoneChallengedSetResult,
+  AdminFinalizedChallenge,
+  ResolverSetResult,
+  CheckerFinalizedChallenge
+}
+
+enum UserEarningRole {
+  Bettor
+  Host
+}
+
+enum UserEarningCategory {
+  BetWon
+  BetLost
+  HostFee
+}
+
+type VirtualMarket @entity {
+  id: ID!
+
+  intId: BigInt!
+
+  # parents
+
+  creator: User!
+  owner: User! @deprecated(reason: "Use `creator`")
+
+  subcategory: Subcategory!
+  category: Category!
+
+  """Optional: Only set if the result set by the creator has been challenged"""
+  challenger: User
+
+  """
+  Optional: keccak256 anchor of the challenger's off-chain evidence.
+  Set from `resolutions(vmId).challengeEvidenceHash` when the result is challenged.
+  Zero is stored when the challenger passed a zero hash.
+  """
+  challengeEvidenceHash: Bytes
+
+  # children
+  userVirtualMarkets: [UserVirtualMarket!]! @derivedFrom(field: "virtualMarket")
+  challengeVotes: [ChallengeVote!]! @derivedFrom(field: "vm")
+  outcomes: [Outcome!]! @derivedFrom(field: "virtualMarket")
+  opponents: [Opponent!]! @derivedFrom(field: "virtualMarket")
+  resultSources: [ResultSource!]! @derivedFrom(field: "virtualMarket")
+
+  # properties (event)
+  paymentToken: PaymentToken!
+  betaOpen: BigDecimal!
+
+  totalFeeRate: BigDecimal!
+  creationFeeRate: BigDecimal! @deprecated(reason: "Use `totalFeeRate`")
+
+  protocolFeeRate: BigDecimal!
+  platformFeeRate: BigDecimal! @deprecated(reason: "Use `protocolFeeRate`")
+
+  # Ideally tx hash and timestamp would be grouped together into a single structure.
+  # However, doing so would make it impossible to filter by create-time or by resolve-time,
+  # for example. So they are kept as top-level properties.  
+  creationTxHash: Bytes!
+  creationTxTimestamp: BigInt!
+  tCreated: BigInt! @deprecated(reason: "Use `creationTxTimestamp`")
+
+  tOpen: BigInt!
+  tClose: BigInt!
+  tResolve: BigInt!
+  bonusAmount: BigDecimal!
+
+  optionalMinCommitmentAmount: BigDecimal
+  optionalMaxCommitmentAmount: BigDecimal
+
+  minCommitmentAmount: BigDecimal! @deprecated(reason: "Use `optionalMinCommitmentAmount`")
+  maxCommitmentAmount: BigDecimal! @deprecated(reason: "Not good for comparison to MaxUint256; use `optionalMaxCommitmentAmount`")
+
+  """Optional: Only set if VM has been resolved or cancelled."""
+  resolutionOrCancellationTxHash: Bytes
+  """Optional: Only set if VM has been resolved or cancelled."""
+  resolutionOrCancellationTxTimestamp: BigInt
+
+  """
+  In current MarketChallengerOracle resolution implementation, this may seem redundant as it is always equal to `tResolve`.
+  However this might not hold for alternative resolution implementations.
+  `tResolve` is a core property of the VM, whereas `tResultSetMin` is specific to `MarketChallengerOracle`.
+  """
+  tResultSetMin: BigInt!
+
+  # ToDo: Emit per-VM as VirtualMarketCreated event field
+  """Optional: Only set once SET_WINDOW starts ticking."""
+  tResultSetMax: BigInt!
+
+  # ToDo: Emit per-VM as VirtualMarketCreated event field
+  """Optional: Only set once CHALLENGE_WINDOW starts ticking."""
+  tResultChallengeMax: BigInt
+
+  state: VirtualMarketStateEnum!
+
+  """Optional: Only set if VM is resolved."""
+  winningOutcome: Outcome   
+
+  """
+  Total commitments to all outcomes + bonus amount - fees.
+  Optional: Only set if VM is resolved.
+  """
+  winnerProfits: BigDecimal # Optional: Only set if VM is resolved
+
+  """Optional: Only set if VM is cancelled because it was flagged."""
+  flaggingReason: String
+
+  """Optional: Only set if VM result has been every set by anyone."""
+  resultUpdateAction: ResultUpdateAction 
+
+  """Optional: Only set if video was uploaded during VM creation."""
+  videoSrc: String
+
+  # properties (ipfs)
+  title: String!
+  description: String!
+  isListed: Boolean!
+  discordChannelId: String!
+
+  isTest: Boolean!
+
+  # aggregates
+  totalSupply: BigDecimal!
+  uniqueParticipants: BigInt!
+
+  creatorReferral: MarketCreatorReferral
+  referralRewards: [ReferralReward!]! @derivedFrom(field: "virtualMarket")
+  bettorReferrals: [BettorReferral!]! @derivedFrom(field: "virtualMarket")
+  totalBettorReferralRewards: BigDecimal!
+  totalCreatorReferralRewards: BigDecimal!
+  
+  """Optional referrer address provided at market creation time."""
+  optionalReferrerAtCreation: String
+  
+  """Timestamp when referral rewards expire (tResolve + referralExpiryWindow). Only set for resolved VMs with winners."""
+  referralRewardsExpiryTimestamp: BigInt
+  
+  """Total amount of remaining protocol fee recovered for this VM (when referral fees < 100%)."""
+  remainingProtocolFeeRecovered: BigDecimal!
+  
+  """Total amount of unclaimed referral rewards that can be swept after expiry (matches totalReferralRewards[vmId] from contract)."""
+  totalUnclaimedReferralRewards: BigDecimal!
+
+  # Instead of using Graph's [fulltext](https://thegraph.com/docs/en/developer/create-subgraph-hosted/#defining-fulltext-search-fields) functionality,
+  # we manually combine all fields and subfields into a single top-level field that we can then search using `allText_contains_nocase`, as:
+  # 1. native fulltext feature cannot search subfields anyway
+  # 2. we retain more control over how the results are ordered
+  # 3. we don't really need to be able to rank results by text relevance
+  allText: String!
+}
+
+"""
+One authorized-checker vote on a challenged result.
+Id is `{txHash}-{logIndex}`. On-chain, each checker may vote once per VM.
+"""
+type ChallengeVote @entity {
+  id: ID!
+
+  vm: VirtualMarket!
+
+  """Checker account (lowercase hex address)."""
+  checker: Bytes!
+
+  outcomeIndex: Int!
+  txHash: Bytes!
+  timestamp: BigInt!
+}
+
+type Opponent @entity {
+  id: ID!
+
+  # parents
+  virtualMarket: VirtualMarket!
+
+  # properties
+  title: String!
+  image: String!
+}
+
+type ResultSource @entity {
+  id: ID!
+
+  # parents
+  virtualMarket: VirtualMarket!
+
+  # properties
+  title: String!
+  url: String!
+}
+
+type Outcome @entity {
+  id: ID!
+
+  # parents
+  virtualMarket: VirtualMarket!
+
+  # children
+  outcomeTimeslots: [OutcomeTimeslot!]! @derivedFrom(field: "outcome")
+  userOutcomeTimeslots: [UserOutcomeTimeslot!]! @derivedFrom(field: "outcome")
+  userOutcomes: [UserOutcome!]! @derivedFrom(field: "outcome")
+
+  # properties
+  title: String!
+  index: Int!
+
+  """Total amount over all commitments to this VM outcome."""
+  totalSupply: BigDecimal!
+
+  """Total amount×beta over all commitments to this VM outcome."""
+  totalWeightedSupply: BigDecimal!
+}
+
+type User @entity {
+  id: ID!
+
+  # children
+  userVirtualMarkets: [UserVirtualMarket!]! @derivedFrom(field: "user")
+  userOutcomeTimeslots: [UserOutcomeTimeslot!]! @derivedFrom(field: "user")
+  userOutcomes: [UserOutcome!]! @derivedFrom(field: "user")
+  outcomeTimeslotTransfersTo: [OutcomeTimeslotTransfer!]! @derivedFrom(field: "to")
+  outcomeTimeslotTransfersFrom: [OutcomeTimeslotTransfer!]! @derivedFrom(field: "from")
+
+  createdVirtualMarkets: [VirtualMarket!]! @derivedFrom(field: "creator")
+  ownedVirtualMarkets: [VirtualMarket!]! @derivedFrom(field: "owner") @deprecated(reason: "Use `createdVirtualMarkets`")
+
+  challengedVirtualMarkets: [VirtualMarket!]! @derivedFrom(field: "challenger")
+
+  roleUsers: [RoleUser!]! @derivedFrom(field: "user")
+
+  # properties
+  maxConcurrentVirtualMarkets: BigInt!
+  concurrentVirtualMarkets: BigInt!
+  totalMarketsCreated: BigInt!
+  totalOwnedVMVolume: BigDecimal!
+  totalUniqueParticipantsOwnedVM: BigInt!
+  totalBetsCount: BigInt!
+  totalBetsVolume: BigDecimal!
+  activeBetsVolume: BigDecimal!
+  totalClaimedVolume: BigDecimal!
+  totalRefundedVolume: BigDecimal!
+  totalGains: BigDecimal!
+  totalLoss: BigDecimal!
+  biggestWin: BigDecimal!
+  biggestWinVm: VirtualMarket
+  netEarningsCumulative: BigDecimal!
+  paymentTokenStats: [UserPaymentTokenStats!]! @derivedFrom(field: "user")
+  profitSnapshots: [UserProfitSnapshot!]! @derivedFrom(field: "user")
+  earningEvents: [UserEarningEvent!]! @derivedFrom(field: "user")
+
+  # Referral
+  referredBy: User
+  marketCreatorReferrals: [MarketCreatorReferral!]! @derivedFrom(field: "referrer")
+  bettorReferrals: [BettorReferral!]! @derivedFrom(field: "referrer")
+  referralRewards: [ReferralReward!]! @derivedFrom(field: "referrer")
+  
+  # Total Referral Stats
+  totalMarketCreatorReferrals: BigInt!
+  totalBettorReferrals: BigInt!
+  
+  # Earnings
+  totalReferralEarnings: BigDecimal!
+  claimableReferralEarnings: BigDecimal!
+}
+
+type UserPaymentTokenStats @entity {
+  id: ID!
+
+  user: User!
+  paymentToken: PaymentToken!
+
+  totalBetsCount: BigInt!
+  totalBetsVolume: BigDecimal!
+  activeBetsVolume: BigDecimal!
+  totalClaimedVolume: BigDecimal!
+  totalRefundedVolume: BigDecimal!
+  totalGains: BigDecimal!
+  totalLoss: BigDecimal!
+  biggestWin: BigDecimal!
+  biggestWinVm: VirtualMarket
+  netEarningsCumulative: BigDecimal!
+}
+
+type UserProfitSnapshot @entity {
+  id: ID!
+
+  user: User!
+  day: Int!
+  dayStart: BigInt!
+  totalBetsVolume: BigDecimal!
+  bettorGains: BigDecimal!
+  bettorNetProfit: BigDecimal!
+  bettorLoss: BigDecimal!
+  hostEarnings: BigDecimal!
+  totalGrossEarnings: BigDecimal!
+  totalNetEarnings: BigDecimal!
+  paymentTokenSymbol: String!
+  updatedAt: BigInt!
+}
+
+type UserEarningEvent @entity {
+  id: ID!
+
+  user: User!
+  role: UserEarningRole!
+  category: UserEarningCategory!
+  timestamp: BigInt!
+  amount: BigDecimal!
+  netProfit: BigDecimal
+  txHash: Bytes!
+  paymentToken: PaymentToken!
+  virtualMarket: VirtualMarket
+}
+
+type UserOutcome @entity {
+  id: ID!
+
+  # parents
+  user: User!
+  outcome: Outcome!
+  userVirtualMarket: UserVirtualMarket!
+
+  # children
+  userOutcomeTimeslots: [UserOutcomeTimeslot!]! @derivedFrom(field: "userOutcome")
+
+  # properties
+
+  """Mirrors on-chain ERC-1155 balance of this `User` summed over all `OutcomeTimeslot`s under this `Outcome`."""
+  totalBalance: BigDecimal!
+
+  totalWeightedBalance: BigDecimal!
+
+  totalClaimedBalance: BigDecimal!
+  totalBalancePlusTotalClaimedBalance: BigDecimal!
+}
+
+"""
+Groups commitments to a specific VM outcome that were made at a specific timeslot.
+Every OutcomeTimeslot has a unique ERC-1155 token-id on the contract.
+"""
+type OutcomeTimeslot @entity {
+  id: ID!
+
+  tokenId: BigInt!
+
+  # parents
+  outcome: Outcome!
+  timeslot: BigInt!
+
+  # children
+  userOutcomeTimeslots: [UserOutcomeTimeslot!]! @derivedFrom(field: "outcomeTimeslot")
+  outcomeTimeslotTransfers: [OutcomeTimeslotTransfer!]! @derivedFrom(field: "outcomeTimeslot")
+
+  # properties
+  totalSupply: BigDecimal!
+  beta: BigDecimal!
+}
+
+"""
+Groups commitments to a specific VM outcome that were made at a specific timeslot, for a specific user.
+Synonymous to the specific user’s ERC-1155 balance on the parent `OutcomeTimeslot`.
+"""
+type UserOutcomeTimeslot @entity {
+  id: ID!
+
+  # parents
+  user: User!
+  outcome: Outcome!
+  
+  outcomeTimeslot: OutcomeTimeslot!
+  userOutcome: UserOutcome!
+
+  # # children
+  # outcomeTimeslotTransfersFrom: [OutcomeTimeslotTransfer!]! @derivedFrom(field: "fromUserOutcomeTimeslot")
+  # outcomeTimeslotTransfersTo: [OutcomeTimeslotTransfer!]! @derivedFrom(field: "toUserOutcomeTimeslot")
+
+  # properties
+
+  """Mirrors on-chain ERC-1155 balance of this `User` on this `OutcomeTimeslot`."""
+  balance: BigDecimal!
+
+  claimedBalance: BigDecimal!
+  """
+  This will always be updated to be `= balance + claimedBalance`.
+  Since we cannot query Graph for entities that have balance_gt: 0 OR claimedBalance_gt: 0,
+  we work around it by quering for balancePlusClaimedBalance_gt: 0
+  """
+  balancePlusClaimedBalance: BigDecimal!
+
+  """
+  This is the commitment time
+  """
+  commitmentTimestamp: BigInt!
+}
+
+"""
+Represents a specific ERC-1155 TransferSingle event, incluing mints and burns.
+TransferBatch events are treated as a sequence of TransferSingle events.
+"""
+type OutcomeTimeslotTransfer @entity {
+  id: ID!
+
+  # parents
+  outcomeTimeslot: OutcomeTimeslot!
+  from: User!
+  to: User!
+  # fromUserOutcomeTimeslot: UserOutcomeTimeslot!
+  # toUserOutcomeTimeslot: UserOutcomeTimeslot!
+
+  # properties
+  txHash: Bytes!
+  txTimestamp: BigInt!
+  timestamp: BigInt! @deprecated(reason: "Use `txTimestamp`")
+
+  # """
+  # Position of the associated event log in the block.
+  
+  # All transfers could be sorted chronologically by ordering by `[timestamp, logIndex]`
+  # """
+  # logIndex: Int!
+
+  amount: BigDecimal!
+}
+
+"""
+VM payment asset.
+
+ERC-20 tokens load `name`, `symbol`, and `decimals` from the token contract.
+The native sentinel `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE` is not an ERC-20.
+For that address the subgraph stores synthetic metadata: name `Native USDC`, symbol `USDC`, decimals `18`.
+"""
+type PaymentToken @entity {
+  id: ID!
+
+  # properties
+  address: Bytes!
+  name: String!
+  symbol: String!
+  decimals: Int!
+
+  isWhitelisted: Boolean!
+  isTest: Boolean!
+}
+
+"""
+Holds totals in a singleton entity with special id 'singleton'.
+
+Like a database table with a single row.
+"""
+type VirtualMarketsAggregate @entity {
+  """Should be always 'singleton'"""
+  id: ID!
+
+  """The total number of VMs ever created."""
+  totalVirtualMarketsCreated: Int!
+
+}
+
+"""
+The user’s holdings on the VM.
+Once the user claims payouts or refunds, the corresponding balances still remain under the Vm
+and other the VmOutcome, but are transferred to `0x0000000000000000000000000000000000000000`.
+"""
+type UserVirtualMarket @entity {
+  id: ID!
+
+  # parents
+  user: User!
+  virtualMarket: VirtualMarket!
+
+  # children
+  userOutcomes: [UserOutcome!]! @derivedFrom(field: "userVirtualMarket")
+
+  # properties
+
+  """Mirrors on-chain ERC-1155 balance of this `User` summed over all `OutcomeTimeslot`s under all `Outcome`s under this VM."""
+  totalBalance: BigDecimal!
+
+  totalClaimedBalance: BigDecimal!
+  totalBalancePlusTotalClaimedBalance: BigDecimal!
+  lossRealized: BigDecimal!
+}
+
+
+type Role @entity {
+  id: ID!
+  roleUsers: [RoleUser!]! @derivedFrom(field: "role")
+}
+
+type RoleUser @entity {
+  id: ID!
+  role: Role!
+  user: User!
+}
+
+# Referral entities
+type MarketCreatorReferral @entity {
+  id: ID!
+  referrer: User!
+  referee: User!
+  virtualMarket: VirtualMarket!
+  timestamp: BigInt!
+  txHash: Bytes!
+  
+  """
+  Reward that will be claimable when the market is resolved.
+  Calculated as: protocolFeeAmount * creatorReferralFeePercent.
+  This is an estimated value until the market is resolved.
+  """
+  claimableReward: BigDecimal
+
+  """
+  Whether these creator referral rewards have already been claimed by the referrer.
+  """
+  hasClaimed: Boolean!
+}
+
+type BettorReferral @entity {
+  id: ID!
+  referrer: User!
+  referee: User!
+  virtualMarket: VirtualMarket!
+  betAmount: BigDecimal!
+  timestamp: BigInt!
+  txHash: Bytes!
+  
+  """
+  Potential reward calculated at bet time.
+  This reward is only actually claimable if the market resolves to Claimable_Payouts state.
+  Calculated as: (totalFeeRate * betAmount * protocolFeeRate) * bettorReferralFeePercent.
+  """
+  potentialReward: BigDecimal!
+  
+  """
+  Whether this referral reward has been added to the referrer's claimableReferralEarnings.
+  Set to true when the VM resolves to Claimable_Payouts.
+  """
+  isClaimable: Boolean!
+
+  """
+  Timestamp when this referral became claimable. Null until `isClaimable` is true.
+  """
+  expiryStart: BigInt
+
+  """
+  Whether the referrer has already claimed this bettor referral reward.
+  """
+  hasClaimed: Boolean!
+}
+
+type ReferralReward @entity {
+  id: ID!
+  referrer: User!
+  virtualMarket: VirtualMarket!
+  amount: BigDecimal!
+  timestamp: BigInt!
+  txHash: Bytes!
+}
+
+type ReferralProgramConfig @entity {
+  id: ID!
+  bettorReferralFeePercent: BigDecimal!
+  creatorReferralFeePercent: BigDecimal!
+  referralExpiryWindow: BigInt!
+}
+
+"""
+Tracks unique bettor referrals per referrer.
+Used to ensure totalBettorReferrals counts unique bettors, not total bets.
+"""
+type UniqueBettorReferral @entity {
+  """ID format: referrer-referee"""
+  id: ID!
+  referrer: User!
+  referee: User!
+}
+
+"""
+Tracks unique market creator referrals per referrer.
+Used to ensure totalMarketCreatorReferrals counts unique creators.
+"""
+type UniqueMarketCreatorReferral @entity {
+  """ID format: referrer-referee"""
+  id: ID!
+  referrer: User!
+  referee: User!
+}
+
+# NAVI emission stack (Phase 6)
+
+"""One entity per advanced emission week."""
+type NaviEmissionWeek @entity {
+  """Week index (0-based)."""
+  id: ID!
+  week: BigInt!
+  consolationAmount: BigDecimal!
+  reserveAmount: BigDecimal!
+  timestamp: BigInt!
+}
+
+"""Singleton tracking the consolation vault NAVI balance and last withdrawal."""
+type NaviConsolationVault @entity {
+  """Always `singleton`."""
+  id: ID!
+  balance: BigDecimal!
+  """Unix timestamp of the most recent withdrawal; unset until first withdraw."""
+  lastWithdraw: BigInt
+  """Whether user-facing open/claim is enabled on the vault."""
+  claimsEnabled: Boolean!
+  """Global vesting cliff duration in seconds."""
+  cliffDuration: BigInt!
+  """Global vesting release duration in seconds."""
+  releaseDuration: BigInt!
+  """Unix timestamp of the most recent `VestingConfigUpdated`; unset until first update."""
+  lastVestingConfigUpdate: BigInt
+  """Unix timestamp of the most recent `ClaimsEnabledUpdated`; unset until first update."""
+  lastClaimsEnabledUpdate: BigInt
+}
+
+"""Singleton tracking the protocol reserve vault NAVI balance and last spend."""
+type NaviReserveVault @entity {
+  """Always `singleton`."""
+  id: ID!
+  balance: BigDecimal!
+  """Unix timestamp of the most recent spend; unset until first spend."""
+  lastSpend: BigInt
+}
+
+"""Week settlement after `onWeekClosed` (burn or market pool allocation)."""
+type NaviEmissionWeekSettlement @entity {
+  """Week index (0-based)."""
+  id: ID!
+  week: BigInt!
+  weeklyPool: BigDecimal!
+  totalUsdcLost: BigDecimal!
+  burnedAmount: BigDecimal!
+  timestamp: BigInt!
+  marketIds: [BigInt!]!
+  allocations: [NaviMarketWeekAllocation!]! @derivedFrom(field: "settlement")
+}
+
+"""Per-market USDC loss and settled NAVI pool for an emission week."""
+type NaviMarketWeekAllocation @entity {
+  """`{week}-{vmId}`."""
+  id: ID!
+  settlement: NaviEmissionWeekSettlement!
+  week: BigInt!
+  vmId: BigInt!
+  usdcLost: BigDecimal!
+  marketPool: BigDecimal!
+}
+
+"""Opened consolation grant for a losing commitment receipt."""
+type NaviConsolationGrant @entity {
+  """`{vmId}-{tokenId}` (matches on-chain grant lookup pair)."""
+  id: ID!
+  """`keccak256(abi.encode(vmId, tokenId))` — on-chain grant storage key."""
+  grantKey: Bytes!
+  vmId: BigInt!
+  tokenId: BigInt!
+  holder: Bytes!
+  total: BigDecimal!
+  claimed: BigDecimal!
+  start: BigInt!
+  cliffEnd: BigInt!
+  end: BigInt!
+  claims: [NaviConsolationClaim!]! @derivedFrom(field: "grant")
+}
+
+"""Single vested NAVI withdrawal against a consolation grant."""
+type NaviConsolationClaim @entity {
+  """`{txHash}-{logIndex}`."""
+  id: ID!
+  grant: NaviConsolationGrant!
+  amount: BigDecimal!
+  timestamp: BigInt!
+}
+
+# NAVI fee waterfall & buyback (M3 Phase 9)
+
+"""Per-market protocol fee settlement after resolve."""
+type NaviFeeSettlement @entity {
+  """`{txHash}-{logIndex}`."""
+  id: ID!
+  vmId: BigInt!
+  """VM payment token for this settlement."""
+  paymentToken: Bytes!
+  """Gross protocol fee (payment token decimals)."""
+  grossAmount: BigDecimal!
+  """Referral slice transferred to referral module (payment token decimals)."""
+  referralAmount: BigDecimal!
+  """Ops slice deposited to ProtocolReserveVault (payment token decimals)."""
+  opsAmount: BigDecimal!
+  """Buyback slice allocated before swap (payment token decimals)."""
+  buybackAmount: BigDecimal!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+}
+
+"""USDC deposited into NaviBuyback by FeeRouter."""
+type NaviBuybackFunding @entity {
+  """`{txHash}-{logIndex}`."""
+  id: ID!
+  """USDC amount deposited (6 decimals)."""
+  amount: BigDecimal!
+  timestamp: BigInt!
+}
+
+"""Successful NAVI buyback execution."""
+type NaviBuybackExecution @entity {
+  """`{txHash}-{logIndex}`."""
+  id: ID!
+  """USDC spent (6 decimals)."""
+  usdcIn: BigDecimal!
+  """NAVI received from swap (18 decimals)."""
+  naviOut: BigDecimal!
+  """NAVI burned (18 decimals)."""
+  naviBurned: BigDecimal!
+  timestamp: BigInt!
+}
+
+"""Buyback execution skipped (safety gate or below min clip)."""
+type NaviBuybackSkip @entity {
+  """`{txHash}-{logIndex}`."""
+  id: ID!
+  """See NaviBuyback SKIP_* constants."""
+  reasonCode: Int!
+  timestamp: BigInt!
+}
+
+"""Payment-token ops share deposited to ProtocolReserveVault."""
+type NaviPaymentTokenReserveFunding @entity {
+  """`{txHash}-{logIndex}`."""
+  id: ID!
+  token: Bytes!
+  amount: BigDecimal!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+}
+
+"""Payment-token withdrawal from ProtocolReserveVault."""
+type NaviPaymentTokenReserveSpending @entity {
+  """`{txHash}-{logIndex}`."""
+  id: ID!
+  token: Bytes!
+  to: Bytes!
+  amount: BigDecimal!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+}
+
+"""Per-vm NAVI creator lock record (free or locked)."""
+type NaviCreatorLock @entity {
+  """vmId as decimal string."""
+  id: ID!
+  vmId: BigInt!
+  creator: Bytes!
+  """Locked NAVI (18 decimals); 0 for free-market creates."""
+  amount: BigDecimal!
+  marketsCreatedCount: BigInt!
+  released: Boolean!
+  createdAt: BigInt!
+  releasedAt: BigInt
+}
+
+"""
+Wallet that completed one-time Concordium eligibility registration on-chain.
+App reads this instead of eth_call / local pass cache for subsequent gated txs.
+"""
+type EligibilityStatus @entity {
+  """Lowercase wallet address."""
+  id: ID!
+  wallet: Bytes!
+  policyId: Bytes!
+  registeredAt: BigInt!
+  registeredTx: Bytes!
+  registeredBlock: BigInt!
+  revoked: Boolean!
+  revokedAt: BigInt
+  revokedTx: Bytes
+}

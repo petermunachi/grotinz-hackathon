@@ -1,0 +1,18 @@
+/* Popup effect */
+.global-popup-enter {
+  opacity: 0;
+}
+
+.global-popup-enter-active {
+  transition: all 200ms ease-out;
+  opacity: 1;
+}
+
+.global-popup-exit {
+  opacity: 1;
+}
+
+.global-popup-exit-active {
+  transition: all 200ms ease-out;
+  opacity: 0;
+}

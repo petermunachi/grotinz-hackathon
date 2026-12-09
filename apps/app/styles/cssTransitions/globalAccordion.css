@@ -1,0 +1,45 @@
+/* Accordion effect */
+
+.global-accordion-enter {
+  opacity: 0;
+  transform-origin: top;
+  transform: translateY(-10px);
+  max-height: 0;
+  @apply overflow-hidden px-8 py-0;
+}
+
+.global-accordion-enter-active {
+  opacity: 1;
+  transition: all 200ms ease-out;
+  transform-origin: top;
+  transform: translateY(0);
+  max-height: 100rem;
+  @apply p-8;
+}
+
+.global-accordion-enter-done {
+  @apply p-8;
+}
+
+.global-accordion-exit {
+  opacity: 1;
+  transform-origin: top;
+  transform: translateY(0);
+  max-height: 100rem;
+  @apply p-8;
+}
+
+.global-accordion-exit-active {
+  opacity: 0;
+  transform-origin: top;
+  transition: all 200ms ease-out;
+  transform: translateY(-10px);
+  max-height: 0;
+  @apply overflow-hidden px-8 py-0;
+}
+
+.global-accordion-exit-done {
+  opacity: 0;
+  max-height: 0;
+  @apply overflow-hidden px-8 py-0;
+}
