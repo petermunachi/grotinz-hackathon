@@ -1,22 +1,22 @@
 # OpenZeppelin Relayer — local Polygon dev
 
-Self-hosted [OpenZeppelin Relayer](https://docs.openzeppelin.com/relayer) for STPM gas sponsorship on Polygon (chain 137). This stack is **local development only** — keep it on localhost or a private network ([deployment guidance](https://docs.openzeppelin.com/relayer)).
+Self-hosted [OpenZeppelin Relayer](https://docs.openzeppelin.com/relayer) for Grotinz gas sponsorship on Polygon (chain 137). This stack is **local development only** — keep it on localhost or a private network ([deployment guidance](https://docs.openzeppelin.com/relayer)).
 
-Polymarket’s builder relayer (`apps/app` `/api/polymarket/relay/*`) handles deposit-wallet deploy and CLOB. **STPM deposit-wallet commits** must use Polymarket’s operator relayer — Polymarket contracts reject third-party callers (`OnlyFactory` / `OnlyOperator`). The OZ stack here is for future non–deposit-wallet sponsorship only.
+Polymarket’s builder relayer (`apps/app` `/api/polymarket/relay/*`) handles deposit-wallet deploy and CLOB. **Grotinz deposit-wallet commits** must use Polymarket’s operator relayer — Polymarket contracts reject third-party callers (`OnlyFactory` / `OnlyOperator`). The OZ stack here is for future non–deposit-wallet sponsorship only.
 
 ### App env (`apps/app/.env`)
 
 ```bash
-STPM_USE_OZ_RELAYER=true
-NEXT_PUBLIC_STPM_USE_OZ_RELAYER=true
+GROTINZ_USE_OZ_RELAYER=true
+NEXT_PUBLIC_GROTINZ_USE_OZ_RELAYER=true
 OZ_RELAYER_URL=http://localhost:8080
-OZ_RELAYER_ID=stpm-polygon
+OZ_RELAYER_ID=grotinz-polygon
 OZ_RELAYER_API_KEY=   # copy from infra/openzeppelin-relayer/.env API_KEY
 ```
 
 Restart `pnpm dev:relayer` after changing `config/config.json`, then run `pnpm dev:relayer:sync` to push policy changes to the live Redis-backed relayer.
 
-STPM deposit-wallet commits call `DepositWallet.execute(batch, signature)` on each user's wallet (not the Polymarket factory). OZ has **no** `whitelist_receivers` — calldata is validated in `apps/app` before submit.
+Grotinz deposit-wallet commits call `DepositWallet.execute(batch, signature)` on each user's wallet (not the Polymarket factory). OZ has **no** `whitelist_receivers` — calldata is validated in `apps/app` before submit.
 
 ## Prerequisites
 
@@ -47,11 +47,11 @@ export API_KEY="$(grep '^API_KEY=' infra/openzeppelin-relayer/.env | cut -d= -f2
 curl -s http://localhost:8080/api/v1/relayers \
   -H "Authorization: Bearer ${API_KEY}"
 
-curl -s http://localhost:8080/api/v1/relayers/stpm-polygon \
+curl -s http://localhost:8080/api/v1/relayers/grotinz-polygon \
   -H "Authorization: Bearer ${API_KEY}"
 ```
 
-Success: JSON listing relayer `stpm-polygon` and its signer address. Fund that address with POL on Polygon.
+Success: JSON listing relayer `grotinz-polygon` and its signer address. Fund that address with POL on Polygon.
 
 ## Commands (repo root)
 
@@ -67,7 +67,7 @@ Success: JSON listing relayer `stpm-polygon` and its signer address. Fund that a
 | Path | Purpose |
 |------|---------|
 | `.env` | Secrets (`API_KEY`, `KEYSTORE_PASSPHRASE`, `WEBHOOK_SIGNING_KEY`) — **gitignored** |
-| `config/config.json` | Relayer `stpm-polygon`, local signer, gas policies |
+| `config/config.json` | Relayer `grotinz-polygon`, local signer, gas policies |
 | `config/networks/polygon.json` | Polygon RPC endpoints |
 | `config/keys/local-signer.json` | Dev keystore — **gitignored** |
 | `vendor/openzeppelin-relayer/` | Pinned OZ Relayer source for Docker build — **gitignored** |
@@ -76,7 +76,7 @@ Success: JSON listing relayer `stpm-polygon` and its signer address. Fund that a
 
 - `POLYGON_RPC_URL` — `setup.sh` prepends this as the primary RPC in `polygon.json`
 
-OZ `whitelist_receivers` is intentionally unset: each Polymarket deposit wallet has a unique address. The app API (`/api/oz-relayer/deposit-wallet-batch`) validates batch calldata (pUSD approve + STPM commit only) before calling OZ.
+OZ `whitelist_receivers` is intentionally unset: each Polymarket deposit wallet has a unique address. The app API (`/api/oz-relayer/deposit-wallet-batch`) validates batch calldata (pUSD approve + Grotinz commit only) before calling OZ.
 
 ## Architecture
 

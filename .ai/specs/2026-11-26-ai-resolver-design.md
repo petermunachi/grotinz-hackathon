@@ -39,7 +39,7 @@ Demo markets need an accountable AI resolver that (1) reads each market’s sour
 
 ## Affected packages
 
-- [x] `packages/stpm-contracts` — oracle + subgraph
+- [x] `apps/grotinz-contracts` — oracle + subgraph
 - [x] `apps/resolver-agent` — new
 - [x] `apps/app` — receipt UI
 - [x] `grotinz-hackathon` — workspace wiring

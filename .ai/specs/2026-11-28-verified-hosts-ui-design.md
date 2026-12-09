@@ -43,7 +43,7 @@ Doc.md #6 asks for verified hosts: market creators who linked identity show a ba
 
 - [x] `apps/app`
 - [ ] `apps/verify-backend` — none
-- [ ] `packages/stpm-contracts` — none (entity already exists)
+- [ ] `apps/grotinz-contracts` — none (entity already exists)
 - [ ] bot apps — none
 
 ## Architecture

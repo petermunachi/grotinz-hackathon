@@ -1,4 +1,4 @@
-import { MarketOperationsManager__factory } from "@stpm/contracts/contracts";
+import { MarketOperationsManager__factory } from "@grotinz/contracts/contracts";
 import networkConfig from "config/networkConfig";
 import {
   e18ToPercent,

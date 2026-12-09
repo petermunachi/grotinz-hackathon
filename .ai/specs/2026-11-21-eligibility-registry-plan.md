@@ -15,9 +15,9 @@
 ### Task 1: Contracts — registry + tests
 
 **Files:**
-- Modify: `packages/stpm-contracts/platform/contracts/EligibilityGate.sol`
-- Modify: `packages/stpm-contracts/platform/test/unit-test/EligibilityPass.test.ts`
-- Helper (optional): `packages/stpm-contracts/platform/helpers/eligibility.ts` — export `EMPTY_ELIGIBILITY_PASS` / `EMPTY_ELIGIBILITY_SIGNATURE`
+- Modify: `apps/grotinz-contracts/platform/contracts/EligibilityGate.sol`
+- Modify: `apps/grotinz-contracts/platform/test/unit-test/EligibilityPass.test.ts`
+- Helper (optional): `apps/grotinz-contracts/platform/helpers/eligibility.ts` — export `EMPTY_ELIGIBILITY_PASS` / `EMPTY_ELIGIBILITY_SIGNATURE`
 
 - [x] Add mapping, events, `_requireEligible` short-circuit + register, `revokeEligibility`
 - [x] Tests: registers on first create; second create with empty pass succeeds; revoke requires pass again
@@ -26,10 +26,10 @@
 ### Task 2: Subgraph
 
 **Files:**
-- Modify: `packages/stpm-contracts/platform/subgraph/schema.graphql`
-- Modify: `packages/stpm-contracts/platform/subgraph/subgraph.template.yaml`
-- Modify: `packages/stpm-contracts/platform/subgraph/assemblyscript/mapping.ts` (or new `eligibility.ts` imported from mapping)
-- Modify: `packages/stpm-contracts/platform/subgraph/assemblyscript/entities.ts` if helpers needed
+- Modify: `apps/grotinz-contracts/platform/subgraph/schema.graphql`
+- Modify: `apps/grotinz-contracts/platform/subgraph/subgraph.template.yaml`
+- Modify: `apps/grotinz-contracts/platform/subgraph/assemblyscript/mapping.ts` (or new `eligibility.ts` imported from mapping)
+- Modify: `apps/grotinz-contracts/platform/subgraph/assemblyscript/entities.ts` if helpers needed
 
 - [x] Entity `EligibilityStatus`
 - [x] Handlers for `EligibilityRegistered` / `EligibilityRevoked`

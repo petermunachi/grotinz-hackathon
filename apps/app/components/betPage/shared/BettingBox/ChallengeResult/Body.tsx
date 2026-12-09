@@ -10,6 +10,7 @@ import { useEligibilityPass } from "hooks/useEligibilityPass";
 import { usePaymentAssetBalance } from "hooks/usePaymentAssetBalance";
 import usePersistTxToast from "hooks/usePersistTxToast";
 import { useWagmiParams } from "hooks/useWagmiParams";
+import { anchorEvidence } from "lib/challenge/anchorEvidence";
 import { useAppDispatch, useAppSelector } from "redux/store";
 import { CHAINS } from "utils/chains";
 import { colors } from "utils/colors";
@@ -20,7 +21,6 @@ import { LogType, OutcomeWithColorI } from "utils/types.type";
 import { paymentTokenLabel } from "utils/walletNetwork";
 import { erc20Abi } from "viem";
 import { useAccount, useReadContract } from "wagmi";
-import { anchorEvidence } from "lib/challenge/anchorEvidence";
 import { bondUsdErc20Token, challengeSetResult } from "web3Api/platformContract";
 import { increaseTokenAllowance } from "web3Api/tokenContract";
 

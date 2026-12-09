@@ -1,4 +1,4 @@
-# `@stpm/contracts` (bindings only)
+# `@grotinz/contracts` (bindings only)
 
 Vendored Typechain factories, GraphQL helpers, and metadata helpers used by `grotinz-app`.
 

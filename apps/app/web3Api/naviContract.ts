@@ -7,7 +7,7 @@ import {
   NaviBuyback__factory,
   NaviCreatorLockVault__factory,
   NAVIToken__factory,
-} from "@stpm/contracts/contracts";
+} from "@grotinz/contracts/contracts";
 import networkConfig from "config/networkConfig";
 import { BigNumber, Contract, ethers, Signer } from "ethers";
 import { BUYBACK_SKIP_LABELS, getBuybackSkipDescription, getBuybackSkipLabel } from "utils/naviFormat";

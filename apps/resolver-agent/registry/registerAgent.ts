@@ -1,8 +1,8 @@
 /**
  * One-shot: CIS-8 link (Arc ETH key) + CIS-8004 agent register on Concordium testnet.
  *
- * Loads ETH key from apps/resolver-agent/.env RESOLVER_PRIVATE_KEY or
- * packages/stpm-contracts/platform/.env.arc OWNER_PRIVATE_KEY.
+ * Loads ETH key from apps/resolver-agent/.env RESOLVER_PRIVATE_KEY or,
+ * if present, apps/grotinz-contracts/platform/.env.arc OWNER_PRIVATE_KEY.
  *
  * Usage:
  *   pnpm --filter @grotinz/resolver-agent exec tsx registry/registerAgent.ts
@@ -62,7 +62,7 @@ async function mcpCall(name: string, args: Json): Promise<Json> {
 function loadEthKey(): Hex {
   const candidates = [
     resolve(__dirname, "../.env"),
-    resolve(__dirname, "../../../packages/stpm-contracts/platform/.env.arc"),
+    resolve(__dirname, "../../../apps/grotinz-contracts/platform/.env.arc"),
   ];
   for (const p of candidates) {
     try {

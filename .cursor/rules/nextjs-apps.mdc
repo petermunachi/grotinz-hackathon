@@ -15,5 +15,5 @@ alwaysApply: false
 
 ## Shared
 
-- Use `@stpm/contracts` workspace import for ABIs/types — do not duplicate generated files.
+- Use `@grotinz/contracts` workspace import for ABIs/types — do not duplicate generated files.
 - `NEXT_PUBLIC_*` vars are build-time for Next.js; server vars need runtime + build on deploy hosts.

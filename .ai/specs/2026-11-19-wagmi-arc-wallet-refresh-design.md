@@ -36,13 +36,13 @@ The Grotinz app targets **ARC testnet (`5042002`)** but wallet plumbing still mi
 - Native payment / challenge-bond contract changes or redeploy
 - Connect-modal visual redesign / RainbowKit / AppKit
 - Making Polygon (or other L2s) a primary product path
-- Changes to `apps/bot-frontend`, `apps/bot-backend`, or `@stpm/contracts` runtime
+- Changes to `apps/bot-frontend`, `apps/bot-backend`, or `@grotinz/contracts` runtime
 - Committing / pushing unless explicitly requested
 
 ## Affected packages
 
 - [x] `apps/app` — wagmi/viem, connectors, chains, network UX, labels
-- [ ] `packages/stpm-contracts` — none (this sprint)
+- [ ] `apps/grotinz-contracts` — none (this sprint)
 - [ ] `apps/bot-frontend` — none
 - [ ] `apps/bot-backend` — none
 - [ ] `apps/verify-backend` — none (chain id `5042002` must remain aligned)

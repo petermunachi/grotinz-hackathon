@@ -12,7 +12,7 @@ if [[ ! -f .env ]]; then
 fi
 
 API_KEY="$(grep '^API_KEY=' .env | tail -1 | cut -d= -f2- | tr -d '"')"
-RELAYER_ID="${OZ_RELAYER_ID:-stpm-polygon}"
+RELAYER_ID="${OZ_RELAYER_ID:-grotinz-polygon}"
 OZ_URL="${OZ_RELAYER_URL:-http://localhost:8080}"
 OZ_URL="${OZ_URL%/}"
 
@@ -22,9 +22,9 @@ from pathlib import Path
 
 data = json.loads(Path("config/config.json").read_text())
 for relayer in data.get("relayers", []):
-    if relayer.get("id") == "stpm-polygon":
+    if relayer.get("id") == "grotinz-polygon":
         policies = dict(relayer.get("policies", {}))
-        # Deposit-wallet STPM commits call DepositWallet.execute(wallet, sig) directly.
+        # Deposit-wallet Grotinz commits call DepositWallet.execute(wallet, sig) directly.
         # Per-user wallet addresses cannot be enumerated in a static whitelist.
         # OZ treats Some([]) as "enforce whitelist with zero entries" (blocks all).
         # null / omitted disables the whitelist policy entirely.
@@ -32,7 +32,7 @@ for relayer in data.get("relayers", []):
         print(json.dumps({"policies": policies}))
         break
 else:
-    raise SystemExit("stpm-polygon relayer not found in config/config.json")
+    raise SystemExit("grotinz-polygon relayer not found in config/config.json")
 PY
 )"
 

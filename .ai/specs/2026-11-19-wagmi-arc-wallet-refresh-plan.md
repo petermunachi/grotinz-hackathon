@@ -690,7 +690,7 @@ pnpm --filter grotinz-app lint
 
 - [ ] **Step 3: Confirm native payment/bond remains unstarted**
 
-No changes under `packages/stpm-contracts` for native `msg.value`. Follow-up doc stays design-only.
+No changes under `apps/grotinz-contracts` for native `msg.value`. Follow-up doc stays design-only.
 
 ---
 

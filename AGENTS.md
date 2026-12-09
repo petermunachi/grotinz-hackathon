@@ -12,9 +12,9 @@ pnpm + Turborepo workspace for **Grotinz**: identity-gated P2P prediction market
 | `apps/verify-backend` | `@grotinz/verify-backend` | Express | Eligibility pass signer + Verify & Access |
 | `apps/resolver-agent` | `@grotinz/resolver-agent` | Express + Gemini | AI market resolver + Concordium anchors |
 | `apps/checker-agent` | `@grotinz/checker-agent` | Express + Gemini | Dispute checker voters |
-| `apps/stpm-contracts` | `@stpm/contracts` | TypeScript bindings | Vendored ABIs / Typechain / Graph helpers |
+| `apps/grotinz-contracts` | `@grotinz/contracts` | TypeScript bindings | Vendored ABIs / Typechain / Graph helpers |
 
-On-chain markets are deployed on Arc testnet. Solidity sources are omitted; use `@stpm/contracts` for app bindings.
+On-chain markets are deployed on Arc testnet. Solidity sources are omitted; use `@grotinz/contracts` for app bindings.
 
 ## Prerequisites
 

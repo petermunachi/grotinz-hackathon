@@ -54,7 +54,7 @@ Anyone can call `createVirtualMarket`, `commitToVirtualMarket`, and `challengeSe
 ## Affected packages
 
 - [x] `apps/verify-backend` — new
-- [x] `packages/stpm-contracts` — gate + ABI
+- [x] `apps/grotinz-contracts` — gate + ABI
 - [x] `apps/app` — Verify UI + pass on txs + ARC/local chain config
 - [x] `grotinz-hackathon` — compose file, workspace wiring, env docs
 - [ ] `apps/bot-frontend` — none
@@ -222,7 +222,7 @@ On-chain: custom errors from `_requireEligible` (wallet / deadline / policy / si
 
 ## Testing strategy (TDD)
 
-1. **Contracts:** Write eligibility unit tests first (happy path + wrong wallet / expired / bad policy / bad signature) → implement mixin + ABI → update existing create/commit/challenge suites via pass helper → `pnpm --filter @stpm/contracts test`.
+1. **Contracts:** Write eligibility unit tests first (happy path + wrong wallet / expired / bad policy / bad signature) → implement mixin + ABI → update existing create/commit/challenge suites via pass helper → `pnpm --filter @grotinz/contracts test`.
 2. **verify-backend:** Claim body shape, SIWE recovery, EIP-712 digest parity with Hardhat helper, session gating for `/v1/pass`, health probe (verifier mocked).
 3. **App:** Build/typecheck after wiring; manual E2E checklist when Docker keys available.
 4. **Completion gate:** evidence from commands below before claiming done (no deploy).
@@ -234,7 +234,7 @@ curl -s http://localhost:8000/health
 
 pnpm --filter @grotinz/verify-backend test
 pnpm --filter @grotinz/verify-backend build
-pnpm --filter @stpm/contracts test
+pnpm --filter @grotinz/contracts test
 pnpm contracts:build
 pnpm --filter grotinz-app build
 pnpm lint

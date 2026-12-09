@@ -45,7 +45,7 @@ On **ARC testnet**, gas is **native USDC (18 decimals)**. Markets and challenge 
 
 ## Affected packages
 
-- [x] `packages/stpm-contracts` — Solidity, deploy helpers, tests, subgraph
+- [x] `apps/grotinz-contracts` — Solidity, deploy helpers, tests, subgraph
 - [x] `apps/app` — payable txs, balances, labels, create-market payment choice
 - [x] Goldsky / subgraph deploy
 - [x] Fee / vault / buyback contracts in-repo
@@ -121,7 +121,7 @@ Native balance held on MOM / FeeRouter as today for ERC-20
 
 ```bash
 pnpm contracts:build
-pnpm --filter @stpm/contracts test   # include new native suites
+pnpm --filter @grotinz/contracts test   # include new native suites
 # bytecode size script / Hardhat artifact check ≤ 24576
 pnpm --filter grotinz-app exec tsc --noEmit
 ```

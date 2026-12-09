@@ -21,7 +21,7 @@
 - Full Concordium Verify & Access path in app + backend; local compose only for verifier.
 - No Coolify Dockerfiles in this work.
 - Do **not** commit unless the user explicitly asks; skip commit steps otherwise.
-- Submodule remotes: contracts changes live in `packages/stpm-contracts`; app changes in `apps/app`; parent gets compose + `apps/verify-backend`.
+- Submodule remotes: contracts changes live in `apps/grotinz-contracts`; app changes in `apps/app`; parent gets compose + `apps/verify-backend`.
 - Package manager: pnpm only; Node 22.18.0.
 - Never commit secrets (`.env`, `private.export`, private keys).
 
@@ -31,14 +31,14 @@
 
 | Path | Responsibility |
 |------|----------------|
-| `packages/stpm-contracts/platform/contracts/EligibilityGate.sol` | EIP-712 pass struct, storage, `_requireEligible`, admin setters |
-| `packages/stpm-contracts/platform/contracts/MarketCore.sol` | Inherit gate; change create/commit signatures; call `_requireEligible` |
-| `packages/stpm-contracts/platform/contracts/MarketOutcomeOracle.sol` | Change `challengeSetResult` signature; call `_requireEligible` |
-| `packages/stpm-contracts/platform/helpers/eligibility.ts` | Sign EIP-712 passes for tests |
-| `packages/stpm-contracts/platform/helpers/deployment.ts` | After deploy, `setEligibilitySigner` + `setAcceptedPolicyId` |
-| `packages/stpm-contracts/platform/helpers/index.ts` | Re-export eligibility helper |
-| `packages/stpm-contracts/platform/test/unit-test/EligibilityPass.test.ts` | Focused gate tests |
-| `packages/stpm-contracts/platform/test/unit-test/0-CreateVirtualMarket.test.ts` (and other create/commit/challenge callers) | Pass helper on every gated call |
+| `apps/grotinz-contracts/platform/contracts/EligibilityGate.sol` | EIP-712 pass struct, storage, `_requireEligible`, admin setters |
+| `apps/grotinz-contracts/platform/contracts/MarketCore.sol` | Inherit gate; change create/commit signatures; call `_requireEligible` |
+| `apps/grotinz-contracts/platform/contracts/MarketOutcomeOracle.sol` | Change `challengeSetResult` signature; call `_requireEligible` |
+| `apps/grotinz-contracts/platform/helpers/eligibility.ts` | Sign EIP-712 passes for tests |
+| `apps/grotinz-contracts/platform/helpers/deployment.ts` | After deploy, `setEligibilitySigner` + `setAcceptedPolicyId` |
+| `apps/grotinz-contracts/platform/helpers/index.ts` | Re-export eligibility helper |
+| `apps/grotinz-contracts/platform/test/unit-test/EligibilityPass.test.ts` | Focused gate tests |
+| `apps/grotinz-contracts/platform/test/unit-test/0-CreateVirtualMarket.test.ts` (and other create/commit/challenge callers) | Pass helper on every gated call |
 | `apps/verify-backend/**` | New Express service |
 | `infra/docker-compose.concordium-verifier.yml` | Local Credential Verification Service |
 | `apps/app/lib/eligibility/**` | Client API + pass cache |
@@ -52,13 +52,13 @@
 ### Task 1: EligibilityGate mixin + focused Hardhat tests (TDD)
 
 **Files:**
-- Create: `packages/stpm-contracts/platform/contracts/EligibilityGate.sol`
-- Create: `packages/stpm-contracts/platform/helpers/eligibility.ts`
-- Create: `packages/stpm-contracts/platform/test/unit-test/EligibilityPass.test.ts`
-- Modify: `packages/stpm-contracts/platform/helpers/index.ts` (export helper)
-- Modify: `packages/stpm-contracts/platform/contracts/MarketCore.sol` (inherit + storage init hook + create/commit signatures)
-- Modify: `packages/stpm-contracts/platform/contracts/MarketOutcomeOracle.sol` (`challengeSetResult` signature)
-- Modify: `packages/stpm-contracts/platform/helpers/deployment.ts` (set signer + policy after deploy)
+- Create: `apps/grotinz-contracts/platform/contracts/EligibilityGate.sol`
+- Create: `apps/grotinz-contracts/platform/helpers/eligibility.ts`
+- Create: `apps/grotinz-contracts/platform/test/unit-test/EligibilityPass.test.ts`
+- Modify: `apps/grotinz-contracts/platform/helpers/index.ts` (export helper)
+- Modify: `apps/grotinz-contracts/platform/contracts/MarketCore.sol` (inherit + storage init hook + create/commit signatures)
+- Modify: `apps/grotinz-contracts/platform/contracts/MarketOutcomeOracle.sol` (`challengeSetResult` signature)
+- Modify: `apps/grotinz-contracts/platform/helpers/deployment.ts` (set signer + policy after deploy)
 
 **Interfaces:**
 - Produces: `struct EligibilityPass { address wallet; uint256 deadline; bytes32 policyId; }`
@@ -201,7 +201,7 @@ describe('EligibilityPass gate', function () {
 - [ ] **Step 2: Run tests — expect FAIL**
 
 ```bash
-cd "packages/stpm-contracts/platform" && pnpm exec hardhat test test/unit-test/EligibilityPass.test.ts
+cd "apps/grotinz-contracts/platform" && pnpm exec hardhat test test/unit-test/EligibilityPass.test.ts
 ```
 
 Expected: compile errors and/or missing `EligibilityPass` args / custom errors.
@@ -378,7 +378,7 @@ Default in tests: if omitted, set signer to `deployer.address` and policy to `EL
 - [ ] **Step 7: Run eligibility tests — expect PASS**
 
 ```bash
-pnpm --filter @stpm/contracts exec hardhat test test/unit-test/EligibilityPass.test.ts
+pnpm --filter @grotinz/contracts exec hardhat test test/unit-test/EligibilityPass.test.ts
 ```
 
 Expected: all EligibilityPass tests green.
@@ -386,7 +386,7 @@ Expected: all EligibilityPass tests green.
 - [ ] **Step 8: Commit (only if user asked)**
 
 ```bash
-# inside packages/stpm-contracts
+# inside apps/grotinz-contracts
 git add contracts/EligibilityGate.sol contracts/MarketCore.sol contracts/MarketOutcomeOracle.sol helpers/eligibility.ts helpers/deployment.ts helpers/index.ts test/unit-test/EligibilityPass.test.ts
 git commit -m "$(cat <<'EOF'
 feat: add EIP-712 eligibility gate on create/commit/challenge
@@ -400,16 +400,16 @@ EOF
 ### Task 2: Update existing Hardhat suites for breaking ABI
 
 **Files:**
-- Modify: all tests calling `createVirtualMarket` / `commitToVirtualMarket` / `challengeSetResult` under `packages/stpm-contracts/platform/test/` (at least `unit-test/0-CreateVirtualMarket.test.ts`, `1-CommitToVirtualMarket.test.ts`, `2-ResolveVirtualMarket.test.ts`, `5-MarketReferralModule.test.ts`, `MarketCreatorManager.test.ts`, `vm-creation.test.ts`, and any navi tests that call these).
+- Modify: all tests calling `createVirtualMarket` / `commitToVirtualMarket` / `challengeSetResult` under `apps/grotinz-contracts/platform/test/` (at least `unit-test/0-CreateVirtualMarket.test.ts`, `1-CommitToVirtualMarket.test.ts`, `2-ResolveVirtualMarket.test.ts`, `5-MarketReferralModule.test.ts`, `MarketCreatorManager.test.ts`, `vm-creation.test.ts`, and any navi tests that call these).
 
 **Interfaces:**
 - Consumes: `signEligibilityPass`, `ELIGIBILITY_POLICY_ID`, deploy helper signer wiring
-- Produces: green full `@stpm/contracts` test suite
+- Produces: green full `@grotinz/contracts` test suite
 
 - [ ] **Step 1: Grep call sites**
 
 ```bash
-rg -n "createVirtualMarket|commitToVirtualMarket|challengeSetResult" packages/stpm-contracts/platform/test packages/stpm-contracts/platform/scripts --glob '!**/generated/**'
+rg -n "createVirtualMarket|commitToVirtualMarket|challengeSetResult" apps/grotinz-contracts/platform/test apps/grotinz-contracts/platform/scripts --glob '!**/generated/**'
 ```
 
 - [ ] **Step 2: For each call, add pass + signature**
@@ -435,7 +435,7 @@ Prefer a tiny local helper `async function eligible(caller)` in each describe to
 - [ ] **Step 3: Run full contract tests**
 
 ```bash
-pnpm --filter @stpm/contracts test
+pnpm --filter @grotinz/contracts test
 ```
 
 Expected: PASS. Fix any remaining call sites until green.
@@ -830,7 +830,7 @@ export const arcTestnet = {
 ```bash
 pnpm --filter @grotinz/verify-backend test
 pnpm --filter @grotinz/verify-backend build
-pnpm --filter @stpm/contracts test
+pnpm --filter @grotinz/contracts test
 pnpm contracts:build
 pnpm --filter grotinz-app build
 pnpm lint

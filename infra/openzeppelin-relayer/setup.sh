@@ -36,7 +36,7 @@ generate_webhook_key() {
 
 # Compliant with OZ keystore password rules (12+ chars, upper, lower, digit, special).
 generate_keystore_passphrase() {
-  printf 'StpmRelayer!%s' "$(openssl rand -hex 4)"
+  printf 'GrotinzRelayer!%s' "$(openssl rand -hex 4)"
 }
 
 # OZ requires base64-encoded 32-byte AES key for Redis storage encryption.
@@ -103,9 +103,9 @@ ensure_env_file() {
   KEYSTORE_PASSPHRASE="$(read_env_value KEYSTORE_PASSPHRASE)"
   OZ_RELAYER_VERSION="$(read_env_value OZ_RELAYER_VERSION)"
   POLYGON_RPC_URL="$(read_env_value POLYGON_RPC_URL)"
-  STPM_PLATFORM_CONTRACT_ADDRESS="$(read_env_value STPM_PLATFORM_CONTRACT_ADDRESS)"
-  STPM_PLATFORM_REFERRAL_CONTRACT_ADDRESS="$(read_env_value STPM_PLATFORM_REFERRAL_CONTRACT_ADDRESS)"
-  STPM_PAYMENT_TOKEN_ADDRESS="$(read_env_value STPM_PAYMENT_TOKEN_ADDRESS)"
+  GROTINZ_PLATFORM_CONTRACT_ADDRESS="$(read_env_value GROTINZ_PLATFORM_CONTRACT_ADDRESS)"
+  GROTINZ_PLATFORM_REFERRAL_CONTRACT_ADDRESS="$(read_env_value GROTINZ_PLATFORM_REFERRAL_CONTRACT_ADDRESS)"
+  GROTINZ_PAYMENT_TOKEN_ADDRESS="$(read_env_value GROTINZ_PAYMENT_TOKEN_ADDRESS)"
 }
 
 clone_vendor() {
@@ -192,7 +192,7 @@ Setup complete.
 Next steps:
   1. Fund the relayer signer wallet with POL on Polygon mainnet (chain 137).
      After starting the relayer, inspect the wallet address via:
-       curl -s http://localhost:8080/api/v1/relayers/stpm-polygon \\
+       curl -s http://localhost:8080/api/v1/relayers/grotinz-polygon \\
          -H "Authorization: Bearer \${API_KEY}"
   2. Start the stack from repo root:
        pnpm dev:relayer

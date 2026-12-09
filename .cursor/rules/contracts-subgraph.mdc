@@ -1,18 +1,18 @@
 ---
-description: Hardhat contracts and subgraph in @stpm/contracts
-globs: packages/stpm-contracts/**/*
+description: Contract bindings in @grotinz/contracts
+globs: apps/grotinz-contracts/**/*
 alwaysApply: false
 ---
 
-# @stpm/contracts
+# @grotinz/contracts
 
-Package path: `packages/stpm-contracts/platform`.
+Package path: `apps/grotinz-contracts`.
 
 ## Commands
 
 ```bash
-pnpm --filter @stpm/contracts build    # compile + graph:codegen
-pnpm --filter @stpm/contracts test
+pnpm --filter @grotinz/contracts build    # compile + graph:codegen
+pnpm --filter @grotinz/contracts test
 ```
 
 ## Outputs
@@ -20,7 +20,7 @@ pnpm --filter @stpm/contracts test
 - `artifacts/`, `lib/generated/` (Typechain)
 - `subgraph/generated/` (Graph codegen)
 
-Downstream apps import `@stpm/contracts`. After ABI/schema changes, rebuild contracts then rebuild consuming apps.
+Downstream apps import `@grotinz/contracts`. After ABI/schema changes, rebuild contracts then rebuild consuming apps.
 
 ## Deploy
 

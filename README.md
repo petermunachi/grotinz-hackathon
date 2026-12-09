@@ -27,12 +27,12 @@ Betting and settlement stay on **Ethereum (Arc testnet)**. Concordium provides V
 | `apps/verify-backend` | `@grotinz/verify-backend` | SIWE + Verify & Access proxy + EIP-712 pass signer |
 | `apps/resolver-agent` | `@grotinz/resolver-agent` | Gemini resolver, Concordium anchors, Agent Registry badge check |
 | `apps/checker-agent` | `@grotinz/checker-agent` | Dispute reviewers (run 2–3 instances) that vote on-chain |
-| `apps/stpm-contracts` | `@stpm/contracts` | Vendored ABIs / Typechain / Graph helpers (no Solidity sources) |
+| `apps/grotinz-contracts` | `@grotinz/contracts` | Vendored ABIs / Typechain / Graph helpers (no Solidity sources) |
 | `infra/concordium-verifier` | — | Local Concordium verifier notes |
 | `Doc.md` | — | Full hackathon build plan + path to production (written) |
 | `docs/ARCHITECTURE.md` | — | One-page system diagram |
 
-Solidity sources are not in this public tree. Markets are **deployed on Arc testnet**; `apps/stpm-contracts` ships the bindings the dApp needs to talk to them.
+Solidity sources are not in this public tree. Markets are **deployed on Arc testnet**; `apps/grotinz-contracts` ships the bindings the dApp needs to talk to them.
 
 ## Prerequisites
 
@@ -57,6 +57,19 @@ Copy env examples (never commit real keys):
 | Checker | `apps/checker-agent/.env.example` |
 
 **Indexer:** Arc demo uses Goldsky `grotinz-arc-testnet/1.1.4` (`apps/app/public.env.arc`).
+
+## Concordium testnet links
+
+| What | Link |
+|------|------|
+| CCDScan (testnet) | https://testnet.ccdscan.io/ |
+| CCDExplorer (testnet) | https://ccdexplorer.io/testnet |
+| Resolver agent badge check (`JyP9YQ1XaPoe8jJNXF1pK`, Active) | https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9YQ1XaPoe8jJNXF1pK?network=testnet |
+| Agent owner account (CCDScan) | https://testnet.ccdscan.io/?dcount=1&dentity=account&daddress=4PcwwFzBtoimE8PxoydKcjvMqJ7U6uFPJRD1MxfqmuHh7Yu3Br |
+| Agent owner account (CCDExplorer) | https://ccdexplorer.io/testnet/account/4PcwwFzBtoimE8PxoydKcjvMqJ7U6uFPJRD1MxfqmuHh7Yu3Br |
+| Example `RegisterData` evidence tx | https://ccdexplorer.io/testnet/transaction/d9a849ee851563253d11e7c8b90f26da2af4d3a3dd04a4c1587e0ce9e22355da |
+| Another evidence tx | https://ccdexplorer.io/testnet/transaction/f452fb03614557ef897f68c11ae427aec858595cb074ba598583d0c7bd42ef38 |
+| Challenge evidence tx | https://ccdexplorer.io/testnet/transaction/1cac42c4eae41414f53b96d1d8b55f2494c71a299bf86038789b2defdd6d1f64 |
 
 ## Run
 

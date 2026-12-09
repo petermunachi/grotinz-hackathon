@@ -1,6 +1,6 @@
+import { shallowEqual } from "react-redux";
 import { useResolverReceipt } from "hooks/useResolverReceipt";
 import { ResultUpdateAction } from "lib/graph";
-import { shallowEqual } from "react-redux";
 import { useAppSelector } from "redux/store";
 
 const BADGE_CHECK_BASE = "https://agent-registry-mcp.concordium.com/v1/check-badge";

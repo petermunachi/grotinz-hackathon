@@ -8,7 +8,8 @@ while ! curl -H "Content-Type: application/json" -X POST --data '{"id":0,"jsonrp
   sleep 0.5
 done
 
-cd packages/stpm-contracts/platform
+# Bindings-only snapshot: Solidity platform tree not vendored; path kept for full monorepo layouts.
+cd apps/grotinz-contracts/platform
 
 cp .env.docker .env
 

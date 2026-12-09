@@ -17,7 +17,7 @@
 - Keep operator `finalizeChallenge` as emergency fallback
 - Out of scope: x402 (#5), verified-host UI (#6), on-chain badge oracle
 - No commits unless the user asks
-- Submodules: contracts in `packages/stpm-contracts`; app in `apps/app`; parent for resolver/checker packages
+- Submodules: contracts in `apps/grotinz-contracts`; app in `apps/app`; parent for resolver/checker packages
 - After ABI change: `pnpm contracts:build` then refresh app types
 
 ---
@@ -39,10 +39,10 @@
 ### Task 1: Contracts — host block + evidence hash + checker votes
 
 **Files:**
-- Modify: `packages/stpm-contracts/platform/contracts/MarketOutcomeOracle.sol`
-- Modify: `packages/stpm-contracts/platform/lib/helpers/sol-enums.ts`
+- Modify: `apps/grotinz-contracts/platform/contracts/MarketOutcomeOracle.sol`
+- Modify: `apps/grotinz-contracts/platform/lib/helpers/sol-enums.ts`
 - Modify: enum wrappers / subgraph mirrors as required by existing patterns
-- Create/Modify: `packages/stpm-contracts/platform/test/unit-test/ChallengeCheckers.test.ts`
+- Create/Modify: `apps/grotinz-contracts/platform/test/unit-test/ChallengeCheckers.test.ts`
 - Update: helpers that call `challengeSetResult` (e.g. `helpers/gated-market-calls.ts`, demo scripts) to pass `bytes32 evidenceHash`
 
 **Interfaces:**
@@ -89,7 +89,7 @@ Follow existing fixtures from `AuthorizedResolver.test.ts` / `NativeChallengeBon
 - [ ] **Step 2: Run tests — expect FAIL**
 
 ```bash
-cd packages/stpm-contracts/platform && pnpm exec hardhat test test/unit-test/ChallengeCheckers.test.ts
+cd apps/grotinz-contracts/platform && pnpm exec hardhat test test/unit-test/ChallengeCheckers.test.ts
 ```
 
 - [ ] **Step 3: Implement Oracle changes**
@@ -146,7 +146,7 @@ Shrink `__gap` (e.g. 49 → account for `address[3]` + mappings live elsewhere; 
 - [ ] **Step 4: Run tests — expect PASS**
 
 ```bash
-cd packages/stpm-contracts/platform && pnpm exec hardhat test test/unit-test/ChallengeCheckers.test.ts
+cd apps/grotinz-contracts/platform && pnpm exec hardhat test test/unit-test/ChallengeCheckers.test.ts
 ```
 
 Also run related challenge tests that break on ABI change; fix call sites.
@@ -158,9 +158,9 @@ Also run related challenge tests that break on ABI change; fix call sites.
 ### Task 2: Subgraph — enum + challengeEvidenceHash + votes
 
 **Files:**
-- Modify: `packages/stpm-contracts/platform/subgraph/schema.graphql`
-- Modify: `packages/stpm-contracts/platform/subgraph/assemblyscript/result-update-action.ts`
-- Modify: `packages/stpm-contracts/platform/subgraph/assemblyscript/mapping.ts` (`handleResultUpdate` + new `ChallengeVote` handler)
+- Modify: `apps/grotinz-contracts/platform/subgraph/schema.graphql`
+- Modify: `apps/grotinz-contracts/platform/subgraph/assemblyscript/result-update-action.ts`
+- Modify: `apps/grotinz-contracts/platform/subgraph/assemblyscript/mapping.ts` (`handleResultUpdate` + new `ChallengeVote` handler)
 - Modify: `subgraph.template.yaml` eventHandlers
 - Modify: app `lib/helpers/sol-enums.ts` / generated schema after codegen
 
@@ -192,7 +192,7 @@ On `SomeoneChallengedSetResult`, if ABI/event exposes hash via resolution load f
 - [ ] **Step 3: `graph codegen` + `graph build`**
 
 ```bash
-pnpm --filter @stpm/contracts graph:codegen
+pnpm --filter @grotinz/contracts graph:codegen
 # or package script used in repo
 ```
 
@@ -255,7 +255,7 @@ Gemini prompt: given market title, set outcome, challenge outcome, resolver rati
 - Modify: `apps/app/web3Api/platformContract.ts` — add `evidenceHash: string` arg to `challengeSetResult`
 - Modify: `apps/app/components/betPage/shared/BettingBox/ChallengeResult/Body.tsx` — evidence fields, call evidence API, host disable
 - Create: `apps/app/lib/challenge/anchorEvidence.ts` (fetch `NEXT_PUBLIC_RESOLVER_AGENT_URL/v1/challenge-evidence`)
-- After contracts build: refresh `@stpm/contracts` / typechain consumed by app
+- After contracts build: refresh `@grotinz/contracts` / typechain consumed by app
 
 **Interfaces:**
 - `challengeSetResult(..., evidenceHash: \`0x${string}\`)`
@@ -272,7 +272,7 @@ Gemini prompt: given market title, set outcome, challenge outcome, resolver rati
 ### Task 6: Arc upgrade + demo wiring
 
 **Files:**
-- Create/Modify: `packages/stpm-contracts/platform/scripts/upgrade-mom-challenge-checkers.ts` (upgrade + `setAuthorizedCheckers`)
+- Create/Modify: `apps/grotinz-contracts/platform/scripts/upgrade-mom-challenge-checkers.ts` (upgrade + `setAuthorizedCheckers`)
 - Update demo scripts ABI calls with `evidenceHash`
 - Docs: short `apps/checker-agent/README.md` — run 3 instances
 

@@ -12,9 +12,6 @@ build/
 coverage/
 artifacts/
 cache/
-packages/stpm-contracts/platform/artifacts/
-packages/stpm-contracts/platform/cache/
-packages/stpm-contracts/platform/typechain-types/
 
 # Env / secrets (all variants)
 .env.*
@@ -28,7 +25,7 @@ packages/stpm-contracts/platform/typechain-types/
 **/.checker-wallets.json
 **/.env.checker-*
 **/.demo-*-market.json
-packages/stpm-contracts/platform/.demo-*.json
+apps/grotinz-contracts/.demo-*.json
 
 # Local IDE / tooling noise
 .vscode/
@@ -39,4 +36,7 @@ packages/stpm-contracts/platform/.demo-*.json
 
 # Contracts local deploy artifacts with env-ish backups
 **/.env.bak*
-packages/stpm-contracts/platform/.deploy-*.json
+apps/grotinz-contracts/.deploy-*.json
+
+# local seed artifacts
+scripts/.seed-lobby-markets.json

@@ -5,9 +5,9 @@ import { Trans } from '@lingui/react/macro';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useAppSelector } from 'redux/store';
+import { OPPONENT_IMAGE_FALLBACK, resolveOpponentImageSrc } from 'utils/opponentImage';
 
 import TimeInSelectedTimeZone from 'components/shared/TimeInSelectedTimeZone';
-import { ipfsHttpUrl } from 'utils/helpers';
 
 const useCountdown = (targetTimestamp: number | null) => {
   const [currentTime, setCurrentTime] = useState(() => Date.now());
@@ -101,15 +101,14 @@ const PredictionHeader = () => {
                     } h-10 w-10 rounded-full overflow-hidden ring-2 ring-white/95 bg-black`}
                   >
                     <Image
-                      src={
-                        opponent.image
-                          ? ipfsHttpUrl(opponent.image)
-                          : '/imgs/grotinz-logo.png'
-                      }
+                      src={resolveOpponentImageSrc(opponent.image, opponent.title, i)}
                       alt={`opponent-${i}`}
                       width={40}
                       height={40}
                       className="h-full w-full object-cover rounded-full"
+                      onError={(e) => {
+                        e.currentTarget.src = OPPONENT_IMAGE_FALLBACK;
+                      }}
                     />
                   </div>
                 ))}

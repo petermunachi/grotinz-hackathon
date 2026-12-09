@@ -1,6 +1,10 @@
+import { useState } from "react";
 import Image from "next/legacy/image";
-import getImageUrl from "utils/getImageUrl";
-import { extractIpfsHash } from "utils/helpers";
+import {
+  letterAvatar,
+  OPPONENT_IMAGE_FALLBACK,
+  resolveOpponentImageSrc,
+} from "utils/opponentImage";
 
 import { OpponentI } from "components/shared/Types.type";
 
@@ -10,16 +14,29 @@ interface PropsI {
   opponents: OpponentI[];
 }
 
-const OpponentImage = ({ src }: { src: string; }) => {
+const OpponentImage = ({
+  image,
+  title,
+  index,
+}: {
+  image?: string;
+  title?: string;
+  index: number;
+}) => {
+  const [src, setSrc] = useState(() => resolveOpponentImageSrc(image, title, index));
   return (
     <Image
       objectFit="cover"
-      src={getImageUrl(extractIpfsHash(src).base32Url)}
+      src={src}
       width={60}
       height={60}
       loading="eager"
-      alt="Opponent image"
+      alt={title || "Opponent image"}
       className="relative !m-auto overflow-hidden rounded-full bg-white"
+      onError={() => {
+        const next = letterAvatar(title || "?", index);
+        setSrc((prev) => (prev === next ? OPPONENT_IMAGE_FALLBACK : next));
+      }}
     />
   );
 };
@@ -30,15 +47,15 @@ const Opponents = ({ opponents }: PropsI) => {
   if (opponentsLength === 1) {
     return (
       <div className="mx-auto w-fit">
-        <OpponentImage src={opponents[0].image} />
+        <OpponentImage image={opponents[0].image} title={opponents[0].title} index={0} />
       </div>
     );
   } else if (opponentsLength === 2) {
     return (
       <div className="mx-auto flex items-center justify-center gap-6">
-        <OpponentImage src={opponents[0].image} />
+        <OpponentImage image={opponents[0].image} title={opponents[0].title} index={0} />
         <p className="text-2xl font-bold">VS</p>
-        <OpponentImage src={opponents[1].image} />
+        <OpponentImage image={opponents[1].image} title={opponents[1].title} index={1} />
       </div>
     );
   } else if (opponentsLength > 2) {

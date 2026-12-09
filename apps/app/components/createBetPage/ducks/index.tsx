@@ -1,5 +1,5 @@
+import { RoomEventInfo } from "@grotinz/contracts/contracts";
 import { createSlice, PayloadAction, Slice } from "@reduxjs/toolkit";
-import { RoomEventInfo } from "@stpm/contracts/contracts";
 import { TimeZone } from "@vvo/tzdb";
 import type { RootStateT } from "redux/store";
 import { CategoryIdEnum } from "utils/categories";

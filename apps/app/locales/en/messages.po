@@ -161,7 +161,7 @@ msgstr "{progressLabel}% claimed"
 #~ msgid "{rake}% is the hosting fee charged on this prediction market by the market owner."
 #~ msgstr "{rake}% is the hosting fee charged on this prediction market by the market owner."
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:672
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:700
 msgid "{resolutionPeriodMinutes} mins after closing"
 msgstr "{resolutionPeriodMinutes} mins after closing"
 
@@ -186,11 +186,11 @@ msgstr "{usdcLabel} USDC → {navitLabel} NAVIT burned"
 msgid "<0>{0}</0> Filters On"
 msgstr "<0>{0}</0> Filters On"
 
-#: components/shared/ConnectWallet/ConnectWalletModal/Connect.tsx:103
+#: components/shared/ConnectWallet/ConnectWalletModal/Connect.tsx:48
 msgid "<0>*</0> For  <1>Metamask</1> choose <2>WalletConnect</2>."
 msgstr "<0>*</0> For  <1>Metamask</1> choose <2>WalletConnect</2>."
 
-#: utils/betState.tsx:176
+#: utils/betState.tsx:180
 msgid "<0>Betting is closed</0><1/><2/><3>Bet creator did not input the result within 5 hours of the scheduled Result time.</3><4/><5>Admin will set the result soon.</5>"
 msgstr "<0>Betting is closed</0><1/><2/><3>Bet creator did not input the result within 5 hours of the scheduled Result time.</3><4/><5>Admin will set the result soon.</5>"
 
@@ -399,27 +399,7 @@ msgstr "All NAVI consolation has been claimed."
 msgid "Allowance: {allowanceLabel} NAVIT"
 msgstr "Allowance: {allowanceLabel} NAVIT"
 
-#: pages/index.tsx:50
-#: pages/m/[id].tsx:77
-#: pages/m/index.tsx:69
-#: pages/m/pm/[conditionId].tsx:68
-#: components/createBetPage/MakePrediction.tsx:142
-#: pages/make-prediction.tsx:23
-msgid "Grotinz - Make Prediction"
-msgstr "Grotinz - Make Prediction"
-
-#: pages/admin-navi-ops.tsx:12
-msgid "Grotinz - NAVI Ops"
-msgstr "Grotinz - NAVI Ops"
-
-#: pages/navi/stats.tsx:12
-msgid "Grotinz - NAVI Stats"
-msgstr "Grotinz - NAVI Stats"
-
-#: pages/admin-referral.tsx:12
-#: components/shared/PWA/IOSChromeModal.tsx:36
-#: components/shared/PWA/SafariModal.tsx:50
-#: components/betPage/SPA/ActiveBet.tsx:642
+#: components/betPage/SPA/ActiveBet.tsx:671
 #: components/navi/NaviCreatorLocksProfile.tsx:62
 #: pages/m/commitments.tsx:85
 msgid "Amount"
@@ -437,16 +417,16 @@ msgstr "Amount"
 msgid "Any"
 msgstr "Any"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:692
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:720
 msgid "Anyone on the lobby can view and join this bet"
 msgstr "Anyone on the lobby can view and join this bet"
 
-#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:247
-#: components/betPage/SPA/ActiveBet.tsx:761
+#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:339
+#: components/betPage/SPA/ActiveBet.tsx:790
 msgid "Approval"
 msgstr "Approval"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:419
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:444
 msgid "Approval successful."
 msgstr "Approval successful."
 
@@ -454,8 +434,8 @@ msgstr "Approval successful."
 #~ msgid "Approval transaction failed."
 #~ msgstr "Approval transaction failed."
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:341
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:371
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:348
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:393
 msgid "Approval transaction was cancelled or failed."
 msgstr "Approval transaction was cancelled or failed."
 
@@ -523,7 +503,7 @@ msgstr "Assignment"
 #~ msgid "Avg. price"
 #~ msgstr "Avg. price"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:408
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:433
 msgid "Awaiting approval confirmation..."
 msgstr "Awaiting approval confirmation..."
 
@@ -533,7 +513,7 @@ msgstr "awaiting result"
 
 #: components/layouts/BetListLayout/betList/shared/BetStatusIcon.tsx:48
 #: components/layouts/BetListLayout/betList/THead/Filter/BetStatus/index.tsx:49
-#: components/profileUi/Profile/UserProfile.tsx:254
+#: components/profileUi/Profile/UserProfile.tsx:257
 msgid "Awaiting Result"
 msgstr "Awaiting Result"
 
@@ -557,7 +537,7 @@ msgstr "Back to Lobby"
 msgid "Back to wallet selection"
 msgstr "Back to wallet selection"
 
-#: components/betPage/SPA/ActiveBet.tsx:662
+#: components/betPage/SPA/ActiveBet.tsx:691
 msgid "Balance"
 msgstr "Balance"
 
@@ -579,20 +559,20 @@ msgstr "Bet"
 #~ msgid "Bet {betStateStatus}"
 #~ msgstr "Bet {betStateStatus}"
 
-#. placeholder {0}: paymentToken.symbol
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:222
+#. placeholder {0}: paymentTokenLabel(paymentToken.symbol, paymentToken.address)
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:232
 msgid "Bet amount cannot be 0 {0}"
 msgstr "Bet amount cannot be 0 {0}"
 
-#. placeholder {0}: paymentToken.symbol
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:235
-#: components/betPage/SPA/ActiveBet.tsx:372
+#. placeholder {0}: paymentTokenLabel(paymentToken.symbol, paymentToken.address)
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:245
+#: components/betPage/SPA/ActiveBet.tsx:389
 msgid "Bet amount cannot exceed {bigDecimalMaxCommitmentAmount} {0}"
 msgstr "Bet amount cannot exceed {bigDecimalMaxCommitmentAmount} {0}"
 
-#. placeholder {0}: paymentToken.symbol
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:227
-#: components/betPage/SPA/ActiveBet.tsx:364
+#. placeholder {0}: paymentTokenLabel(paymentToken.symbol, paymentToken.address)
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:237
+#: components/betPage/SPA/ActiveBet.tsx:381
 msgid "Bet amount must be at least {bigDecimalMinCommitmentAmount} {0}"
 msgstr "Bet amount must be at least {bigDecimalMinCommitmentAmount} {0}"
 
@@ -605,7 +585,7 @@ msgid "Bet At"
 msgstr "Bet At"
 
 #: components/betPage/shared/BettingBox/shared/BetBy.tsx:19
-#: components/betPage/SPA/PredictionHeader.tsx:131
+#: components/betPage/SPA/PredictionHeader.tsx:129
 msgid "Bet by"
 msgstr "Bet by"
 
@@ -613,11 +593,11 @@ msgstr "Bet by"
 msgid "Bet close time is required"
 msgstr "Bet close time is required"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:245
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:252
 msgid "Bet creation waiting to be mined at"
 msgstr "Bet creation waiting to be mined at"
 
-#: utils/betState.tsx:121
+#: utils/betState.tsx:125
 msgid "Bet creator will input result at shown Result time"
 msgstr "Bet creator will input result at shown Result time"
 
@@ -641,20 +621,20 @@ msgstr "Bet end"
 msgid "Bet end time must be at least 10 minutes before result time"
 msgstr "Bet end time must be at least 10 minutes before result time"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:674
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:702
 msgid "Bet ends"
 msgstr "Bet ends"
 
-#: utils/betState.tsx:105
-#: utils/betState.tsx:169
+#: utils/betState.tsx:109
+#: utils/betState.tsx:173
 msgid "Bet is closed"
 msgstr "Bet is closed"
 
-#: utils/betState.tsx:94
+#: utils/betState.tsx:98
 msgid "Bet is open"
 msgstr "Bet is open"
 
-#: utils/betState.tsx:107
+#: utils/betState.tsx:111
 msgid "Bet is unresolvable because there weren’t bets on at least two outcomes."
 msgstr "Bet is unresolvable because there weren’t bets on at least two outcomes."
 
@@ -662,8 +642,8 @@ msgstr "Bet is unresolvable because there weren’t bets on at least two outcome
 msgid "Bet List"
 msgstr "Bet List"
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:327
-#: components/betPage/SPA/ActiveBet.tsx:615
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:348
+#: components/betPage/SPA/ActiveBet.tsx:644
 msgid "Bet on"
 msgstr "Bet on"
 
@@ -671,7 +651,7 @@ msgstr "Bet on"
 msgid "Bet option details"
 msgstr "Bet option details"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:622
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:650
 msgid "BET OPTIONS"
 msgstr "BET OPTIONS"
 
@@ -687,11 +667,15 @@ msgstr "BET OPTIONS"
 #~ msgid "Bet Resolved"
 #~ msgstr "Bet Resolved"
 
-#: utils/betState.tsx:202
+#: utils/betState.tsx:212
 msgid "Bet result set by Bet creator"
 msgstr "Bet result set by Bet creator"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:662
+#: utils/betState.tsx:210
+msgid "Bet result set by Grotinz Resolver"
+msgstr "Bet result set by Grotinz Resolver"
+
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:690
 msgid "BET RULES"
 msgstr "BET RULES"
 
@@ -711,7 +695,7 @@ msgstr "Bet start time is required"
 msgid "Bet start time must be before bet close time"
 msgstr "Bet start time must be before bet close time"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:525
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:553
 msgid "Bet start time must be in the future"
 msgstr "Bet start time must be in the future"
 
@@ -719,12 +703,12 @@ msgstr "Bet start time must be in the future"
 msgid "Bet start time should be set to a future point in time"
 msgstr "Bet start time should be set to a future point in time"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:664
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:692
 msgid "Bet starts"
 msgstr "Bet starts"
 
 #: components/layouts/BetListLayout/betList/THead/Filter/BetStatus/index.tsx:78
-#: components/profileUi/Profile/UserProfile.tsx:234
+#: components/profileUi/Profile/UserProfile.tsx:237
 msgid "Bet Status"
 msgstr "Bet Status"
 
@@ -734,7 +718,7 @@ msgid "Bet Summary"
 msgstr "Bet Summary"
 
 #: components/createBetPage/Main/BetOptionDetails/BetVideo.tsx:14
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:657
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:685
 msgid "Bet Video (Optional)"
 msgstr "Bet Video (Optional)"
 
@@ -746,13 +730,13 @@ msgstr "Bet Video URL"
 #~ msgid "Bet Volume"
 #~ msgstr "Bet Volume"
 
-#: utils/betState.tsx:132
-#: utils/betState.tsx:138
-#: utils/betState.tsx:148
+#: utils/betState.tsx:136
+#: utils/betState.tsx:142
+#: utils/betState.tsx:152
 msgid "Bet was cancelled"
 msgstr "Bet was cancelled"
 
-#: utils/betState.tsx:154
+#: utils/betState.tsx:158
 msgid "Bet was resolved"
 msgstr "Bet was resolved"
 
@@ -773,7 +757,7 @@ msgstr "Bets Placed"
 msgid "Betting ended"
 msgstr "Betting ended"
 
-#: utils/betState.tsx:119
+#: utils/betState.tsx:123
 msgid "Betting period ended"
 msgstr "Betting period ended"
 
@@ -818,7 +802,7 @@ msgstr "Bettor referrer"
 #~ msgstr "Boost"
 
 #: components/betPage/shared/BetSummary/BetSummaryTHead.tsx:20
-#: components/betPage/SPA/ActiveBet.tsx:698
+#: components/betPage/SPA/ActiveBet.tsx:727
 #: components/betPage/SPA/BetSummary.tsx:47
 #: components/betPage/SPA/UserOutcome.tsx:169
 #: components/createBetPage/Main/BetDetails/Booster.tsx:17
@@ -947,7 +931,7 @@ msgstr "Cancelled"
 #~ msgid "Cancelling..."
 #~ msgstr "Cancelling..."
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:543
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:571
 msgid "Cannot create market yet"
 msgstr "Cannot create market yet"
 
@@ -955,7 +939,7 @@ msgstr "Cannot create market yet"
 msgid "Categories"
 msgstr "Categories"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:606
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:634
 msgid "Category"
 msgstr "Category"
 
@@ -963,7 +947,7 @@ msgstr "Category"
 msgid "Certain services made available via the Grotinz Site are delivered by third party sites and organizations."
 msgstr "Certain services made available via the Grotinz Site are delivered by third party sites and organizations."
 
-#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:247
+#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:339
 msgid "Challenge"
 msgstr "Challenge"
 
@@ -973,7 +957,7 @@ msgstr "challenge period"
 
 #: components/layouts/BetListLayout/betList/shared/BetStatusIcon.tsx:32
 #: components/layouts/BetListLayout/betList/THead/Filter/BetStatus/index.tsx:53
-#: components/profileUi/Profile/UserProfile.tsx:264
+#: components/profileUi/Profile/UserProfile.tsx:267
 msgid "Challenge Period"
 msgstr "Challenge Period"
 
@@ -1010,7 +994,7 @@ msgstr "Challenge window"
 msgid "Changes to Terms"
 msgstr "Changes to Terms"
 
-#: utils/betState.tsx:202
+#: utils/betState.tsx:215
 msgid "Check if you agree, or raise a challenge"
 msgstr "Check if you agree, or raise a challenge"
 
@@ -1067,7 +1051,7 @@ msgid "Claimable Earnings"
 msgstr "Claimable Earnings"
 
 #: components/layouts/BetListLayout/betList/THead/Filter/PaidStatus.tsx:47
-#: components/profileUi/Profile/UserProfile.tsx:298
+#: components/profileUi/Profile/UserProfile.tsx:301
 msgid "Claimed"
 msgstr "Claimed"
 
@@ -1092,7 +1076,7 @@ msgstr "Claiming..."
 msgid "Claims enabled"
 msgstr "Claims enabled"
 
-#: components/profileUi/Profile/UserProfile.tsx:224
+#: components/profileUi/Profile/UserProfile.tsx:227
 msgid "Clear search"
 msgstr "Clear search"
 
@@ -1149,7 +1133,7 @@ msgstr "Code {reasonCodeLabel}"
 msgid "Coinbase Wallet"
 msgstr "Coinbase Wallet"
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:185
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:195
 msgid "Commitment amount must be greater than zero"
 msgstr "Commitment amount must be greater than zero"
 
@@ -1176,10 +1160,10 @@ msgstr "Commitments"
 #~ msgid "Complete your profile"
 #~ msgstr "Complete your profile"
 
-#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:247
-#: components/betPage/SPA/ActiveBet.tsx:763
+#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:339
+#: components/betPage/SPA/ActiveBet.tsx:792
 #: components/layouts/BetListLayout/betList/THead/Filter/BetStatus/index.tsx:96
-#: components/profileUi/Profile/UserProfile.tsx:278
+#: components/profileUi/Profile/UserProfile.tsx:281
 msgid "Completed"
 msgstr "Completed"
 
@@ -1209,7 +1193,7 @@ msgstr "Completed"
 #~ msgid "Confirm the winning option"
 #~ msgstr "Confirm the winning option"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:247
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:254
 msgid "Congratulations! Bet creation was successful"
 msgstr "Congratulations! Bet creation was successful"
 
@@ -1221,16 +1205,16 @@ msgstr "Congratulations! Bet creation was successful"
 msgid "Connect a wallet"
 msgstr "Connect a wallet"
 
-#: components/betPage/shared/BettingBox/shared/ConfirmButton.tsx:49
-#: components/HelpPage/HelpPageConnectWallet.tsx:34
+#: components/betPage/shared/BettingBox/shared/ConfirmButton.tsx:50
+#: components/HelpPage/HelpPageConnectWallet.tsx:33
 #: components/shared/ConnectWallet/ConnectWalletModal/index.tsx:45
-#: components/shared/ConnectWallet/index.tsx:33
-#: components/shared/ConnectWallet/index.tsx:47
+#: components/shared/ConnectWallet/index.tsx:32
+#: components/shared/ConnectWallet/index.tsx:46
 msgid "Connect wallet"
 msgstr "Connect wallet"
 
-#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:247
-#: components/betPage/SPA/ActiveBet.tsx:760
+#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:339
+#: components/betPage/SPA/ActiveBet.tsx:789
 msgid "Connect Wallet"
 msgstr "Connect Wallet"
 
@@ -1387,8 +1371,8 @@ msgstr "Created"
 msgid "Created: {createdAtLabel}"
 msgstr "Created: {createdAtLabel}"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:275
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:560
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:282
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:588
 msgid "Creating bet failed with: {detail}"
 msgstr "Creating bet failed with: {detail}"
 
@@ -1459,7 +1443,7 @@ msgstr "Crypto projects"
 #~ msgid "Current profile"
 #~ msgstr "Current profile"
 
-#: components/betPage/SPA/ActiveBet.tsx:610
+#: components/betPage/SPA/ActiveBet.tsx:639
 msgid "Current stats"
 msgstr "Current stats"
 
@@ -1495,8 +1479,8 @@ msgstr "date"
 msgid "Date of bets"
 msgstr "Date of bets"
 
-#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:157
-#: components/betPage/SPA/PredictionHeader.tsx:169
+#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:155
+#: components/betPage/SPA/PredictionHeader.tsx:167
 msgid "Days"
 msgstr "Days"
 
@@ -1536,7 +1520,7 @@ msgstr "Details"
 msgid "Disclaimer of Certain Liabilities"
 msgstr "Disclaimer of Certain Liabilities"
 
-#: components/shared/ConnectWallet/ConnectWalletModal/Connected/WalletBalance.tsx:93
+#: components/shared/ConnectWallet/ConnectWalletModal/Connected/WalletBalance.tsx:104
 msgid "Disconnect"
 msgstr "Disconnect"
 
@@ -1544,7 +1528,7 @@ msgstr "Disconnect"
 msgid "Distribution history"
 msgstr "Distribution history"
 
-#: components/HelpPage/HelpPageConnectWallet.tsx:43
+#: components/HelpPage/HelpPageConnectWallet.tsx:42
 msgid "Don’t have a <0>Metamask</0> wallet? "
 msgstr "Don’t have a <0>Metamask</0> wallet? "
 
@@ -1553,7 +1537,7 @@ msgstr "Don’t have a <0>Metamask</0> wallet? "
 #~ msgid "Done"
 #~ msgstr "Done"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:678
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:706
 msgid "Early Bird Boost"
 msgstr "Early Bird Boost"
 
@@ -1590,13 +1574,13 @@ msgstr "Eligible at: {nextEligibleLabel}"
 msgid "Eligible now. You can submit Advance week."
 msgstr "Eligible now. You can submit Advance week."
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:56
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:108
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:57
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:109
 msgid "Email submitted successfully!"
 msgstr "Email submitted successfully!"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:116
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:186
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:117
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:187
 msgid "Email submitted!"
 msgstr "Email submitted!"
 
@@ -1638,8 +1622,8 @@ msgstr "Emissions"
 #~ msgid "Enter a valid limit price"
 #~ msgstr "Enter a valid limit price"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:116
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:186
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:117
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:187
 msgid "Enter your email"
 msgstr "Enter your email"
 
@@ -1671,7 +1655,7 @@ msgstr "Error loading referral earnings"
 msgid "Event"
 msgstr "Event"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:615
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:643
 msgid "Event description"
 msgstr "Event description"
 
@@ -1683,11 +1667,11 @@ msgstr "Event Description"
 msgid "Event information"
 msgstr "Event information"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:604
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:632
 msgid "EVENT INFORMATION"
 msgstr "EVENT INFORMATION"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:613
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:641
 msgid "Event title"
 msgstr "Event title"
 
@@ -1719,8 +1703,8 @@ msgstr "Executing buyback…"
 #~ msgid "Expiration must be in the future"
 #~ msgstr "Expiration must be in the future"
 
-#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:135
-#: components/betPage/SPA/PredictionHeader.tsx:147
+#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:133
+#: components/betPage/SPA/PredictionHeader.tsx:145
 msgid "Expired"
 msgstr "Expired"
 
@@ -1780,10 +1764,10 @@ msgstr "Failed to load on-chain protocol parameters: {error}"
 #~ msgid "Failed to reject profile"
 #~ msgstr "Failed to reject profile"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:59
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:63
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:111
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:115
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:60
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:64
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:112
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:116
 msgid "Failed to submit email. Please try again."
 msgstr "Failed to submit email. Please try again."
 
@@ -1840,15 +1824,15 @@ msgid "filter"
 msgstr "filter"
 
 #: components/layouts/BetListLayout/betList/THead/Filter/FilterContainer.tsx:63
-#: components/profileUi/Profile/UserProfile.tsx:191
+#: components/profileUi/Profile/UserProfile.tsx:194
 msgid "Filter"
 msgstr "Filter"
 
-#: components/profileUi/Profile/UserProfile.tsx:328
+#: components/profileUi/Profile/UserProfile.tsx:331
 msgid "Filter on"
 msgstr "Filter on"
 
-#: components/profileUi/Profile/UserProfile.tsx:328
+#: components/profileUi/Profile/UserProfile.tsx:331
 msgid "Filters on"
 msgstr "Filters on"
 
@@ -1860,7 +1844,7 @@ msgstr "Filters on"
 #~ msgid "Finish and review"
 #~ msgstr "Finish and review"
 
-#: components/HelpPage/HelpPageConnectWallet.tsx:41
+#: components/HelpPage/HelpPageConnectWallet.tsx:40
 msgid "Follow prompts to Approve and Switch networks on Metamask"
 msgstr "Follow prompts to Approve and Switch networks on Metamask"
 
@@ -1894,9 +1878,7 @@ msgstr "Free market allowance"
 msgid "Free markets remaining: {0}"
 msgstr "Free markets remaining: {0}"
 
-#: components/polymarket/PolymarketOnboardingModal/DepositAddressCard.tsx:20
-#: components/betPage/SPA/PolymarketFundingStrip.tsx:90
-#: components/HelpPage/HelpPageConnectWallet.tsx:61
+#: components/HelpPage/HelpPageConnectWallet.tsx:60
 msgid "Get it here!"
 msgstr "Get it here!"
 
@@ -1933,6 +1915,51 @@ msgstr "Grant {tokenId}: {claimed} / {total} NAVIT"
 msgid "Gross: {grossLabel} {tokenSymbol}"
 msgstr "Gross: {grossLabel} {tokenSymbol}"
 
+#: components/createBetPage/MakePrediction.tsx:142
+#: pages/make-prediction.tsx:23
+msgid "Grotinz - Make Prediction"
+msgstr "Grotinz - Make Prediction"
+
+#: pages/admin-navi-ops.tsx:12
+msgid "Grotinz - NAVI Ops"
+msgstr "Grotinz - NAVI Ops"
+
+#: pages/navi/stats.tsx:12
+msgid "Grotinz - NAVI Stats"
+msgstr "Grotinz - NAVI Stats"
+
+#: components/shared/PWA/index.tsx:49
+msgid "Grotinz App"
+msgstr "Grotinz App"
+
+#: components/shared/TermsAndConditions.tsx:57
+msgid "Grotinz is a decentralized IPFS and smart contracts-based community deployment of user generated content utilizing the Grotinz smart contracts/tech stack.<0/>Welcome to {domain} (the \"Grotinz Site\"). The Grotinz Site is provided to you subject to the following terms of use conditioned on your acceptance without modification of the terms, conditions, and notices contained herein (the \"Terms\"). Your use of the Grotinz Site constitutes your agreement to all such Terms. Please read these terms carefully and keep a copy of them for your reference. Grotinz makes no money from the Grotinz site, or from the prediction markets created by the users of the Grotinz site."
+msgstr "Grotinz is a decentralized IPFS and smart contracts-based community deployment of user generated content utilizing the Grotinz smart contracts/tech stack.<0/>Welcome to {domain} (the \"Grotinz Site\"). The Grotinz Site is provided to you subject to the following terms of use conditioned on your acceptance without modification of the terms, conditions, and notices contained herein (the \"Terms\"). Your use of the Grotinz Site constitutes your agreement to all such Terms. Please read these terms carefully and keep a copy of them for your reference. Grotinz makes no money from the Grotinz site, or from the prediction markets created by the users of the Grotinz site."
+
+#: components/shared/TermsAndConditions.tsx:276
+msgid "GROTINZ SITE AND/OR ITS SUPPLIERS MAKE NO REPRESENTATIONS ABOUT THE SUITABILITY, RELIABILITY, AVAILABILITY, TIMELINESS, AND ACCURACY OF THE INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS CONTAINED ON THE D GROTINZ SITE FOR ANY PURPOSE. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, ALL SUCH INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OR CONDITION OF ANY KIND. Grotinz Site AND/OR ITS SUPPLIERS HEREBY DISCLAIM ALL WARRANTIES AND CONDITIONS WITH REGARD TO THIS INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS, INCLUDING ALL IMPLIED WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT."
+msgstr "GROTINZ SITE AND/OR ITS SUPPLIERS MAKE NO REPRESENTATIONS ABOUT THE SUITABILITY, RELIABILITY, AVAILABILITY, TIMELINESS, AND ACCURACY OF THE INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS CONTAINED ON THE D GROTINZ SITE FOR ANY PURPOSE. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, ALL SUCH INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OR CONDITION OF ANY KIND. Grotinz Site AND/OR ITS SUPPLIERS HEREBY DISCLAIM ALL WARRANTIES AND CONDITIONS WITH REGARD TO THIS INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS, INCLUDING ALL IMPLIED WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT."
+
+#: components/shared/TermsAndConditions.tsx:108
+msgid "Grotinz Site do not knowingly collect, either online or offline, personal information from any persons, including those under the age of eighteen. If you are under 18, you may not use the Grotinz Site or enter into a Customer Agreement."
+msgstr "Grotinz Site do not knowingly collect, either online or offline, personal information from any persons, including those under the age of eighteen. If you are under 18, you may not use the Grotinz Site or enter into a Customer Agreement."
+
+#: components/shared/TermsAndConditions.tsx:208
+msgid "Grotinz Site may be accessed from countries around the world and may contain references to Services and content that are not available in your country. Grotinz Site make no representations that the Grotinz Site is appropriate or available for use in other locations. Those who access or use the Services or content from other countries do so at their own volition and are responsible for compliance with local law."
+msgstr "Grotinz Site may be accessed from countries around the world and may contain references to Services and content that are not available in your country. Grotinz Site make no representations that the Grotinz Site is appropriate or available for use in other locations. Those who access or use the Services or content from other countries do so at their own volition and are responsible for compliance with local law."
+
+#: components/shared/TermsAndConditions.tsx:358
+msgid "Grotinz Site reserve the right, in its sole discretion, to change the Terms under which Grotinz Site are offered. The most current version of the Terms will supersede all previous versions. Grotinz Site encourage you to periodically review the Terms to stay informed of our updates."
+msgstr "Grotinz Site reserve the right, in its sole discretion, to change the Terms under which Grotinz Site are offered. The most current version of the Terms will supersede all previous versions. Grotinz Site encourage you to periodically review the Terms to stay informed of our updates."
+
+#: components/shared/TermsAndConditions.tsx:306
+msgid "Grotinz Site reserve the right, in their sole discretion, to terminate your access to the Grotinz Site and its related services or any portion thereof at any time, without notice."
+msgstr "Grotinz Site reserve the right, in their sole discretion, to terminate your access to the Grotinz Site and its related services or any portion thereof at any time, without notice."
+
+#: components/shared/TermsAndConditions.tsx:370
+msgid "Grotinz Site welcomes your questions or comments regarding the Terms via the flagging mechanism embedded in the Virtual floors"
+msgstr "Grotinz Site welcomes your questions or comments regarding the Terms via the flagging mechanism embedded in the Virtual floors"
+
 #: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarFooter/HelpPageMobileNavbar.tsx:17
 msgid "Help"
 msgstr "Help"
@@ -1941,7 +1968,6 @@ msgstr "Help"
 #~ msgid "Help & Docs"
 #~ msgstr "Help & Docs"
 
-#: components/shared/PWA/SafariModal.tsx:77
 #: components/shared/PWA/index.tsx:63
 msgid "Hey!<0/>Would you like to install the app?"
 msgstr "Hey!<0/>Would you like to install the app?"
@@ -1976,8 +2002,8 @@ msgstr "Host must be between 0 and 20"
 #~ msgid "Host percentage must be between 0 and 20"
 #~ msgstr "Host percentage must be between 0 and 20"
 
-#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:160
-#: components/betPage/SPA/PredictionHeader.tsx:172
+#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:158
+#: components/betPage/SPA/PredictionHeader.tsx:170
 msgid "Hours"
 msgstr "Hours"
 
@@ -1990,7 +2016,7 @@ msgstr "How to do it"
 msgid "I accept the terms and conditions"
 msgstr "I accept the terms and conditions"
 
-#: components/betPage/SPA/ActiveBet.tsx:716
+#: components/betPage/SPA/ActiveBet.tsx:745
 msgid "I Agree to <0>Terms and Conditions</0>"
 msgstr "I Agree to <0>Terms and Conditions</0>"
 
@@ -2092,10 +2118,11 @@ msgstr "Install app"
 #~ msgid "Insufficient {0}"
 #~ msgstr "Insufficient {0}"
 
-#. placeholder {0}: chosenBet.virtualMarket.paymentToken.symbol
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:245
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:293
-#: components/betPage/SPA/ActiveBet.tsx:382
+#. placeholder {0}: paymentTokenLabel(chosenBet.virtualMarket.paymentToken.symbol, chosenBet.virtualMarket.paymentToken.address)
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:259
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:314
+#: components/betPage/SPA/ActiveBet.tsx:404
+#: components/betPage/SPA/ActiveBet.tsx:460
 msgid "Insufficient {0} balance"
 msgstr "Insufficient {0} balance"
 
@@ -2130,7 +2157,7 @@ msgstr "Insufficient NAVIT balance for the creator lock."
 msgid "Into the room"
 msgstr "Into the room"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:536
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:564
 msgid "Invalid host fee"
 msgstr "Invalid host fee"
 
@@ -2240,7 +2267,7 @@ msgstr "live"
 
 #: components/layouts/BetListLayout/betList/shared/BetStatusIcon.tsx:28
 #: components/layouts/BetListLayout/betList/THead/Filter/BetStatus/index.tsx:45
-#: components/profileUi/Profile/UserProfile.tsx:244
+#: components/profileUi/Profile/UserProfile.tsx:247
 msgid "Live"
 msgstr "Live"
 
@@ -2248,7 +2275,7 @@ msgstr "Live"
 msgid "Live on-chain configuration for this NAVI deployment."
 msgstr "Live on-chain configuration for this NAVI deployment."
 
-#: components/profileUi/Profile/UserProfile.tsx:620
+#: components/profileUi/Profile/UserProfile.tsx:666
 msgid "Load more"
 msgstr "Load more"
 
@@ -2355,7 +2382,7 @@ msgstr "Magic Link"
 #~ msgid "Make a bet"
 #~ msgstr "Make a bet"
 
-#: components/betPage/SPA/ActiveBet.tsx:762
+#: components/betPage/SPA/ActiveBet.tsx:791
 msgid "Make bet"
 msgstr "Make bet"
 
@@ -2375,8 +2402,8 @@ msgstr "Market becomes resolvable at {resolvableAt}."
 msgid "Market created successfully"
 msgstr "Market created successfully"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:273
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:558
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:280
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:586
 msgid "Market Creation failed, please contact support if the issue persists."
 msgstr "Market Creation failed, please contact support if the issue persists."
 
@@ -2402,7 +2429,7 @@ msgstr "Market operations (MOM)"
 #~ msgid "Markets will appear here when they are in Claimable_Payouts state with expired referral reward windows"
 #~ msgstr "Markets will appear here when they are in Claimable_Payouts state with expired referral reward windows"
 
-#: components/betPage/SPA/ActiveBet.tsx:658
+#: components/betPage/SPA/ActiveBet.tsx:687
 msgid "MAX"
 msgstr "MAX"
 
@@ -2422,7 +2449,7 @@ msgstr "Max supply"
 msgid "Max total fee rate"
 msgstr "Max total fee rate"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:676
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:704
 msgid "Maximum bet"
 msgstr "Maximum bet"
 
@@ -2450,8 +2477,8 @@ msgstr "Menu"
 msgid "MetaMask"
 msgstr "MetaMask"
 
-#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:163
-#: components/betPage/SPA/PredictionHeader.tsx:175
+#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:161
+#: components/betPage/SPA/PredictionHeader.tsx:173
 msgid "Min"
 msgstr "Min"
 
@@ -2477,7 +2504,7 @@ msgstr "Min pool liquidity"
 #~ msgid "Minimum {polymarketOrderMinSize} shares for limit orders"
 #~ msgstr "Minimum {polymarketOrderMinSize} shares for limit orders"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:675
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:703
 msgid "Minimum bet"
 msgstr "Minimum bet"
 
@@ -2510,18 +2537,18 @@ msgstr "Mt Pelerin"
 #~ msgid "My Markets"
 #~ msgstr "My Markets"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:478
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:480
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:484
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:496
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:497
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:611
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:613
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:616
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:656
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:657
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:668
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:672
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:506
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:508
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:512
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:524
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:525
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:639
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:641
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:644
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:684
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:685
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:696
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:700
 msgid "N/A"
 msgstr "N/A"
 
@@ -2707,8 +2734,8 @@ msgstr "No emission weeks indexed yet."
 #~ msgid "No Image"
 #~ msgstr "No Image"
 
-#: components/profileUi/Profile/UserProfile.tsx:354
-#: components/profileUi/Profile/UserProfile.tsx:368
+#: components/profileUi/Profile/UserProfile.tsx:357
+#: components/profileUi/Profile/UserProfile.tsx:371
 msgid "No markets available"
 msgstr "No markets available"
 
@@ -2794,14 +2821,24 @@ msgstr "Not yet eligible"
 #~ msgstr "Note: You can only submit profile once in 24 hours."
 
 #: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:238
+#~ msgid ""
+#~ "Note: You need to deposit USD\n"
+#~ "          100 to challenge the result. If incorrectly challenged, you lose USD\n"
+#~ "          100. If correctly challenges, you receive back the USD 100."
+#~ msgstr ""
+#~ "Note: You need to deposit USD\n"
+#~ "          100 to challenge the result. If incorrectly challenged, you lose USD\n"
+#~ "          100. If correctly challenges, you receive back the USD 100."
+
+#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:330
 msgid ""
 "Note: You need to deposit USD\n"
 "          100 to challenge the result. If incorrectly challenged, you lose USD\n"
-"          100. If correctly challenges, you receive back the USD 100."
+"          100. If correctly challenges, you receive back the USD 100. Evidence is anchored before the challenge transaction."
 msgstr ""
 "Note: You need to deposit USD\n"
 "          100 to challenge the result. If incorrectly challenged, you lose USD\n"
-"          100. If correctly challenges, you receive back the USD 100."
+"          100. If correctly challenges, you receive back the USD 100. Evidence is anchored before the challenge transaction."
 
 #: components/profileUi/Profile/createProfile.tsx:897
 #: components/shared/PWA/SafariModal.tsx:112
@@ -2812,7 +2849,7 @@ msgstr ""
 #~ msgid "Oldest First"
 #~ msgstr "Oldest First"
 
-#: components/profileUi/Profile/UserProfile.tsx:194
+#: components/profileUi/Profile/UserProfile.tsx:197
 msgid "On"
 msgstr "On"
 
@@ -2833,7 +2870,7 @@ msgstr "Only JPG, JPEG, PNG, GIF & WEBP files are acceptable"
 #~ msgid "Only JPG, JPEG, PNG, GIF, and WEBP formats are allowed"
 #~ msgstr "Only JPG, JPEG, PNG, GIF, and WEBP formats are allowed"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:693
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:721
 msgid "Only people you invite can see and participate in this bet"
 msgstr "Only people you invite can see and participate in this bet"
 
@@ -2876,7 +2913,7 @@ msgstr "Operator dashboard for emission week advancement and buyback execution. 
 #~ msgstr "Opponent"
 
 #. placeholder {0}: opponent.id
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:627
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:655
 msgid "Opponent - {0}"
 msgstr "Opponent - {0}"
 
@@ -2912,7 +2949,7 @@ msgid "Option"
 msgstr "Option"
 
 #. placeholder {0}: index + 1
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:647
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:675
 msgid "Option #{0}"
 msgstr "Option #{0}"
 
@@ -2932,7 +2969,7 @@ msgstr "Options have to be unique"
 msgid "Options people can bet on"
 msgstr "Options people can bet on"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:637
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:665
 msgid "Options to bet on"
 msgstr "Options to bet on"
 
@@ -2965,7 +3002,7 @@ msgid "Overall Summary"
 msgstr "Overall Summary"
 
 #: components/layouts/BetListLayout/betList/THead/Filter/PaidStatus.tsx:40
-#: components/profileUi/Profile/UserProfile.tsx:288
+#: components/profileUi/Profile/UserProfile.tsx:291
 msgid "Paid Status"
 msgstr "Paid Status"
 
@@ -2989,7 +3026,7 @@ msgstr "Paused"
 msgid "Payment → USDC swap"
 msgstr "Payment → USDC swap"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:656
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:684
 msgid "Payment options"
 msgstr "Payment options"
 
@@ -3014,7 +3051,7 @@ msgstr "Payment Options"
 msgid "Pending week settlement — consolation pool allocation is not available yet."
 msgstr "Pending week settlement — consolation pool allocation is not available yet."
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:677
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:705
 msgid "Percentage you earn as the host"
 msgstr "Percentage you earn as the host"
 
@@ -3034,7 +3071,7 @@ msgstr "Percentage you earn as the host"
 msgid "Pick Subcategory"
 msgstr "Pick Subcategory"
 
-#: components/betPage/SPA/ActiveBet.tsx:731
+#: components/betPage/SPA/ActiveBet.tsx:760
 #: components/betsPlacedPage/Mobile/PollCard.tsx:119
 msgid "Place Bet"
 msgstr "Place Bet"
@@ -3070,9 +3107,9 @@ msgstr "Platform takes {0} of market fees. Your estimated net share is about {ne
 msgid "Platform takes <0>{0}</0> of market fees; you keep the remainder of your host fee."
 msgstr "Platform takes <0>{0}</0> of market fees; you keep the remainder of your host fee."
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:188
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:283
-#: components/betPage/SPA/ActiveBet.tsx:423
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:198
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:299
+#: components/betPage/SPA/ActiveBet.tsx:446
 msgid "Please accept our Terms and condition to make a bet"
 msgstr "Please accept our Terms and condition to make a bet"
 
@@ -3194,7 +3231,7 @@ msgstr "Please enter the events description."
 msgid "Please enter the events Title."
 msgstr "Please enter the events Title."
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:187
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:197
 msgid "Please enter your betting amount"
 msgstr "Please enter your betting amount"
 
@@ -3230,9 +3267,9 @@ msgstr "Please pick a payment Option"
 msgid "PLEASE READ THESE TERMS CAREFULLY. THESE TERMS OF USE GOVERN THE USE OF THE GROTINZ SITE AND APPLY TO ALL INTERNET USERS VISITING THE GROTINZ SITE BY ACCESS OR USING THE GROTINZ SITE IN ANY WAY, INCLUDING USING THE SERVICES AND RESOURCES AVAILABLE OR ENABLED VIA THE GROTINZ SITE (EACH A \"SERVICE\" AND COLLECTIVELY, THE \"SERVICES\"). BY BROWSING THE GROTINZ SITES, YOU REPRESENT THAT (1) YOU HAVE READ, UNDERSTAND, AND AGREE TO BE BOUND BY THE TERMS OF USE, (2) YOU ARE OF LEGAL AGE TO FORM A BINDING CONTRACT WITH Grotinz, AND (3) YOU HAVE THE AUTHORITY TO ENTER INTO THE TERMS OF USE PERSONALLY OR ON BEHALF OF COMPANY YOU REPRESENT, AND TO BIND THAT COMPANY TO THE TERMS OF USE. THE TERM \"YOU\" REFERS TO THE INDIVIDUAL OR LEGAL ENTITY, AS APPLICABLE. IF YOU DO NOT AGREE TO BE BOUND BY THE TERMS OF USE, YOU MAY NOT ACCESS OR USE THIS GROTINZ SITE OR THE SERVICES."
 msgstr "PLEASE READ THESE TERMS CAREFULLY. THESE TERMS OF USE GOVERN THE USE OF THE GROTINZ SITE AND APPLY TO ALL INTERNET USERS VISITING THE GROTINZ SITE BY ACCESS OR USING THE GROTINZ SITE IN ANY WAY, INCLUDING USING THE SERVICES AND RESOURCES AVAILABLE OR ENABLED VIA THE GROTINZ SITE (EACH A \"SERVICE\" AND COLLECTIVELY, THE \"SERVICES\"). BY BROWSING THE GROTINZ SITES, YOU REPRESENT THAT (1) YOU HAVE READ, UNDERSTAND, AND AGREE TO BE BOUND BY THE TERMS OF USE, (2) YOU ARE OF LEGAL AGE TO FORM A BINDING CONTRACT WITH Grotinz, AND (3) YOU HAVE THE AUTHORITY TO ENTER INTO THE TERMS OF USE PERSONALLY OR ON BEHALF OF COMPANY YOU REPRESENT, AND TO BIND THAT COMPANY TO THE TERMS OF USE. THE TERM \"YOU\" REFERS TO THE INDIVIDUAL OR LEGAL ENTITY, AS APPLICABLE. IF YOU DO NOT AGREE TO BE BOUND BY THE TERMS OF USE, YOU MAY NOT ACCESS OR USE THIS GROTINZ SITE OR THE SERVICES."
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:186
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:284
-#: components/betPage/SPA/ActiveBet.tsx:424
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:196
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:300
+#: components/betPage/SPA/ActiveBet.tsx:447
 msgid "Please select a betting option"
 msgstr "Please select a betting option"
 
@@ -3319,8 +3356,8 @@ msgstr "Potential return"
 msgid "Potential Return"
 msgstr "Potential Return"
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:334
-#: components/betPage/SPA/ActiveBet.tsx:674
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:355
+#: components/betPage/SPA/ActiveBet.tsx:703
 msgid "Potential Winnings"
 msgstr "Potential Winnings"
 
@@ -3335,7 +3372,7 @@ msgstr "Potential Winnings"
 msgid "Privacy Policy"
 msgstr "Privacy Policy"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:689
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:717
 msgid "Private"
 msgstr "Private"
 
@@ -3399,7 +3436,7 @@ msgstr "Provide more details"
 #~ msgid "Provide sources for the outcome"
 #~ msgstr "Provide sources for the outcome"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:689
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:717
 msgid "Public"
 msgstr "Public"
 
@@ -3591,11 +3628,11 @@ msgstr "resolved"
 msgid "Resolved"
 msgstr "Resolved"
 
-#: utils/betState.tsx:209
+#: utils/betState.tsx:223
 msgid "Result Complaint period has expired"
 msgstr "Result Complaint period has expired"
 
-#: components/betPage/SPA/ActiveBet.tsx:596
+#: components/betPage/SPA/ActiveBet.tsx:625
 #: components/betsPlacedPage/Mobile/PollCard.tsx:96
 #: components/betsPlacedPage/PollsTable.tsx:111
 msgid "Result Date"
@@ -3605,7 +3642,7 @@ msgstr "Result Date"
 #~ msgid "Result due in"
 #~ msgstr "Result due in"
 
-#: utils/betState.tsx:217
+#: utils/betState.tsx:231
 msgid "Result has been challenged by a participant"
 msgstr "Result has been challenged by a participant"
 
@@ -3614,7 +3651,7 @@ msgstr "Result has been challenged by a participant"
 #~ msgstr "Result input"
 
 #: components/createBetPage/Main/BetDetails/DateOfBets/index.tsx:27
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:671
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:699
 msgid "Result time"
 msgstr "Result time"
 
@@ -3641,7 +3678,7 @@ msgstr "Result time is required"
 #~ msgid "Retry"
 #~ msgstr "Retry"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:581
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:609
 msgid "Review all bet details"
 msgstr "Review all bet details"
 
@@ -3669,18 +3706,18 @@ msgstr "Router"
 #~ msgid "Save & exit"
 #~ msgstr "Save & exit"
 
-#: components/profileUi/Profile/UserProfile.tsx:202
-#: components/profileUi/Profile/UserProfile.tsx:215
+#: components/profileUi/Profile/UserProfile.tsx:205
+#: components/profileUi/Profile/UserProfile.tsx:218
 msgid "Search"
 msgstr "Search"
 
 #: components/layouts/BetListLayout/betList/THead/Filter/SearchInput.tsx:55
-#: components/profileUi/Profile/UserProfile.tsx:209
+#: components/profileUi/Profile/UserProfile.tsx:212
 msgid "Search..."
 msgstr "Search..."
 
-#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:166
-#: components/betPage/SPA/PredictionHeader.tsx:178
+#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:164
+#: components/betPage/SPA/PredictionHeader.tsx:176
 msgid "Sec"
 msgstr "Sec"
 
@@ -3729,13 +3766,13 @@ msgstr "Select Time Zone"
 #~ msgid "Send"
 #~ msgstr "Send"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:128
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:198
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:129
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:199
 msgid "Sending..."
 msgstr "Sending..."
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:129
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:199
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:130
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:200
 msgid "Sent!"
 msgstr "Sent!"
 
@@ -3874,38 +3911,6 @@ msgstr "Show Wallet"
 msgid "Skipped"
 msgstr "Skipped"
 
-#: components/shared/PWA/index.tsx:49
-msgid "Grotinz App"
-msgstr "Grotinz App"
-
-#: components/shared/TermsAndConditions.tsx:57
-msgid "Grotinz is a decentralized IPFS and smart contracts-based community deployment of user generated content utilizing the Grotinz smart contracts/tech stack.<0/>Welcome to {domain} (the \"Grotinz Site\"). The Grotinz Site is provided to you subject to the following terms of use conditioned on your acceptance without modification of the terms, conditions, and notices contained herein (the \"Terms\"). Your use of the Grotinz Site constitutes your agreement to all such Terms. Please read these terms carefully and keep a copy of them for your reference. Grotinz makes no money from the Grotinz site, or from the prediction markets created by the users of the Grotinz site."
-msgstr "Grotinz is a decentralized IPFS and smart contracts-based community deployment of user generated content utilizing the Grotinz smart contracts/tech stack.<0/>Welcome to {domain} (the \"Grotinz Site\"). The Grotinz Site is provided to you subject to the following terms of use conditioned on your acceptance without modification of the terms, conditions, and notices contained herein (the \"Terms\"). Your use of the Grotinz Site constitutes your agreement to all such Terms. Please read these terms carefully and keep a copy of them for your reference. Grotinz makes no money from the Grotinz site, or from the prediction markets created by the users of the Grotinz site."
-
-#: components/shared/TermsAndConditions.tsx:276
-msgid "GROTINZ SITE AND/OR ITS SUPPLIERS MAKE NO REPRESENTATIONS ABOUT THE SUITABILITY, RELIABILITY, AVAILABILITY, TIMELINESS, AND ACCURACY OF THE INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS CONTAINED ON THE D GROTINZ SITE FOR ANY PURPOSE. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, ALL SUCH INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OR CONDITION OF ANY KIND. Grotinz Site AND/OR ITS SUPPLIERS HEREBY DISCLAIM ALL WARRANTIES AND CONDITIONS WITH REGARD TO THIS INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS, INCLUDING ALL IMPLIED WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT."
-msgstr "GROTINZ SITE AND/OR ITS SUPPLIERS MAKE NO REPRESENTATIONS ABOUT THE SUITABILITY, RELIABILITY, AVAILABILITY, TIMELINESS, AND ACCURACY OF THE INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS CONTAINED ON THE D GROTINZ SITE FOR ANY PURPOSE. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, ALL SUCH INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OR CONDITION OF ANY KIND. Grotinz Site AND/OR ITS SUPPLIERS HEREBY DISCLAIM ALL WARRANTIES AND CONDITIONS WITH REGARD TO THIS INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS, INCLUDING ALL IMPLIED WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT."
-
-#: components/shared/TermsAndConditions.tsx:108
-msgid "Grotinz Site do not knowingly collect, either online or offline, personal information from any persons, including those under the age of eighteen. If you are under 18, you may not use the Grotinz Site or enter into a Customer Agreement."
-msgstr "Grotinz Site do not knowingly collect, either online or offline, personal information from any persons, including those under the age of eighteen. If you are under 18, you may not use the Grotinz Site or enter into a Customer Agreement."
-
-#: components/shared/TermsAndConditions.tsx:208
-msgid "Grotinz Site may be accessed from countries around the world and may contain references to Services and content that are not available in your country. Grotinz Site make no representations that the Grotinz Site is appropriate or available for use in other locations. Those who access or use the Services or content from other countries do so at their own volition and are responsible for compliance with local law."
-msgstr "Grotinz Site may be accessed from countries around the world and may contain references to Services and content that are not available in your country. Grotinz Site make no representations that the Grotinz Site is appropriate or available for use in other locations. Those who access or use the Services or content from other countries do so at their own volition and are responsible for compliance with local law."
-
-#: components/shared/TermsAndConditions.tsx:358
-msgid "Grotinz Site reserve the right, in its sole discretion, to change the Terms under which Grotinz Site are offered. The most current version of the Terms will supersede all previous versions. Grotinz Site encourage you to periodically review the Terms to stay informed of our updates."
-msgstr "Grotinz Site reserve the right, in its sole discretion, to change the Terms under which Grotinz Site are offered. The most current version of the Terms will supersede all previous versions. Grotinz Site encourage you to periodically review the Terms to stay informed of our updates."
-
-#: components/shared/TermsAndConditions.tsx:306
-msgid "Grotinz Site reserve the right, in their sole discretion, to terminate your access to the Grotinz Site and its related services or any portion thereof at any time, without notice."
-msgstr "Grotinz Site reserve the right, in their sole discretion, to terminate your access to the Grotinz Site and its related services or any portion thereof at any time, without notice."
-
-#: components/shared/TermsAndConditions.tsx:370
-msgid "Grotinz Site welcomes your questions or comments regarding the Terms via the flagging mechanism embedded in the Virtual floors"
-msgstr "Grotinz Site welcomes your questions or comments regarding the Terms via the flagging mechanism embedded in the Virtual floors"
-
 #: components/shared/ErrorFallback.tsx:18
 #~ msgid "Something went wrong..."
 #~ msgstr "Something went wrong..."
@@ -3915,7 +3920,7 @@ msgstr "Grotinz Site welcomes your questions or comments regarding the Terms via
 #~ msgstr "Source {0}"
 
 #. placeholder {0}: index + 1
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:686
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:714
 msgid "Source #{0}"
 msgstr "Source #{0}"
 
@@ -3936,7 +3941,7 @@ msgstr "Source #{0}"
 msgid "Sources"
 msgstr "Sources"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:683
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:711
 msgid "SOURCES & VISIBILITY"
 msgstr "SOURCES & VISIBILITY"
 
@@ -3971,12 +3976,12 @@ msgstr "Start timestamp"
 #~ msgstr "Starting Pot"
 
 #: components/createBetPage/Main/BetOptionDetails/StartingPot.tsx:15
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:655
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:683
 msgid "Starting pot (optional)"
 msgstr "Starting pot (optional)"
 
 #. placeholder {0}: startingPot.toFixed(2)
-#: components/betPage/SPA/ActiveBet.tsx:587
+#: components/betPage/SPA/ActiveBet.tsx:616
 msgid "Starting Pot {0} {paymentTokenSymbol}"
 msgstr "Starting Pot {0} {paymentTokenSymbol}"
 
@@ -3998,8 +4003,8 @@ msgstr "Starting pot can not be less than zero"
 msgid "Status"
 msgstr "Status"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:104
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:173
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:105
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:174
 msgid "Stay Updated!"
 msgstr "Stay Updated!"
 
@@ -4011,15 +4016,11 @@ msgstr "Step 1: approve NAVIT spending for the creator vault."
 #~ msgid "Story URL"
 #~ msgstr "Story URL"
 
-#: components/betsPlacedPage/SourceFilterTabs.tsx:11
-#~ msgid "STPM"
-#~ msgstr "STPM"
-
 #: components/layouts/BetListLayout/betList/THead/Filter/Categories/Category.tsx:77
 msgid "Subcategories"
 msgstr "Subcategories"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:614
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:642
 msgid "Subcategory"
 msgstr "Subcategory"
 
@@ -4035,8 +4036,8 @@ msgstr "Subgraph may be behind chain head ({subgraphLagLabel} blocks). Recent tr
 #~ msgid "submissions"
 #~ msgstr "submissions"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:130
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:200
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:131
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:201
 msgid "Submit"
 msgstr "Submit"
 
@@ -4120,7 +4121,7 @@ msgstr "The % shown represents the relative popularity of the betting options. H
 #~ "The bet creator has set the result.\n"
 #~ "                             If you disagree with this result, please suggest the correct result below."
 
-#: utils/betState.tsx:132
+#: utils/betState.tsx:136
 msgid "The bet was flagged"
 msgstr "The bet was flagged"
 
@@ -4135,6 +4136,10 @@ msgstr "The event description must be 150 characters or less."
 #: components/createBetPage/Main/make-prediction/EventInformation/index.tsx:85
 msgid "The event title must be 32 characters or less."
 msgstr "The event title must be 32 characters or less."
+
+#: components/shared/TermsAndConditions.tsx:133
+msgid "The Grotinz Site may contain links to other websites (\"Linked Sites\"). The Linked Sites are not under the control of Grotinz or Grotinz Site and are not responsible for the contents of any Linked Site, including without limitation any link contained in a Linked Site, or any changes or updates to a Linked Site. When you click on a link to a Linked Site, we may not warn you that you have left the Grotinz Site and are subject to the terms and conditions (including privacy policies) of another website or destination. Grotinz Site is providing these links to you only as a convenience, and the inclusion of any link does not imply endorsement by Grotinz Site of the site or any association with its operators. You use the Linked Sites at your own risk. When you leave the Grotinz Site, our Terms and policies no longer govern. You should review applicable terms and policies, including privacy and data gathering practices, of the Linked Sites, and should make whatever investigation you feel necessary or appropriate before proceeding with any transaction with any third party."
+msgstr "The Grotinz Site may contain links to other websites (\"Linked Sites\"). The Linked Sites are not under the control of Grotinz or Grotinz Site and are not responsible for the contents of any Linked Site, including without limitation any link contained in a Linked Site, or any changes or updates to a Linked Site. When you click on a link to a Linked Site, we may not warn you that you have left the Grotinz Site and are subject to the terms and conditions (including privacy policies) of another website or destination. Grotinz Site is providing these links to you only as a convenience, and the inclusion of any link does not imply endorsement by Grotinz Site of the site or any association with its operators. You use the Linked Sites at your own risk. When you leave the Grotinz Site, our Terms and policies no longer govern. You should review applicable terms and policies, including privacy and data gathering practices, of the Linked Sites, and should make whatever investigation you feel necessary or appropriate before proceeding with any transaction with any third party."
 
 #: components/shared/TermsAndConditions.tsx:268
 msgid "THE INFORMATION, SOFTWARE, PRODUCTS, AND SERVICES INCLUDED IN OR AVAILABLE THROUGH THE GROTINZ SITE MAY INCLUDE INACCURACIES OR TYPOGRAPHICAL ERRORS. CHANGES ARE PERIODICALLY ADDED TO THE INFORMATION HEREIN. Grotinz Site AND/OR ITS SUPPLIERS MAY MAKE IMPROVEMENTS AND/OR CHANGES IN THE GROTINZ SITE AT ANY TIME."
@@ -4157,10 +4162,6 @@ msgstr "The room has been created"
 msgid "The size of the bets (Optional)"
 msgstr "The size of the bets (Optional)"
 
-#: components/shared/TermsAndConditions.tsx:133
-msgid "The Grotinz Site may contain links to other websites (\"Linked Sites\"). The Linked Sites are not under the control of Grotinz or Grotinz Site and are not responsible for the contents of any Linked Site, including without limitation any link contained in a Linked Site, or any changes or updates to a Linked Site. When you click on a link to a Linked Site, we may not warn you that you have left the Grotinz Site and are subject to the terms and conditions (including privacy policies) of another website or destination. Grotinz Site is providing these links to you only as a convenience, and the inclusion of any link does not imply endorsement by Grotinz Site of the site or any association with its operators. You use the Linked Sites at your own risk. When you leave the Grotinz Site, our Terms and policies no longer govern. You should review applicable terms and policies, including privacy and data gathering practices, of the Linked Sites, and should make whatever investigation you feel necessary or appropriate before proceeding with any transaction with any third party."
-msgstr "The Grotinz Site may contain links to other websites (\"Linked Sites\"). The Linked Sites are not under the control of Grotinz or Grotinz Site and are not responsible for the contents of any Linked Site, including without limitation any link contained in a Linked Site, or any changes or updates to a Linked Site. When you click on a link to a Linked Site, we may not warn you that you have left the Grotinz Site and are subject to the terms and conditions (including privacy policies) of another website or destination. Grotinz Site is providing these links to you only as a convenience, and the inclusion of any link does not imply endorsement by Grotinz Site of the site or any association with its operators. You use the Linked Sites at your own risk. When you leave the Grotinz Site, our Terms and policies no longer govern. You should review applicable terms and policies, including privacy and data gathering practices, of the Linked Sites, and should make whatever investigation you feel necessary or appropriate before proceeding with any transaction with any third party."
-
 #: components/shared/TermsAndConditions.tsx:346
 msgid "The Terms, and your rights and obligations hereunder, may not be assigned, subcontracted, delegated or otherwise transferred by you without prior written consent from Grotinz Site, and any attempted assignment, subcontract, delegation, or transfer in violation of the foregoing will be null and void."
 msgstr "The Terms, and your rights and obligations hereunder, may not be assigned, subcontracted, delegated or otherwise transferred by you without prior written consent from Grotinz Site, and any attempted assignment, subcontract, delegation, or transfer in violation of the foregoing will be null and void."
@@ -4169,11 +4170,11 @@ msgstr "The Terms, and your rights and obligations hereunder, may not be assigne
 msgid "The url for bet video must be a valid URL"
 msgstr "The url for bet video must be a valid URL"
 
-#: utils/betState.tsx:138
+#: utils/betState.tsx:142
 msgid "There were no winners"
 msgstr "There were no winners"
 
-#: utils/betState.tsx:148
+#: utils/betState.tsx:152
 msgid "There weren’t bets on at least two outcomes"
 msgstr "There weren’t bets on at least two outcomes"
 
@@ -4195,7 +4196,7 @@ msgstr ""
 "                  the relative returns compared to the last bet taking place.\n"
 "                  The earlier you bet the higher your return (when correct)."
 
-#: components/betPage/SPA/ActiveBet.tsx:578
+#: components/betPage/SPA/ActiveBet.tsx:607
 msgid "This is the hosting fee charged on this prediction market by the market owner."
 msgstr "This is the hosting fee charged on this prediction market by the market owner."
 
@@ -4211,7 +4212,7 @@ msgstr "This is the hosting fee charged on this prediction market by the market 
 #~ msgid "This outcome is missing trading data. Try again later."
 #~ msgstr "This outcome is missing trading data. Try again later."
 
-#: components/betPage/SPA/ActiveBet.tsx:700
+#: components/betPage/SPA/ActiveBet.tsx:729
 msgid "This shows your early betting advantage. The higher the Booster, the greater your potential return compared to later bets. The earlier you bet, the higher your reward if you're correct. View Help Center for more info"
 msgstr "This shows your early betting advantage. The higher the Booster, the greater your potential return compared to later bets. The earlier you bet, the higher your reward if you're correct. View Help Center for more info"
 
@@ -4245,7 +4246,7 @@ msgstr "Time Zone"
 msgid "Timestamp"
 msgstr "Timestamp"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:665
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:693
 msgid "Timezone"
 msgstr "Timezone"
 
@@ -4392,7 +4393,7 @@ msgstr "Transaction failed."
 msgid "Transaction history"
 msgstr "Transaction history"
 
-#: components/betPage/SPA/ActiveBet.tsx:258
+#: components/betPage/SPA/ActiveBet.tsx:271
 msgid "Transaction mined successfully"
 msgstr "Transaction mined successfully"
 
@@ -4442,8 +4443,8 @@ msgstr "Transfer Token"
 msgid "Try again"
 msgstr "Try again"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:130
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:200
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:131
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:201
 msgid "Try Again"
 msgstr "Try Again"
 
@@ -4488,12 +4489,21 @@ msgstr "Unable to fetch current supported payments"
 msgid "Unable to load on-chain protocol parameters. Check your RPC connection and try Refresh."
 msgstr "Unable to load on-chain protocol parameters. Check your RPC connection and try Refresh."
 
-#: components/betPage/SPA/ActiveBet.tsx:257
+#: components/betPage/SPA/ActiveBet.tsx:270
 msgid "Unable to mined transaction"
 msgstr "Unable to mined transaction"
 
+#. placeholder {0}: paymentTokenLabel(chosenBet.virtualMarket.paymentToken.symbol, chosenBet.virtualMarket.paymentToken.address)
+#. placeholder {0}: paymentTokenLabel(paymentToken.symbol, paymentToken.address)
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:254
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:310
+#: components/betPage/SPA/ActiveBet.tsx:399
+#: components/betPage/SPA/ActiveBet.tsx:454
+msgid "Unable to read {0} balance"
+msgstr "Unable to read {0} balance"
+
 #: components/layouts/BetListLayout/betList/THead/Filter/PaidStatus.tsx:57
-#: components/profileUi/Profile/UserProfile.tsx:308
+#: components/profileUi/Profile/UserProfile.tsx:311
 msgid "Unclaimed"
 msgstr "Unclaimed"
 
@@ -4506,8 +4516,12 @@ msgstr "Unclaimed"
 #~ msgstr "Unclaimed:"
 
 #: utils/betState.tsx:217
-msgid "Under admin review"
-msgstr "Under admin review"
+#~ msgid "Under admin review"
+#~ msgstr "Under admin review"
+
+#: utils/betState.tsx:231
+msgid "Under AI review"
+msgstr "Under AI review"
 
 #: components/layouts/GlobalLayout/WalletSanctionedModal.tsx:246
 msgid "Unfortunately your wallet address is in the sanctions list and can not be used in DD app."
@@ -4680,11 +4694,11 @@ msgstr "View on Explorer"
 msgid "View on Uniswap"
 msgstr "View on Uniswap"
 
-#: components/shared/ConnectWallet/index.tsx:40
+#: components/shared/ConnectWallet/index.tsx:39
 msgid "View Only Mode"
 msgstr "View Only Mode"
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:175
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:185
 msgid "View Transaction"
 msgstr "View Transaction"
 
@@ -4732,20 +4746,26 @@ msgstr "VM {0} · free · {lockStatus}"
 #~ msgid "VS"
 #~ msgstr "VS"
 
-#: utils/betState.tsx:169
+#: utils/betState.tsx:173
 msgid "Waiting for the Bet creator to input result"
 msgstr "Waiting for the Bet creator to input result"
 
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarFooter/WalletMobile.tsx:37
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarFooter/WalletMobile.tsx:38
 msgid "Wallet"
 msgstr "Wallet"
 
-#. placeholder {0}: nativeTokenBalance.data?.symbol
-#. placeholder {0}: paymentToken?.symbol
 #: components/shared/ConnectWallet/ConnectWalletModal/Connected/WalletBalance.tsx:55
 #: components/shared/ConnectWallet/ConnectWalletModal/Connected/WalletBalance.tsx:68
-msgid "Wallet Balance: {0}"
-msgstr "Wallet Balance: {0}"
+#~ msgid "Wallet Balance: {0}"
+#~ msgstr "Wallet Balance: {0}"
+
+#: components/shared/ConnectWallet/ConnectWalletModal/Connected/WalletBalance.tsx:62
+msgid "Wallet Balance: {gasLabel}"
+msgstr "Wallet Balance: {gasLabel}"
+
+#: components/shared/ConnectWallet/ConnectWalletModal/Connected/WalletBalance.tsx:77
+msgid "Wallet Balance: {paymentLabel}"
+msgstr "Wallet Balance: {paymentLabel}"
 
 #: components/shared/ConnectWallet/ConnectWalletModal/Connected/MagicWallet.tsx:19
 msgid "Wallet Info"
@@ -4847,9 +4867,9 @@ msgstr "You agree to indemnify, defend and hold harmless Grotinz and Grotinz Sit
 msgid "You agree to indemnify, defend and hold harmless Grotinz Site , its officers, directors, employees, agents and third parties, at all times and in all situations, for any losses, costs, liabilities and expenses (including reasonable attorneys' fees) relating to or arising out of your use of or inability to use the Grotinz Site and its services, any postings or submissions made by you or other users, your violation of any terms of this Agreement or your violation of any rights, including intellectual property rights, of a third party, or your violation of any applicable laws, rules or regulations. Grotinz Site reserve the right, at its own cost, to assume the exclusive defense and control of any matter otherwise subject to indemnification by you, in which event you will fully cooperate with Grotinz Site in asserting any available defenses."
 msgstr "You agree to indemnify, defend and hold harmless Grotinz Site , its officers, directors, employees, agents and third parties, at all times and in all situations, for any losses, costs, liabilities and expenses (including reasonable attorneys' fees) relating to or arising out of your use of or inability to use the Grotinz Site and its services, any postings or submissions made by you or other users, your violation of any terms of this Agreement or your violation of any rights, including intellectual property rights, of a third party, or your violation of any applicable laws, rules or regulations. Grotinz Site reserve the right, at its own cost, to assume the exclusive defense and control of any matter otherwise subject to indemnification by you, in which event you will fully cooperate with Grotinz Site in asserting any available defenses."
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:192
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:202
 #: components/betPage/shared/BettingBox/ClaimableBet/Body.tsx:112
-#: components/betPage/SPA/ActiveBet.tsx:333
+#: components/betPage/SPA/ActiveBet.tsx:350
 msgid "You appear to be located in a restricted jurisdiction, therefore you cannot bet here. Please refer to our <0>Terms and Conditions</0> for more information."
 msgstr "You appear to be located in a restricted jurisdiction, therefore you cannot bet here. Please refer to our <0>Terms and Conditions</0> for more information."
 

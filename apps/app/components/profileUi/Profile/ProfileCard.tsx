@@ -361,7 +361,7 @@ const ReportProfileModal: React.FC<{
   formData: { name: string; email: string; message: string };
   setFormData: React.Dispatch<React.SetStateAction<{ name: string; email: string; message: string }>>;
   onClose: () => void;
-}> = ({ address, formData, setFormData, onClose }) => {
+}> = ({ formData, setFormData, onClose }) => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormData({ name: '', email: '', message: '' });

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useQuery } from "@apollo/client";
-import { NaviCreatorLockVault__factory } from "@stpm/contracts/contracts";
+import { NaviCreatorLockVault__factory } from "@grotinz/contracts/contracts";
 import mainClient from "config/apolloConfig";
 import networkConfig from "config/networkConfig";
 import { NAVI_CREATOR_LOCKS_BY_CREATOR } from "graphql/queries";

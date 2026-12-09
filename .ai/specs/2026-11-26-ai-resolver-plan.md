@@ -12,7 +12,7 @@
 ## Global Constraints
 
 - Do not commit unless user asks
-- Submodule remotes: contracts in `packages/stpm-contracts`; app in `apps/app`; parent for `apps/resolver-agent`
+- Submodule remotes: contracts in `apps/grotinz-contracts`; app in `apps/app`; parent for `apps/resolver-agent`
 - Arc chain id `5042002`; Concordium testnet
 - No LLM; no Coolify Dockerfile in this work
 
@@ -21,7 +21,7 @@
 ### Task 1: Contracts — authorizedResolver
 
 **Files:**
-- Modify: `packages/stpm-contracts/platform/contracts/MarketOutcomeOracle.sol`
+- Modify: `apps/grotinz-contracts/platform/contracts/MarketOutcomeOracle.sol`
 - Create/Modify: Hardhat test for authorized resolver
 - Modify: subgraph schema + `result-update-action.ts` + mapping case
 

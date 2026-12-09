@@ -161,7 +161,7 @@ msgstr ""
 #~ msgid "{rake}% is the hosting fee charged on this prediction market by the market owner."
 #~ msgstr "{rake}%는 시장 소유자가 이 예측 시장에 부과하는 호스팅 수수료입니다."
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:672
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:700
 msgid "{resolutionPeriodMinutes} mins after closing"
 msgstr "종료 후 {resolutionPeriodMinutes}분"
 
@@ -186,11 +186,11 @@ msgstr ""
 msgid "<0>{0}</0> Filters On"
 msgstr "<0>{0}</0>개의 필터 적용 중"
 
-#: components/shared/ConnectWallet/ConnectWalletModal/Connect.tsx:103
+#: components/shared/ConnectWallet/ConnectWalletModal/Connect.tsx:48
 msgid "<0>*</0> For  <1>Metamask</1> choose <2>WalletConnect</2>."
 msgstr "<0>*</0> <1>Metamask</1>를 사용하려면 <2>WalletConnect</2>를 선택하세요."
 
-#: utils/betState.tsx:176
+#: utils/betState.tsx:180
 msgid "<0>Betting is closed</0><1/><2/><3>Bet creator did not input the result within 5 hours of the scheduled Result time.</3><4/><5>Admin will set the result soon.</5>"
 msgstr "<0>베팅이 종료되었습니다</0><1/><2/><3>베팅 생성자가 예정된 결과 시간으로부터 5시간 이내에 결과를 입력하지 않았습니다.</3><4/><5>관리자가 곧 결과를 설정할 예정입니다.</5>"
 
@@ -399,27 +399,7 @@ msgstr ""
 msgid "Allowance: {allowanceLabel} NAVIT"
 msgstr ""
 
-#: pages/index.tsx:50
-#: pages/m/[id].tsx:77
-#: pages/m/index.tsx:69
-#: pages/m/pm/[conditionId].tsx:68
-#: components/createBetPage/MakePrediction.tsx:142
-#: pages/make-prediction.tsx:23
-msgid "Grotinz - Make Prediction"
-msgstr "알파 네이비 - 예측하기"
-
-#: pages/admin-navi-ops.tsx:12
-msgid "Grotinz - NAVI Ops"
-msgstr ""
-
-#: pages/navi/stats.tsx:12
-msgid "Grotinz - NAVI Stats"
-msgstr ""
-
-#: pages/admin-referral.tsx:12
-#: components/shared/PWA/IOSChromeModal.tsx:36
-#: components/shared/PWA/SafariModal.tsx:50
-#: components/betPage/SPA/ActiveBet.tsx:642
+#: components/betPage/SPA/ActiveBet.tsx:671
 #: components/navi/NaviCreatorLocksProfile.tsx:62
 #: pages/m/commitments.tsx:85
 msgid "Amount"
@@ -437,16 +417,16 @@ msgstr "금액"
 msgid "Any"
 msgstr "임의"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:692
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:720
 msgid "Anyone on the lobby can view and join this bet"
 msgstr "로비에 있는 누구나 이 베팅을 보고 참여할 수 있습니다"
 
-#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:247
-#: components/betPage/SPA/ActiveBet.tsx:761
+#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:339
+#: components/betPage/SPA/ActiveBet.tsx:790
 msgid "Approval"
 msgstr "승인"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:419
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:444
 msgid "Approval successful."
 msgstr "승인 성공."
 
@@ -454,8 +434,8 @@ msgstr "승인 성공."
 #~ msgid "Approval transaction failed."
 #~ msgstr "승인 트랜잭션 실패."
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:341
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:371
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:348
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:393
 msgid "Approval transaction was cancelled or failed."
 msgstr "승인 트랜잭션이 취소되었거나 실패했습니다."
 
@@ -523,7 +503,7 @@ msgstr "양도"
 #~ msgid "Avg. price"
 #~ msgstr ""
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:408
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:433
 msgid "Awaiting approval confirmation..."
 msgstr "승인 확인 대기 중..."
 
@@ -533,7 +513,7 @@ msgstr "결과 대기 중"
 
 #: components/layouts/BetListLayout/betList/shared/BetStatusIcon.tsx:48
 #: components/layouts/BetListLayout/betList/THead/Filter/BetStatus/index.tsx:49
-#: components/profileUi/Profile/UserProfile.tsx:254
+#: components/profileUi/Profile/UserProfile.tsx:257
 msgid "Awaiting Result"
 msgstr "결과 대기 중"
 
@@ -557,7 +537,7 @@ msgstr "로비로 돌아가기"
 msgid "Back to wallet selection"
 msgstr "지갑 선택 화면으로 돌아가기"
 
-#: components/betPage/SPA/ActiveBet.tsx:662
+#: components/betPage/SPA/ActiveBet.tsx:691
 msgid "Balance"
 msgstr "잔액"
 
@@ -579,20 +559,20 @@ msgstr "베팅"
 #~ msgid "Bet {betStateStatus}"
 #~ msgstr "베팅 {betStateStatus}"
 
-#. placeholder {0}: paymentToken.symbol
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:222
+#. placeholder {0}: paymentTokenLabel(paymentToken.symbol, paymentToken.address)
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:232
 msgid "Bet amount cannot be 0 {0}"
 msgstr "베팅 금액은 0 {0}일 수 없습니다"
 
-#. placeholder {0}: paymentToken.symbol
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:235
-#: components/betPage/SPA/ActiveBet.tsx:372
+#. placeholder {0}: paymentTokenLabel(paymentToken.symbol, paymentToken.address)
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:245
+#: components/betPage/SPA/ActiveBet.tsx:389
 msgid "Bet amount cannot exceed {bigDecimalMaxCommitmentAmount} {0}"
 msgstr "베팅 금액은 {bigDecimalMaxCommitmentAmount} {0}를 초과할 수 없습니다"
 
-#. placeholder {0}: paymentToken.symbol
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:227
-#: components/betPage/SPA/ActiveBet.tsx:364
+#. placeholder {0}: paymentTokenLabel(paymentToken.symbol, paymentToken.address)
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:237
+#: components/betPage/SPA/ActiveBet.tsx:381
 msgid "Bet amount must be at least {bigDecimalMinCommitmentAmount} {0}"
 msgstr "베팅 금액은 최소 {bigDecimalMinCommitmentAmount} {0} 이상이어야 합니다"
 
@@ -605,7 +585,7 @@ msgid "Bet At"
 msgstr "베팅 시간"
 
 #: components/betPage/shared/BettingBox/shared/BetBy.tsx:19
-#: components/betPage/SPA/PredictionHeader.tsx:131
+#: components/betPage/SPA/PredictionHeader.tsx:129
 msgid "Bet by"
 msgstr "베팅자"
 
@@ -613,11 +593,11 @@ msgstr "베팅자"
 msgid "Bet close time is required"
 msgstr "베팅 마감 시간이 필요합니다"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:245
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:252
 msgid "Bet creation waiting to be mined at"
 msgstr "베팅 생성 대기 중 (채굴 대기):"
 
-#: utils/betState.tsx:121
+#: utils/betState.tsx:125
 msgid "Bet creator will input result at shown Result time"
 msgstr "베팅 생성자가 표시된 결과 시간에 결과를 입력할 예정입니다"
 
@@ -641,20 +621,20 @@ msgstr "베팅 종료"
 msgid "Bet end time must be at least 10 minutes before result time"
 msgstr "베팅 종료 시간은 결과 시간 최소 10분 전이어야 합니다"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:674
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:702
 msgid "Bet ends"
 msgstr "베팅 종료"
 
-#: utils/betState.tsx:105
-#: utils/betState.tsx:169
+#: utils/betState.tsx:109
+#: utils/betState.tsx:173
 msgid "Bet is closed"
 msgstr "베팅이 마감되었습니다"
 
-#: utils/betState.tsx:94
+#: utils/betState.tsx:98
 msgid "Bet is open"
 msgstr "베팅이 진행 중입니다"
 
-#: utils/betState.tsx:107
+#: utils/betState.tsx:111
 msgid "Bet is unresolvable because there weren’t bets on at least two outcomes."
 msgstr "두 개 이상의 결과에 베팅이 이루어지지 않아 이 베팅은 정산할 수 없습니다."
 
@@ -662,8 +642,8 @@ msgstr "두 개 이상의 결과에 베팅이 이루어지지 않아 이 베팅�
 msgid "Bet List"
 msgstr "베팅 목록"
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:327
-#: components/betPage/SPA/ActiveBet.tsx:615
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:348
+#: components/betPage/SPA/ActiveBet.tsx:644
 msgid "Bet on"
 msgstr "베팅 대상"
 
@@ -671,7 +651,7 @@ msgstr "베팅 대상"
 msgid "Bet option details"
 msgstr "베팅 옵션 상세 정보"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:622
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:650
 msgid "BET OPTIONS"
 msgstr "베팅 옵션"
 
@@ -687,11 +667,15 @@ msgstr "베팅 옵션"
 #~ msgid "Bet Resolved"
 #~ msgstr "베팅 해결됨"
 
-#: utils/betState.tsx:202
+#: utils/betState.tsx:212
 msgid "Bet result set by Bet creator"
 msgstr "베팅 결과가 베팅 생성자에 의해 설정되었습니다"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:662
+#: utils/betState.tsx:210
+msgid "Bet result set by Grotinz Resolver"
+msgstr ""
+
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:690
 msgid "BET RULES"
 msgstr "베팅 규칙"
 
@@ -711,7 +695,7 @@ msgstr "베팅 시작 시간이 필요합니다"
 msgid "Bet start time must be before bet close time"
 msgstr "베팅 시작 시간은 마감 시간 이전이어야 합니다"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:525
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:553
 msgid "Bet start time must be in the future"
 msgstr "베팅 시작 시간은 미래여야 합니다"
 
@@ -719,12 +703,12 @@ msgstr "베팅 시작 시간은 미래여야 합니다"
 msgid "Bet start time should be set to a future point in time"
 msgstr "베팅 시작 시간은 미래 시점으로 설정해야 합니다"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:664
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:692
 msgid "Bet starts"
 msgstr "베팅 시작"
 
 #: components/layouts/BetListLayout/betList/THead/Filter/BetStatus/index.tsx:78
-#: components/profileUi/Profile/UserProfile.tsx:234
+#: components/profileUi/Profile/UserProfile.tsx:237
 msgid "Bet Status"
 msgstr "베팅 상태"
 
@@ -734,7 +718,7 @@ msgid "Bet Summary"
 msgstr "베팅 요약"
 
 #: components/createBetPage/Main/BetOptionDetails/BetVideo.tsx:14
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:657
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:685
 msgid "Bet Video (Optional)"
 msgstr "베팅 영상 (선택 사항)"
 
@@ -746,13 +730,13 @@ msgstr "베팅 영상 URL"
 #~ msgid "Bet Volume"
 #~ msgstr "베팅 볼륨"
 
-#: utils/betState.tsx:132
-#: utils/betState.tsx:138
-#: utils/betState.tsx:148
+#: utils/betState.tsx:136
+#: utils/betState.tsx:142
+#: utils/betState.tsx:152
 msgid "Bet was cancelled"
 msgstr "베팅이 취소되었습니다"
 
-#: utils/betState.tsx:154
+#: utils/betState.tsx:158
 msgid "Bet was resolved"
 msgstr "베팅이 정산되었습니다"
 
@@ -773,7 +757,7 @@ msgstr "베팅 완료"
 msgid "Betting ended"
 msgstr "베팅이 종료되었습니다"
 
-#: utils/betState.tsx:119
+#: utils/betState.tsx:123
 msgid "Betting period ended"
 msgstr "베팅 기간이 종료되었습니다"
 
@@ -818,7 +802,7 @@ msgstr ""
 #~ msgstr "부스트"
 
 #: components/betPage/shared/BetSummary/BetSummaryTHead.tsx:20
-#: components/betPage/SPA/ActiveBet.tsx:698
+#: components/betPage/SPA/ActiveBet.tsx:727
 #: components/betPage/SPA/BetSummary.tsx:47
 #: components/betPage/SPA/UserOutcome.tsx:169
 #: components/createBetPage/Main/BetDetails/Booster.tsx:17
@@ -947,7 +931,7 @@ msgstr "취소됨"
 #~ msgid "Cancelling..."
 #~ msgstr ""
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:543
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:571
 msgid "Cannot create market yet"
 msgstr ""
 
@@ -955,7 +939,7 @@ msgstr ""
 msgid "Categories"
 msgstr "카테고리"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:606
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:634
 msgid "Category"
 msgstr "카테고리"
 
@@ -963,7 +947,7 @@ msgstr "카테고리"
 msgid "Certain services made available via the Grotinz Site are delivered by third party sites and organizations."
 msgstr "Grotinz 예측 시장 사이트에서 제공되는 일부 서비스는 제3자 사이트와 기관에 의해 제공됩니다."
 
-#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:247
+#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:339
 msgid "Challenge"
 msgstr "이의 제기"
 
@@ -973,7 +957,7 @@ msgstr "이의 제기 기간"
 
 #: components/layouts/BetListLayout/betList/shared/BetStatusIcon.tsx:32
 #: components/layouts/BetListLayout/betList/THead/Filter/BetStatus/index.tsx:53
-#: components/profileUi/Profile/UserProfile.tsx:264
+#: components/profileUi/Profile/UserProfile.tsx:267
 msgid "Challenge Period"
 msgstr "이의 제기 기간"
 
@@ -1010,7 +994,7 @@ msgstr ""
 msgid "Changes to Terms"
 msgstr "약관 변경"
 
-#: utils/betState.tsx:202
+#: utils/betState.tsx:215
 msgid "Check if you agree, or raise a challenge"
 msgstr "동의 여부를 확인하거나 이의를 제기하세요"
 
@@ -1067,7 +1051,7 @@ msgid "Claimable Earnings"
 msgstr "청구 가능 수익"
 
 #: components/layouts/BetListLayout/betList/THead/Filter/PaidStatus.tsx:47
-#: components/profileUi/Profile/UserProfile.tsx:298
+#: components/profileUi/Profile/UserProfile.tsx:301
 msgid "Claimed"
 msgstr "청구 완료"
 
@@ -1092,7 +1076,7 @@ msgstr "청구 중..."
 msgid "Claims enabled"
 msgstr ""
 
-#: components/profileUi/Profile/UserProfile.tsx:224
+#: components/profileUi/Profile/UserProfile.tsx:227
 msgid "Clear search"
 msgstr "검색 지우기"
 
@@ -1149,7 +1133,7 @@ msgstr ""
 msgid "Coinbase Wallet"
 msgstr "코인베이스 월렛"
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:185
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:195
 msgid "Commitment amount must be greater than zero"
 msgstr "약정 금액은 0보다 커야 합니다"
 
@@ -1176,10 +1160,10 @@ msgstr "베팅 참여 내역"
 #~ msgid "Complete your profile"
 #~ msgstr "프로필 완성하기"
 
-#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:247
-#: components/betPage/SPA/ActiveBet.tsx:763
+#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:339
+#: components/betPage/SPA/ActiveBet.tsx:792
 #: components/layouts/BetListLayout/betList/THead/Filter/BetStatus/index.tsx:96
-#: components/profileUi/Profile/UserProfile.tsx:278
+#: components/profileUi/Profile/UserProfile.tsx:281
 msgid "Completed"
 msgstr "완료됨"
 
@@ -1209,7 +1193,7 @@ msgstr "완료됨"
 #~ msgid "Confirm the winning option"
 #~ msgstr "승리 옵션 확인"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:247
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:254
 msgid "Congratulations! Bet creation was successful"
 msgstr "축하합니다! 베팅 생성이 성공했습니다"
 
@@ -1221,16 +1205,16 @@ msgstr "축하합니다! 베팅 생성이 성공했습니다"
 msgid "Connect a wallet"
 msgstr "지갑 연결"
 
-#: components/betPage/shared/BettingBox/shared/ConfirmButton.tsx:49
-#: components/HelpPage/HelpPageConnectWallet.tsx:34
+#: components/betPage/shared/BettingBox/shared/ConfirmButton.tsx:50
+#: components/HelpPage/HelpPageConnectWallet.tsx:33
 #: components/shared/ConnectWallet/ConnectWalletModal/index.tsx:45
-#: components/shared/ConnectWallet/index.tsx:33
-#: components/shared/ConnectWallet/index.tsx:47
+#: components/shared/ConnectWallet/index.tsx:32
+#: components/shared/ConnectWallet/index.tsx:46
 msgid "Connect wallet"
 msgstr "지갑 연결"
 
-#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:247
-#: components/betPage/SPA/ActiveBet.tsx:760
+#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:339
+#: components/betPage/SPA/ActiveBet.tsx:789
 msgid "Connect Wallet"
 msgstr "지갑 연결"
 
@@ -1387,8 +1371,8 @@ msgstr ""
 msgid "Created: {createdAtLabel}"
 msgstr ""
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:275
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:560
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:282
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:588
 msgid "Creating bet failed with: {detail}"
 msgstr ""
 
@@ -1459,7 +1443,7 @@ msgstr "암호화폐 프로젝트"
 #~ msgid "Current profile"
 #~ msgstr "현재 프로필"
 
-#: components/betPage/SPA/ActiveBet.tsx:610
+#: components/betPage/SPA/ActiveBet.tsx:639
 msgid "Current stats"
 msgstr "현재 통계"
 
@@ -1495,8 +1479,8 @@ msgstr "날짜"
 msgid "Date of bets"
 msgstr "베팅 날짜"
 
-#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:157
-#: components/betPage/SPA/PredictionHeader.tsx:169
+#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:155
+#: components/betPage/SPA/PredictionHeader.tsx:167
 msgid "Days"
 msgstr "일"
 
@@ -1536,7 +1520,7 @@ msgstr ""
 msgid "Disclaimer of Certain Liabilities"
 msgstr "특정 책임의 면책 조항"
 
-#: components/shared/ConnectWallet/ConnectWalletModal/Connected/WalletBalance.tsx:93
+#: components/shared/ConnectWallet/ConnectWalletModal/Connected/WalletBalance.tsx:104
 msgid "Disconnect"
 msgstr "연결 해제"
 
@@ -1544,7 +1528,7 @@ msgstr "연결 해제"
 msgid "Distribution history"
 msgstr ""
 
-#: components/HelpPage/HelpPageConnectWallet.tsx:43
+#: components/HelpPage/HelpPageConnectWallet.tsx:42
 msgid "Don’t have a <0>Metamask</0> wallet? "
 msgstr "<0>메타마스크</0> 지갑이 없으신가요? "
 
@@ -1553,7 +1537,7 @@ msgstr "<0>메타마스크</0> 지갑이 없으신가요? "
 #~ msgid "Done"
 #~ msgstr ""
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:678
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:706
 msgid "Early Bird Boost"
 msgstr "얼리버드 부스트"
 
@@ -1590,13 +1574,13 @@ msgstr ""
 msgid "Eligible now. You can submit Advance week."
 msgstr ""
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:56
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:108
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:57
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:109
 msgid "Email submitted successfully!"
 msgstr "이메일이 성공적으로 제출되었습니다!"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:116
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:186
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:117
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:187
 msgid "Email submitted!"
 msgstr "이메일이 제출되었습니다!"
 
@@ -1638,8 +1622,8 @@ msgstr ""
 #~ msgid "Enter a valid limit price"
 #~ msgstr ""
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:116
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:186
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:117
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:187
 msgid "Enter your email"
 msgstr "이메일을 입력하세요"
 
@@ -1671,7 +1655,7 @@ msgstr "추천 수익 로드 오류"
 msgid "Event"
 msgstr "이벤트"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:615
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:643
 msgid "Event description"
 msgstr "이벤트 설명"
 
@@ -1683,11 +1667,11 @@ msgstr "이벤트 설명"
 msgid "Event information"
 msgstr "이벤트 정보"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:604
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:632
 msgid "EVENT INFORMATION"
 msgstr "이벤트 정보"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:613
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:641
 msgid "Event title"
 msgstr "이벤트 제목"
 
@@ -1719,8 +1703,8 @@ msgstr ""
 #~ msgid "Expiration must be in the future"
 #~ msgstr ""
 
-#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:135
-#: components/betPage/SPA/PredictionHeader.tsx:147
+#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:133
+#: components/betPage/SPA/PredictionHeader.tsx:145
 msgid "Expired"
 msgstr "만료됨"
 
@@ -1780,10 +1764,10 @@ msgstr ""
 #~ msgid "Failed to reject profile"
 #~ msgstr "프로필 거부 실패"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:59
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:63
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:111
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:115
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:60
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:64
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:112
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:116
 msgid "Failed to submit email. Please try again."
 msgstr "이메일 제출에 실패했습니다. 다시 시도해 주세요."
 
@@ -1840,15 +1824,15 @@ msgid "filter"
 msgstr "필터"
 
 #: components/layouts/BetListLayout/betList/THead/Filter/FilterContainer.tsx:63
-#: components/profileUi/Profile/UserProfile.tsx:191
+#: components/profileUi/Profile/UserProfile.tsx:194
 msgid "Filter"
 msgstr "필터"
 
-#: components/profileUi/Profile/UserProfile.tsx:328
+#: components/profileUi/Profile/UserProfile.tsx:331
 msgid "Filter on"
 msgstr "필터 켜짐"
 
-#: components/profileUi/Profile/UserProfile.tsx:328
+#: components/profileUi/Profile/UserProfile.tsx:331
 msgid "Filters on"
 msgstr "필터 켜짐"
 
@@ -1860,7 +1844,7 @@ msgstr "필터 켜짐"
 #~ msgid "Finish and review"
 #~ msgstr "완료 및 검토"
 
-#: components/HelpPage/HelpPageConnectWallet.tsx:41
+#: components/HelpPage/HelpPageConnectWallet.tsx:40
 msgid "Follow prompts to Approve and Switch networks on Metamask"
 msgstr "메타마스크에서 승인 및 네트워크 전환 지시에 따르세요"
 
@@ -1894,9 +1878,7 @@ msgstr ""
 msgid "Free markets remaining: {0}"
 msgstr ""
 
-#: components/polymarket/PolymarketOnboardingModal/DepositAddressCard.tsx:20
-#: components/betPage/SPA/PolymarketFundingStrip.tsx:90
-#: components/HelpPage/HelpPageConnectWallet.tsx:61
+#: components/HelpPage/HelpPageConnectWallet.tsx:60
 msgid "Get it here!"
 msgstr "여기에서 받으세요!"
 
@@ -1933,6 +1915,51 @@ msgstr ""
 msgid "Gross: {grossLabel} {tokenSymbol}"
 msgstr ""
 
+#: components/createBetPage/MakePrediction.tsx:142
+#: pages/make-prediction.tsx:23
+msgid "Grotinz - Make Prediction"
+msgstr "알파 네이비 - 예측하기"
+
+#: pages/admin-navi-ops.tsx:12
+msgid "Grotinz - NAVI Ops"
+msgstr ""
+
+#: pages/navi/stats.tsx:12
+msgid "Grotinz - NAVI Stats"
+msgstr ""
+
+#: components/shared/PWA/index.tsx:49
+msgid "Grotinz App"
+msgstr "Grotinz 예측 시장 앱"
+
+#: components/shared/TermsAndConditions.tsx:57
+msgid "Grotinz is a decentralized IPFS and smart contracts-based community deployment of user generated content utilizing the Grotinz smart contracts/tech stack.<0/>Welcome to {domain} (the \"Grotinz Site\"). The Grotinz Site is provided to you subject to the following terms of use conditioned on your acceptance without modification of the terms, conditions, and notices contained herein (the \"Terms\"). Your use of the Grotinz Site constitutes your agreement to all such Terms. Please read these terms carefully and keep a copy of them for your reference. Grotinz makes no money from the Grotinz site, or from the prediction markets created by the users of the Grotinz site."
+msgstr "Grotinz 예측 시장은 Grotinz 예측 시장 스마트 계약 및 기술 스택을 활용하여 사용자 생성 콘텐츠를 배포하는, 분산형 IPFS 및 스마트 계약 기반 커뮤니티입니다.<0/>{domain} (이하 'Grotinz 예측 시장 사이트')에 오신 것을 환영합니다. 본 사이트는 이 약관(이하 '약관')의 수정 없는 수락을 조건으로 제공되며, 사이트 이용은 약관 동의를 의미합니다. 약관을 주의 깊게 읽고 참고용으로 보관하시기 바랍니다. Grotinz 예측 시장은 본 사이트나 사용자들이 생성한 예측 시장에서 어떠한 금전적 수익도 취하지 않습니다."
+
+#: components/shared/TermsAndConditions.tsx:276
+msgid "GROTINZ SITE AND/OR ITS SUPPLIERS MAKE NO REPRESENTATIONS ABOUT THE SUITABILITY, RELIABILITY, AVAILABILITY, TIMELINESS, AND ACCURACY OF THE INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS CONTAINED ON THE D GROTINZ SITE FOR ANY PURPOSE. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, ALL SUCH INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OR CONDITION OF ANY KIND. Grotinz Site AND/OR ITS SUPPLIERS HEREBY DISCLAIM ALL WARRANTIES AND CONDITIONS WITH REGARD TO THIS INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS, INCLUDING ALL IMPLIED WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT."
+msgstr "Grotinz 예측 시장 사이트 및 그 공급자는 본 사이트에 포함된 정보, 소프트웨어, 제품, 서비스 및 관련 그래픽의 적합성, 신뢰성, 가용성, 적시성 및 정확성에 대해 어떠한 보증도 하지 않습니다. 적용 법률이 허용하는 최대 범위 내에서 모든 정보, 소프트웨어, 제품, 서비스 및 관련 그래픽은 '있는 그대로' 제공되며 어떠한 종류의 보증도 포함하지 않습니다. Grotinz 예측 시장 사이트 및 그 공급자는 상품성, 특정 목적 적합성, 권리 및 비침해를 포함한 모든 묵시적 보증을 포함해 해당 사항에 대한 모든 보증과 조건을 명시적으로 부인합니다."
+
+#: components/shared/TermsAndConditions.tsx:108
+msgid "Grotinz Site do not knowingly collect, either online or offline, personal information from any persons, including those under the age of eighteen. If you are under 18, you may not use the Grotinz Site or enter into a Customer Agreement."
+msgstr "Grotinz 예측 시장 사이트는 온라인 또는 오프라인에서 만 18세 미만을 포함한 어떠한 개인 정보도 고의적으로 수집하지 않습니다. 만 18세 미만인 경우 Grotinz 예측 시장 사이트를 이용하거나 고객 계약을 체결할 수 없습니다."
+
+#: components/shared/TermsAndConditions.tsx:208
+msgid "Grotinz Site may be accessed from countries around the world and may contain references to Services and content that are not available in your country. Grotinz Site make no representations that the Grotinz Site is appropriate or available for use in other locations. Those who access or use the Services or content from other countries do so at their own volition and are responsible for compliance with local law."
+msgstr "Grotinz 예측 시장 사이트는 전 세계 여러 국가에서 접근할 수 있으며 일부 서비스 및 콘텐츠는 귀하의 국가에서 제공되지 않을 수 있습니다. Grotinz 예측 시장 사이트는 다른 지역에서의 적합성 또는 사용 가능성에 대해 어떠한 보증도 하지 않습니다. 다른 국가에서 서비스나 콘텐츠에 접근하거나 사용하는 경우 사용자의 자발적인 판단이며 현지 법률 준수에 대한 책임은 사용자에게 있습니다."
+
+#: components/shared/TermsAndConditions.tsx:358
+msgid "Grotinz Site reserve the right, in its sole discretion, to change the Terms under which Grotinz Site are offered. The most current version of the Terms will supersede all previous versions. Grotinz Site encourage you to periodically review the Terms to stay informed of our updates."
+msgstr "Grotinz 예측 시장 사이트는 단독 재량으로 본 사이트 이용 약관을 변경할 권한이 있습니다. 최신 약관은 이전 모든 버전을 대체합니다. 업데이트 내용을 확인하기 위해 주기적으로 약관을 검토할 것을 권장합니다."
+
+#: components/shared/TermsAndConditions.tsx:306
+msgid "Grotinz Site reserve the right, in their sole discretion, to terminate your access to the Grotinz Site and its related services or any portion thereof at any time, without notice."
+msgstr "Grotinz 예측 시장 사이트는 단독 재량으로 언제든지 통지 없이 귀하의 사이트 및 관련 서비스 접근을 종료할 권한을 보유합니다."
+
+#: components/shared/TermsAndConditions.tsx:370
+msgid "Grotinz Site welcomes your questions or comments regarding the Terms via the flagging mechanism embedded in the Virtual floors"
+msgstr "Grotinz 예측 시장 사이트는 가상 플로어에 내장된 플래깅 메커니즘을 통해 약관에 관한 질문이나 의견을 환영합니다."
+
 #: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarFooter/HelpPageMobileNavbar.tsx:17
 msgid "Help"
 msgstr "도움말"
@@ -1941,7 +1968,6 @@ msgstr "도움말"
 #~ msgid "Help & Docs"
 #~ msgstr "도움말 및 문서"
 
-#: components/shared/PWA/SafariModal.tsx:77
 #: components/shared/PWA/index.tsx:63
 msgid "Hey!<0/>Would you like to install the app?"
 msgstr "안녕하세요!<0/>앱을 설치하시겠습니까?"
@@ -1976,8 +2002,8 @@ msgstr "호스트 비율은 0에서 20 사이여야 합니다"
 #~ msgid "Host percentage must be between 0 and 20"
 #~ msgstr "호스트 비율은 0에서 20 사이여야 합니다"
 
-#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:160
-#: components/betPage/SPA/PredictionHeader.tsx:172
+#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:158
+#: components/betPage/SPA/PredictionHeader.tsx:170
 msgid "Hours"
 msgstr "시간"
 
@@ -1990,7 +2016,7 @@ msgstr "방법 안내"
 msgid "I accept the terms and conditions"
 msgstr "약관에 동의합니다"
 
-#: components/betPage/SPA/ActiveBet.tsx:716
+#: components/betPage/SPA/ActiveBet.tsx:745
 msgid "I Agree to <0>Terms and Conditions</0>"
 msgstr "<0>이용 약관</0>에 동의합니다"
 
@@ -2087,10 +2113,11 @@ msgstr "앱 설치"
 #~ msgid "Insufficient {0}"
 #~ msgstr "{0} 부족"
 
-#. placeholder {0}: chosenBet.virtualMarket.paymentToken.symbol
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:245
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:293
-#: components/betPage/SPA/ActiveBet.tsx:382
+#. placeholder {0}: paymentTokenLabel(chosenBet.virtualMarket.paymentToken.symbol, chosenBet.virtualMarket.paymentToken.address)
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:259
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:314
+#: components/betPage/SPA/ActiveBet.tsx:404
+#: components/betPage/SPA/ActiveBet.tsx:460
 msgid "Insufficient {0} balance"
 msgstr "{0} 잔액이 부족합니다"
 
@@ -2125,7 +2152,7 @@ msgstr ""
 msgid "Into the room"
 msgstr "방 입장"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:536
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:564
 msgid "Invalid host fee"
 msgstr ""
 
@@ -2235,7 +2262,7 @@ msgstr "라이브"
 
 #: components/layouts/BetListLayout/betList/shared/BetStatusIcon.tsx:28
 #: components/layouts/BetListLayout/betList/THead/Filter/BetStatus/index.tsx:45
-#: components/profileUi/Profile/UserProfile.tsx:244
+#: components/profileUi/Profile/UserProfile.tsx:247
 msgid "Live"
 msgstr "진행 중"
 
@@ -2243,7 +2270,7 @@ msgstr "진행 중"
 msgid "Live on-chain configuration for this NAVI deployment."
 msgstr ""
 
-#: components/profileUi/Profile/UserProfile.tsx:620
+#: components/profileUi/Profile/UserProfile.tsx:666
 msgid "Load more"
 msgstr "더 불러오기"
 
@@ -2350,7 +2377,7 @@ msgstr "매직 링크"
 #~ msgid "Make a bet"
 #~ msgstr "베팅하기"
 
-#: components/betPage/SPA/ActiveBet.tsx:762
+#: components/betPage/SPA/ActiveBet.tsx:791
 msgid "Make bet"
 msgstr "베팅하기"
 
@@ -2370,8 +2397,8 @@ msgstr ""
 msgid "Market created successfully"
 msgstr "마켓이 성공적으로 생성되었습니다"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:273
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:558
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:280
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:586
 msgid "Market Creation failed, please contact support if the issue persists."
 msgstr "마켓 생성에 실패했습니다. 문제가 지속되면 지원팀에 문의해 주세요."
 
@@ -2397,7 +2424,7 @@ msgstr ""
 #~ msgid "Markets will appear here when they are in Claimable_Payouts state with expired referral reward windows"
 #~ msgstr "마켓은 Claimable_Payouts 상태이면서 추천 보상 기간이 만료된 경우 여기에 표시됩니다"
 
-#: components/betPage/SPA/ActiveBet.tsx:658
+#: components/betPage/SPA/ActiveBet.tsx:687
 msgid "MAX"
 msgstr "최대"
 
@@ -2417,7 +2444,7 @@ msgstr ""
 msgid "Max total fee rate"
 msgstr ""
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:676
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:704
 msgid "Maximum bet"
 msgstr "최대 베팅"
 
@@ -2445,8 +2472,8 @@ msgstr "메뉴"
 msgid "MetaMask"
 msgstr "메타마스크"
 
-#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:163
-#: components/betPage/SPA/PredictionHeader.tsx:175
+#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:161
+#: components/betPage/SPA/PredictionHeader.tsx:173
 msgid "Min"
 msgstr "최소"
 
@@ -2472,7 +2499,7 @@ msgstr ""
 #~ msgid "Minimum {polymarketOrderMinSize} shares for limit orders"
 #~ msgstr ""
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:675
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:703
 msgid "Minimum bet"
 msgstr "최소 베팅"
 
@@ -2505,18 +2532,18 @@ msgstr "Mt Pelerin"
 #~ msgid "My Markets"
 #~ msgstr "내 마켓"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:478
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:480
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:484
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:496
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:497
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:611
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:613
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:616
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:656
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:657
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:668
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:672
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:506
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:508
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:512
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:524
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:525
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:639
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:641
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:644
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:684
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:685
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:696
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:700
 msgid "N/A"
 msgstr "해당 없음"
 
@@ -2702,8 +2729,8 @@ msgstr ""
 #~ msgid "No Image"
 #~ msgstr "이미지 없음"
 
-#: components/profileUi/Profile/UserProfile.tsx:354
-#: components/profileUi/Profile/UserProfile.tsx:368
+#: components/profileUi/Profile/UserProfile.tsx:357
+#: components/profileUi/Profile/UserProfile.tsx:371
 msgid "No markets available"
 msgstr "사용 가능한 마켓 없음"
 
@@ -2789,14 +2816,21 @@ msgstr ""
 #~ msgstr "참고: 프로필은 24시간에 한 번만 제출할 수 있습니다."
 
 #: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:238
+#~ msgid ""
+#~ "Note: You need to deposit USD\n"
+#~ "          100 to challenge the result. If incorrectly challenged, you lose USD\n"
+#~ "          100. If correctly challenges, you receive back the USD 100."
+#~ msgstr ""
+#~ "참고: 결과에 이의를 제기하려면 USD 100을 예치해야 합니다.\n"
+#~ "이의 제기가 잘못된 경우 USD 100을 잃게 되며,\n"
+#~ "정당한 경우 USD 100을 돌려받습니다."
+
+#: components/betPage/shared/BettingBox/ChallengeResult/Body.tsx:330
 msgid ""
 "Note: You need to deposit USD\n"
 "          100 to challenge the result. If incorrectly challenged, you lose USD\n"
-"          100. If correctly challenges, you receive back the USD 100."
+"          100. If correctly challenges, you receive back the USD 100. Evidence is anchored before the challenge transaction."
 msgstr ""
-"참고: 결과에 이의를 제기하려면 USD 100을 예치해야 합니다.\n"
-"이의 제기가 잘못된 경우 USD 100을 잃게 되며,\n"
-"정당한 경우 USD 100을 돌려받습니다."
 
 #: components/profileUi/Profile/createProfile.tsx:897
 #: components/shared/PWA/SafariModal.tsx:112
@@ -2807,7 +2841,7 @@ msgstr ""
 #~ msgid "Oldest First"
 #~ msgstr "오래된 순"
 
-#: components/profileUi/Profile/UserProfile.tsx:194
+#: components/profileUi/Profile/UserProfile.tsx:197
 msgid "On"
 msgstr "켜짐"
 
@@ -2828,7 +2862,7 @@ msgstr "JPG, JPEG, PNG, GIF, WEBP 파일만 허용됩니다"
 #~ msgid "Only JPG, JPEG, PNG, GIF, and WEBP formats are allowed"
 #~ msgstr "JPG, JPEG, PNG, GIF, WEBP 형식만 허용됩니다"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:693
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:721
 msgid "Only people you invite can see and participate in this bet"
 msgstr "초대한 사람만 이 베팅을 보고 참여할 수 있습니다"
 
@@ -2871,7 +2905,7 @@ msgstr ""
 #~ msgstr "상대"
 
 #. placeholder {0}: opponent.id
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:627
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:655
 msgid "Opponent - {0}"
 msgstr "상대방 - {0}"
 
@@ -2907,7 +2941,7 @@ msgid "Option"
 msgstr "옵션"
 
 #. placeholder {0}: index + 1
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:647
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:675
 msgid "Option #{0}"
 msgstr "옵션 #{0}"
 
@@ -2927,7 +2961,7 @@ msgstr "옵션은 고유해야 합니다"
 msgid "Options people can bet on"
 msgstr "사람들이 베팅할 수 있는 옵션"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:637
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:665
 msgid "Options to bet on"
 msgstr "베팅 옵션"
 
@@ -2960,7 +2994,7 @@ msgid "Overall Summary"
 msgstr "전체 요약"
 
 #: components/layouts/BetListLayout/betList/THead/Filter/PaidStatus.tsx:40
-#: components/profileUi/Profile/UserProfile.tsx:288
+#: components/profileUi/Profile/UserProfile.tsx:291
 msgid "Paid Status"
 msgstr "지급 상태"
 
@@ -2984,7 +3018,7 @@ msgstr ""
 msgid "Payment → USDC swap"
 msgstr ""
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:656
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:684
 msgid "Payment options"
 msgstr "결제 옵션"
 
@@ -3009,7 +3043,7 @@ msgstr "결제 옵션"
 msgid "Pending week settlement — consolation pool allocation is not available yet."
 msgstr ""
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:677
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:705
 msgid "Percentage you earn as the host"
 msgstr "호스트로서 획득하는 비율"
 
@@ -3029,7 +3063,7 @@ msgstr "호스트로서 획득하는 비율"
 msgid "Pick Subcategory"
 msgstr "하위 카테고리 선택"
 
-#: components/betPage/SPA/ActiveBet.tsx:731
+#: components/betPage/SPA/ActiveBet.tsx:760
 #: components/betsPlacedPage/Mobile/PollCard.tsx:119
 msgid "Place Bet"
 msgstr "베팅하기"
@@ -3065,9 +3099,9 @@ msgstr ""
 msgid "Platform takes <0>{0}</0> of market fees; you keep the remainder of your host fee."
 msgstr ""
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:188
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:283
-#: components/betPage/SPA/ActiveBet.tsx:423
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:198
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:299
+#: components/betPage/SPA/ActiveBet.tsx:446
 msgid "Please accept our Terms and condition to make a bet"
 msgstr "베팅을 하려면 이용 약관에 동의해야 합니다"
 
@@ -3189,7 +3223,7 @@ msgstr "이벤트 설명을 입력해 주세요."
 msgid "Please enter the events Title."
 msgstr "이벤트 제목을 입력해 주세요."
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:187
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:197
 msgid "Please enter your betting amount"
 msgstr "베팅 금액을 입력해 주세요"
 
@@ -3225,9 +3259,9 @@ msgstr "결제 옵션을 선택해 주세요."
 msgid "PLEASE READ THESE TERMS CAREFULLY. THESE TERMS OF USE GOVERN THE USE OF THE GROTINZ SITE AND APPLY TO ALL INTERNET USERS VISITING THE GROTINZ SITE BY ACCESS OR USING THE GROTINZ SITE IN ANY WAY, INCLUDING USING THE SERVICES AND RESOURCES AVAILABLE OR ENABLED VIA THE GROTINZ SITE (EACH A \"SERVICE\" AND COLLECTIVELY, THE \"SERVICES\"). BY BROWSING THE GROTINZ SITES, YOU REPRESENT THAT (1) YOU HAVE READ, UNDERSTAND, AND AGREE TO BE BOUND BY THE TERMS OF USE, (2) YOU ARE OF LEGAL AGE TO FORM A BINDING CONTRACT WITH Grotinz, AND (3) YOU HAVE THE AUTHORITY TO ENTER INTO THE TERMS OF USE PERSONALLY OR ON BEHALF OF COMPANY YOU REPRESENT, AND TO BIND THAT COMPANY TO THE TERMS OF USE. THE TERM \"YOU\" REFERS TO THE INDIVIDUAL OR LEGAL ENTITY, AS APPLICABLE. IF YOU DO NOT AGREE TO BE BOUND BY THE TERMS OF USE, YOU MAY NOT ACCESS OR USE THIS GROTINZ SITE OR THE SERVICES."
 msgstr "본 약관을 주의 깊게 읽어주시기 바랍니다. 이 이용 약관은 Grotinz 예측 시장 사이트의 사용을 규정하며, 사이트에 접속하거나 서비스를 포함한 모든 기능을 사용하는 모든 인터넷 사용자가 이를 준수해야 합니다. 사이트를 탐색함으로써 귀하는 (1) 약관을 읽고 이해하며 동의하였고, (2) Grotinz 예측 시장과 법적 구속력이 있는 계약을 체결할 법적 연령임을 확인하며, (3) 본인 또는 소속 회사를 대표하여 약관에 동의할 권한이 있음을 보증합니다. '귀하'는 해당 개인 또는 법인을 의미합니다. 약관에 동의하지 않는 경우 본 사이트 및 서비스를 이용할 수 없습니다."
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:186
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:284
-#: components/betPage/SPA/ActiveBet.tsx:424
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:196
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:300
+#: components/betPage/SPA/ActiveBet.tsx:447
 msgid "Please select a betting option"
 msgstr "베팅 옵션을 선택해 주세요"
 
@@ -3314,8 +3348,8 @@ msgstr "잠재 수익"
 msgid "Potential Return"
 msgstr "예상 수익"
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:334
-#: components/betPage/SPA/ActiveBet.tsx:674
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:355
+#: components/betPage/SPA/ActiveBet.tsx:703
 msgid "Potential Winnings"
 msgstr "예상 상금"
 
@@ -3330,7 +3364,7 @@ msgstr "예상 상금"
 msgid "Privacy Policy"
 msgstr "개인정보 처리방침"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:689
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:717
 msgid "Private"
 msgstr "비공개"
 
@@ -3394,7 +3428,7 @@ msgstr "자세한 내용을 제공하세요"
 #~ msgid "Provide sources for the outcome"
 #~ msgstr "결과에 대한 출처를 제공하세요"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:689
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:717
 msgid "Public"
 msgstr "공개"
 
@@ -3586,11 +3620,11 @@ msgstr "해결됨"
 msgid "Resolved"
 msgstr "해결됨"
 
-#: utils/betState.tsx:209
+#: utils/betState.tsx:223
 msgid "Result Complaint period has expired"
 msgstr "결과 이의 제기 기간이 만료되었습니다"
 
-#: components/betPage/SPA/ActiveBet.tsx:596
+#: components/betPage/SPA/ActiveBet.tsx:625
 #: components/betsPlacedPage/Mobile/PollCard.tsx:96
 #: components/betsPlacedPage/PollsTable.tsx:111
 msgid "Result Date"
@@ -3600,7 +3634,7 @@ msgstr "결과 날짜"
 #~ msgid "Result due in"
 #~ msgstr "결과 예정 시간"
 
-#: utils/betState.tsx:217
+#: utils/betState.tsx:231
 msgid "Result has been challenged by a participant"
 msgstr "결과에 참가자가 이의를 제기했습니다"
 
@@ -3609,7 +3643,7 @@ msgstr "결과에 참가자가 이의를 제기했습니다"
 #~ msgstr "결과 입력"
 
 #: components/createBetPage/Main/BetDetails/DateOfBets/index.tsx:27
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:671
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:699
 msgid "Result time"
 msgstr "결과 시간"
 
@@ -3636,7 +3670,7 @@ msgstr "결과 시간이 필요합니다"
 #~ msgid "Retry"
 #~ msgstr "재시도"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:581
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:609
 msgid "Review all bet details"
 msgstr "모든 베팅 세부 정보 검토"
 
@@ -3664,18 +3698,18 @@ msgstr ""
 #~ msgid "Save & exit"
 #~ msgstr "저장 및 종료"
 
-#: components/profileUi/Profile/UserProfile.tsx:202
-#: components/profileUi/Profile/UserProfile.tsx:215
+#: components/profileUi/Profile/UserProfile.tsx:205
+#: components/profileUi/Profile/UserProfile.tsx:218
 msgid "Search"
 msgstr "검색"
 
 #: components/layouts/BetListLayout/betList/THead/Filter/SearchInput.tsx:55
-#: components/profileUi/Profile/UserProfile.tsx:209
+#: components/profileUi/Profile/UserProfile.tsx:212
 msgid "Search..."
 msgstr "검색..."
 
-#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:166
-#: components/betPage/SPA/PredictionHeader.tsx:178
+#: components/betPage/SPA/Mobile/MobilePredictionHeader.tsx:164
+#: components/betPage/SPA/PredictionHeader.tsx:176
 msgid "Sec"
 msgstr "초"
 
@@ -3724,13 +3758,13 @@ msgstr "시간대 선택"
 #~ msgid "Send"
 #~ msgstr "보내기"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:128
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:198
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:129
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:199
 msgid "Sending..."
 msgstr "전송 중..."
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:129
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:199
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:130
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:200
 msgid "Sent!"
 msgstr "전송 완료!"
 
@@ -3869,38 +3903,6 @@ msgstr ""
 msgid "Skipped"
 msgstr ""
 
-#: components/shared/PWA/index.tsx:49
-msgid "Grotinz App"
-msgstr "Grotinz 예측 시장 앱"
-
-#: components/shared/TermsAndConditions.tsx:57
-msgid "Grotinz is a decentralized IPFS and smart contracts-based community deployment of user generated content utilizing the Grotinz smart contracts/tech stack.<0/>Welcome to {domain} (the \"Grotinz Site\"). The Grotinz Site is provided to you subject to the following terms of use conditioned on your acceptance without modification of the terms, conditions, and notices contained herein (the \"Terms\"). Your use of the Grotinz Site constitutes your agreement to all such Terms. Please read these terms carefully and keep a copy of them for your reference. Grotinz makes no money from the Grotinz site, or from the prediction markets created by the users of the Grotinz site."
-msgstr "Grotinz 예측 시장은 Grotinz 예측 시장 스마트 계약 및 기술 스택을 활용하여 사용자 생성 콘텐츠를 배포하는, 분산형 IPFS 및 스마트 계약 기반 커뮤니티입니다.<0/>{domain} (이하 'Grotinz 예측 시장 사이트')에 오신 것을 환영합니다. 본 사이트는 이 약관(이하 '약관')의 수정 없는 수락을 조건으로 제공되며, 사이트 이용은 약관 동의를 의미합니다. 약관을 주의 깊게 읽고 참고용으로 보관하시기 바랍니다. Grotinz 예측 시장은 본 사이트나 사용자들이 생성한 예측 시장에서 어떠한 금전적 수익도 취하지 않습니다."
-
-#: components/shared/TermsAndConditions.tsx:276
-msgid "GROTINZ SITE AND/OR ITS SUPPLIERS MAKE NO REPRESENTATIONS ABOUT THE SUITABILITY, RELIABILITY, AVAILABILITY, TIMELINESS, AND ACCURACY OF THE INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS CONTAINED ON THE D GROTINZ SITE FOR ANY PURPOSE. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, ALL SUCH INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OR CONDITION OF ANY KIND. Grotinz Site AND/OR ITS SUPPLIERS HEREBY DISCLAIM ALL WARRANTIES AND CONDITIONS WITH REGARD TO THIS INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED GRAPHICS, INCLUDING ALL IMPLIED WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT."
-msgstr "Grotinz 예측 시장 사이트 및 그 공급자는 본 사이트에 포함된 정보, 소프트웨어, 제품, 서비스 및 관련 그래픽의 적합성, 신뢰성, 가용성, 적시성 및 정확성에 대해 어떠한 보증도 하지 않습니다. 적용 법률이 허용하는 최대 범위 내에서 모든 정보, 소프트웨어, 제품, 서비스 및 관련 그래픽은 '있는 그대로' 제공되며 어떠한 종류의 보증도 포함하지 않습니다. Grotinz 예측 시장 사이트 및 그 공급자는 상품성, 특정 목적 적합성, 권리 및 비침해를 포함한 모든 묵시적 보증을 포함해 해당 사항에 대한 모든 보증과 조건을 명시적으로 부인합니다."
-
-#: components/shared/TermsAndConditions.tsx:108
-msgid "Grotinz Site do not knowingly collect, either online or offline, personal information from any persons, including those under the age of eighteen. If you are under 18, you may not use the Grotinz Site or enter into a Customer Agreement."
-msgstr "Grotinz 예측 시장 사이트는 온라인 또는 오프라인에서 만 18세 미만을 포함한 어떠한 개인 정보도 고의적으로 수집하지 않습니다. 만 18세 미만인 경우 Grotinz 예측 시장 사이트를 이용하거나 고객 계약을 체결할 수 없습니다."
-
-#: components/shared/TermsAndConditions.tsx:208
-msgid "Grotinz Site may be accessed from countries around the world and may contain references to Services and content that are not available in your country. Grotinz Site make no representations that the Grotinz Site is appropriate or available for use in other locations. Those who access or use the Services or content from other countries do so at their own volition and are responsible for compliance with local law."
-msgstr "Grotinz 예측 시장 사이트는 전 세계 여러 국가에서 접근할 수 있으며 일부 서비스 및 콘텐츠는 귀하의 국가에서 제공되지 않을 수 있습니다. Grotinz 예측 시장 사이트는 다른 지역에서의 적합성 또는 사용 가능성에 대해 어떠한 보증도 하지 않습니다. 다른 국가에서 서비스나 콘텐츠에 접근하거나 사용하는 경우 사용자의 자발적인 판단이며 현지 법률 준수에 대한 책임은 사용자에게 있습니다."
-
-#: components/shared/TermsAndConditions.tsx:358
-msgid "Grotinz Site reserve the right, in its sole discretion, to change the Terms under which Grotinz Site are offered. The most current version of the Terms will supersede all previous versions. Grotinz Site encourage you to periodically review the Terms to stay informed of our updates."
-msgstr "Grotinz 예측 시장 사이트는 단독 재량으로 본 사이트 이용 약관을 변경할 권한이 있습니다. 최신 약관은 이전 모든 버전을 대체합니다. 업데이트 내용을 확인하기 위해 주기적으로 약관을 검토할 것을 권장합니다."
-
-#: components/shared/TermsAndConditions.tsx:306
-msgid "Grotinz Site reserve the right, in their sole discretion, to terminate your access to the Grotinz Site and its related services or any portion thereof at any time, without notice."
-msgstr "Grotinz 예측 시장 사이트는 단독 재량으로 언제든지 통지 없이 귀하의 사이트 및 관련 서비스 접근을 종료할 권한을 보유합니다."
-
-#: components/shared/TermsAndConditions.tsx:370
-msgid "Grotinz Site welcomes your questions or comments regarding the Terms via the flagging mechanism embedded in the Virtual floors"
-msgstr "Grotinz 예측 시장 사이트는 가상 플로어에 내장된 플래깅 메커니즘을 통해 약관에 관한 질문이나 의견을 환영합니다."
-
 #: components/shared/ErrorFallback.tsx:18
 #~ msgid "Something went wrong..."
 #~ msgstr "문제가 발생했습니다..."
@@ -3910,7 +3912,7 @@ msgstr "Grotinz 예측 시장 사이트는 가상 플로어에 내장된 플래�
 #~ msgstr "출처 {0}"
 
 #. placeholder {0}: index + 1
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:686
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:714
 msgid "Source #{0}"
 msgstr "출처 #{0}"
 
@@ -3931,7 +3933,7 @@ msgstr "출처 #{0}"
 msgid "Sources"
 msgstr "출처"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:683
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:711
 msgid "SOURCES & VISIBILITY"
 msgstr "출처 및 가시성"
 
@@ -3966,12 +3968,12 @@ msgstr ""
 #~ msgstr "시작 포트"
 
 #: components/createBetPage/Main/BetOptionDetails/StartingPot.tsx:15
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:655
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:683
 msgid "Starting pot (optional)"
 msgstr "시작 금액 (선택 사항)"
 
 #. placeholder {0}: startingPot.toFixed(2)
-#: components/betPage/SPA/ActiveBet.tsx:587
+#: components/betPage/SPA/ActiveBet.tsx:616
 msgid "Starting Pot {0} {paymentTokenSymbol}"
 msgstr "시작 금액 {0} {paymentTokenSymbol}"
 
@@ -3993,8 +3995,8 @@ msgstr "시작 금액은 0보다 작을 수 없습니다"
 msgid "Status"
 msgstr "상태"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:104
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:173
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:105
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:174
 msgid "Stay Updated!"
 msgstr "최신 소식 받기!"
 
@@ -4006,15 +4008,11 @@ msgstr ""
 #~ msgid "Story URL"
 #~ msgstr "스토리 URL"
 
-#: components/betsPlacedPage/SourceFilterTabs.tsx:11
-#~ msgid "STPM"
-#~ msgstr ""
-
 #: components/layouts/BetListLayout/betList/THead/Filter/Categories/Category.tsx:77
 msgid "Subcategories"
 msgstr "하위 카테고리"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:614
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:642
 msgid "Subcategory"
 msgstr "하위 카테고리"
 
@@ -4030,8 +4028,8 @@ msgstr ""
 #~ msgid "submissions"
 #~ msgstr "제출물"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:130
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:200
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:131
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:201
 msgid "Submit"
 msgstr "제출"
 
@@ -4113,7 +4111,7 @@ msgstr "표시된 %는 각 베팅 옵션의 상대적인 인기 정도를 나타
 #~ "                             If you disagree with this result, please suggest the correct result below."
 #~ msgstr "베트 생성자가 결과를 설정했습니다.\\n                             이 결과에 동의하지 않으시면 아래에 올바른 결과를 제안해 주세요."
 
-#: utils/betState.tsx:132
+#: utils/betState.tsx:136
 msgid "The bet was flagged"
 msgstr "베팅이 신고되었습니다"
 
@@ -4128,6 +4126,10 @@ msgstr "이벤트 설명은 150자 이하여야 합니다."
 #: components/createBetPage/Main/make-prediction/EventInformation/index.tsx:85
 msgid "The event title must be 32 characters or less."
 msgstr "이벤트 제목은 32자 이하여야 합니다."
+
+#: components/shared/TermsAndConditions.tsx:133
+msgid "The Grotinz Site may contain links to other websites (\"Linked Sites\"). The Linked Sites are not under the control of Grotinz or Grotinz Site and are not responsible for the contents of any Linked Site, including without limitation any link contained in a Linked Site, or any changes or updates to a Linked Site. When you click on a link to a Linked Site, we may not warn you that you have left the Grotinz Site and are subject to the terms and conditions (including privacy policies) of another website or destination. Grotinz Site is providing these links to you only as a convenience, and the inclusion of any link does not imply endorsement by Grotinz Site of the site or any association with its operators. You use the Linked Sites at your own risk. When you leave the Grotinz Site, our Terms and policies no longer govern. You should review applicable terms and policies, including privacy and data gathering practices, of the Linked Sites, and should make whatever investigation you feel necessary or appropriate before proceeding with any transaction with any third party."
+msgstr "Grotinz 예측 시장 사이트에는 다른 웹사이트(\"링크된 사이트\")로 연결되는 링크가 포함될 수 있습니다. 링크된 사이트들은 Grotinz 예측 시장 또는 본 사이트의 통제를 받지 않으며, 해당 사이트 내용이나 링크, 변경사항에 대해 책임지지 않습니다. 링크를 클릭하면 귀하는 본 사이트를 떠나 다른 사이트의 이용 약관(개인정보 보호 정책 포함)이 적용됨을 인지해야 합니다. 링크는 편의를 위해 제공되며, 본 사이트가 해당 사이트를 보증하거나 운영자와 관련 있음을 의미하지 않습니다. 링크된 사이트 이용은 사용자 책임이며, 귀하가 본 사이트를 떠나면 본 사이트의 약관과 정책은 더 이상 적용되지 않습니다. 해당 사이트의 약관과 정책을 충분히 검토하시고, 타인과 거래 시 필요한 조사를 진행하시기 바랍니다."
 
 #: components/shared/TermsAndConditions.tsx:268
 msgid "THE INFORMATION, SOFTWARE, PRODUCTS, AND SERVICES INCLUDED IN OR AVAILABLE THROUGH THE GROTINZ SITE MAY INCLUDE INACCURACIES OR TYPOGRAPHICAL ERRORS. CHANGES ARE PERIODICALLY ADDED TO THE INFORMATION HEREIN. Grotinz Site AND/OR ITS SUPPLIERS MAY MAKE IMPROVEMENTS AND/OR CHANGES IN THE GROTINZ SITE AT ANY TIME."
@@ -4150,10 +4152,6 @@ msgstr "방이 생성되었습니다"
 msgid "The size of the bets (Optional)"
 msgstr "베팅 금액 크기 (선택 사항)"
 
-#: components/shared/TermsAndConditions.tsx:133
-msgid "The Grotinz Site may contain links to other websites (\"Linked Sites\"). The Linked Sites are not under the control of Grotinz or Grotinz Site and are not responsible for the contents of any Linked Site, including without limitation any link contained in a Linked Site, or any changes or updates to a Linked Site. When you click on a link to a Linked Site, we may not warn you that you have left the Grotinz Site and are subject to the terms and conditions (including privacy policies) of another website or destination. Grotinz Site is providing these links to you only as a convenience, and the inclusion of any link does not imply endorsement by Grotinz Site of the site or any association with its operators. You use the Linked Sites at your own risk. When you leave the Grotinz Site, our Terms and policies no longer govern. You should review applicable terms and policies, including privacy and data gathering practices, of the Linked Sites, and should make whatever investigation you feel necessary or appropriate before proceeding with any transaction with any third party."
-msgstr "Grotinz 예측 시장 사이트에는 다른 웹사이트(\"링크된 사이트\")로 연결되는 링크가 포함될 수 있습니다. 링크된 사이트들은 Grotinz 예측 시장 또는 본 사이트의 통제를 받지 않으며, 해당 사이트 내용이나 링크, 변경사항에 대해 책임지지 않습니다. 링크를 클릭하면 귀하는 본 사이트를 떠나 다른 사이트의 이용 약관(개인정보 보호 정책 포함)이 적용됨을 인지해야 합니다. 링크는 편의를 위해 제공되며, 본 사이트가 해당 사이트를 보증하거나 운영자와 관련 있음을 의미하지 않습니다. 링크된 사이트 이용은 사용자 책임이며, 귀하가 본 사이트를 떠나면 본 사이트의 약관과 정책은 더 이상 적용되지 않습니다. 해당 사이트의 약관과 정책을 충분히 검토하시고, 타인과 거래 시 필요한 조사를 진행하시기 바랍니다."
-
 #: components/shared/TermsAndConditions.tsx:346
 msgid "The Terms, and your rights and obligations hereunder, may not be assigned, subcontracted, delegated or otherwise transferred by you without prior written consent from Grotinz Site, and any attempted assignment, subcontract, delegation, or transfer in violation of the foregoing will be null and void."
 msgstr "본 약관 및 이에 따른 귀하의 권리와 의무는 Grotinz 예측 시장 사이트의 사전 서면 동의 없이 양도, 하도급, 위임 또는 기타 방법으로 이전할 수 없으며, 이를 위반한 모든 시도는 무효입니다."
@@ -4162,11 +4160,11 @@ msgstr "본 약관 및 이에 따른 귀하의 권리와 의무는 Grotinz 예�
 msgid "The url for bet video must be a valid URL"
 msgstr "베팅 영상 URL은 유효한 URL이어야 합니다"
 
-#: utils/betState.tsx:138
+#: utils/betState.tsx:142
 msgid "There were no winners"
 msgstr "승자가 없습니다"
 
-#: utils/betState.tsx:148
+#: utils/betState.tsx:152
 msgid "There weren’t bets on at least two outcomes"
 msgstr "최소 두 가지 결과에 대한 베팅이 없습니다"
 
@@ -4187,7 +4185,7 @@ msgstr ""
 "이는 마지막 베트와 비교한 상대적 수익 측면에서의 초기 베팅 이점입니다.\\n                  베팅이 빠를수록 수익이 더 높아집니다(정답일 경우).이는 마지막 베팅에 비해 상대적인 수익 측면에서의 조기 베팅 이점을 의미합니다.\n"
 "더 일찍 베팅할수록 정답일 경우 더 높은 수익을 얻을 수 있습니다."
 
-#: components/betPage/SPA/ActiveBet.tsx:578
+#: components/betPage/SPA/ActiveBet.tsx:607
 msgid "This is the hosting fee charged on this prediction market by the market owner."
 msgstr "이는 시장 소유자가 이 예측 시장에 부과하는 호스팅 수수료입니다."
 
@@ -4203,7 +4201,7 @@ msgstr "이는 시장 소유자가 이 예측 시장에 부과하는 호스팅 �
 #~ msgid "This outcome is missing trading data. Try again later."
 #~ msgstr ""
 
-#: components/betPage/SPA/ActiveBet.tsx:700
+#: components/betPage/SPA/ActiveBet.tsx:729
 msgid "This shows your early betting advantage. The higher the Booster, the greater your potential return compared to later bets. The earlier you bet, the higher your reward if you're correct. View Help Center for more info"
 msgstr "이것은 당신의 초기 베팅 우위를 보여줍니다. 부스터가 높을수록, 나중 베팅에 비해 잠재적 수익이 더 큽니다. 더 일찍 베팅할수록, 정답일 경우 보상이 더 높아집니다. 자세한 정보는 도움말 센터를 확인하세요."
 
@@ -4237,7 +4235,7 @@ msgstr "시간대"
 msgid "Timestamp"
 msgstr "타임스탬프"
 
-#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:665
+#: components/createBetPage/Main/make-prediction/ReviewDetails/BetReviewDetails.tsx:693
 msgid "Timezone"
 msgstr "시간대"
 
@@ -4384,7 +4382,7 @@ msgstr ""
 msgid "Transaction history"
 msgstr "거래 내역"
 
-#: components/betPage/SPA/ActiveBet.tsx:258
+#: components/betPage/SPA/ActiveBet.tsx:271
 msgid "Transaction mined successfully"
 msgstr "거래가 성공적으로 채굴되었습니다"
 
@@ -4434,8 +4432,8 @@ msgstr "토큰 전송"
 msgid "Try again"
 msgstr "다시 시도"
 
-#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:130
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:200
+#: components/layouts/GlobalLayout/Navbar/Desktop/index.tsx:131
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarHeader.tsx:201
 msgid "Try Again"
 msgstr "다시 시도"
 
@@ -4480,12 +4478,21 @@ msgstr "현재 지원되는 결제 수단을 가져올 수 없습니다"
 msgid "Unable to load on-chain protocol parameters. Check your RPC connection and try Refresh."
 msgstr ""
 
-#: components/betPage/SPA/ActiveBet.tsx:257
+#: components/betPage/SPA/ActiveBet.tsx:270
 msgid "Unable to mined transaction"
 msgstr "거래 채굴 불가"
 
+#. placeholder {0}: paymentTokenLabel(chosenBet.virtualMarket.paymentToken.symbol, chosenBet.virtualMarket.paymentToken.address)
+#. placeholder {0}: paymentTokenLabel(paymentToken.symbol, paymentToken.address)
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:254
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:310
+#: components/betPage/SPA/ActiveBet.tsx:399
+#: components/betPage/SPA/ActiveBet.tsx:454
+msgid "Unable to read {0} balance"
+msgstr ""
+
 #: components/layouts/BetListLayout/betList/THead/Filter/PaidStatus.tsx:57
-#: components/profileUi/Profile/UserProfile.tsx:308
+#: components/profileUi/Profile/UserProfile.tsx:311
 msgid "Unclaimed"
 msgstr "미청구"
 
@@ -4498,8 +4505,12 @@ msgstr "미청구"
 #~ msgstr "미수령:"
 
 #: utils/betState.tsx:217
-msgid "Under admin review"
-msgstr "관리자 검토 중"
+#~ msgid "Under admin review"
+#~ msgstr "관리자 검토 중"
+
+#: utils/betState.tsx:231
+msgid "Under AI review"
+msgstr ""
 
 #: components/layouts/GlobalLayout/WalletSanctionedModal.tsx:246
 msgid "Unfortunately your wallet address is in the sanctions list and can not be used in DD app."
@@ -4672,11 +4683,11 @@ msgstr "익스플로러에서 보기"
 msgid "View on Uniswap"
 msgstr ""
 
-#: components/shared/ConnectWallet/index.tsx:40
+#: components/shared/ConnectWallet/index.tsx:39
 msgid "View Only Mode"
 msgstr "읽기 전용 모드"
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:175
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:185
 msgid "View Transaction"
 msgstr "거래 보기"
 
@@ -4724,20 +4735,26 @@ msgstr ""
 #~ msgid "VS"
 #~ msgstr "대"
 
-#: utils/betState.tsx:169
+#: utils/betState.tsx:173
 msgid "Waiting for the Bet creator to input result"
 msgstr "베팅 생성자가 결과 입력을 기다리는 중입니다"
 
-#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarFooter/WalletMobile.tsx:37
+#: components/layouts/GlobalLayout/Navbar/Mobile/MobileNavbarFooter/WalletMobile.tsx:38
 msgid "Wallet"
 msgstr "지갑"
 
-#. placeholder {0}: nativeTokenBalance.data?.symbol
-#. placeholder {0}: paymentToken?.symbol
 #: components/shared/ConnectWallet/ConnectWalletModal/Connected/WalletBalance.tsx:55
 #: components/shared/ConnectWallet/ConnectWalletModal/Connected/WalletBalance.tsx:68
-msgid "Wallet Balance: {0}"
-msgstr "지갑 잔액: {0}"
+#~ msgid "Wallet Balance: {0}"
+#~ msgstr "지갑 잔액: {0}"
+
+#: components/shared/ConnectWallet/ConnectWalletModal/Connected/WalletBalance.tsx:62
+msgid "Wallet Balance: {gasLabel}"
+msgstr ""
+
+#: components/shared/ConnectWallet/ConnectWalletModal/Connected/WalletBalance.tsx:77
+msgid "Wallet Balance: {paymentLabel}"
+msgstr ""
 
 #: components/shared/ConnectWallet/ConnectWalletModal/Connected/MagicWallet.tsx:19
 msgid "Wallet Info"
@@ -4839,9 +4856,9 @@ msgstr "귀하는 커뮤니티 및 관리자가 주도하는 베팅 해결 메�
 msgid "You agree to indemnify, defend and hold harmless Grotinz Site , its officers, directors, employees, agents and third parties, at all times and in all situations, for any losses, costs, liabilities and expenses (including reasonable attorneys' fees) relating to or arising out of your use of or inability to use the Grotinz Site and its services, any postings or submissions made by you or other users, your violation of any terms of this Agreement or your violation of any rights, including intellectual property rights, of a third party, or your violation of any applicable laws, rules or regulations. Grotinz Site reserve the right, at its own cost, to assume the exclusive defense and control of any matter otherwise subject to indemnification by you, in which event you will fully cooperate with Grotinz Site in asserting any available defenses."
 msgstr "귀하는 Grotinz 예측 시장 사이트 및 임원, 이사, 직원, 대리인 및 제3자를 면책하고 방어하며 책임을 지지 않도록 동의합니다. 이는 귀하의 사이트 및 서비스 이용 또는 미이용, 귀하 또는 다른 사용자가 게시하거나 제출한 내용, 본 계약 조건 위반, 제3자의 권리(지적 재산권 포함) 침해 또는 관련 법률·규정 위반 등에 따른 손실, 비용, 책임 및 지출(합리적 변호사 비용 포함)을 포함합니다. Grotinz 예측 시장 사이트는 본인의 비용으로 어떠한 면책 대상 사건에 대해 독점적 방어 및 통제를 할 권리를 보유하며, 귀하는 그러한 방어에 전적으로 협력해야 합니다."
 
-#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:192
+#: components/betPage/shared/BettingBox/ActiveBet/Body.tsx:202
 #: components/betPage/shared/BettingBox/ClaimableBet/Body.tsx:112
-#: components/betPage/SPA/ActiveBet.tsx:333
+#: components/betPage/SPA/ActiveBet.tsx:350
 msgid "You appear to be located in a restricted jurisdiction, therefore you cannot bet here. Please refer to our <0>Terms and Conditions</0> for more information."
 msgstr "현재 귀하의 위치는 제한된 관할 지역으로 확인되어 이곳에서 베팅할 수 없습니다. 자세한 내용은 <0>이용약관</0>을 참조해 주세요."
 

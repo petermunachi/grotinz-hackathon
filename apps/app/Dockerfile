@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.6
 #
-# Multi-stage build for stpm-app (Next.js 13, pages router).
+# Multi-stage build for grotinz-app (Next.js 13, pages router).
 # Coolify uses this Dockerfile instead of Nixpacks when present.
 #
 # Note: only package.json + yarn.lock are copied for install so .yarnrc

@@ -43,7 +43,7 @@ Markets can be resolved by the Gemini resolver, but disputes still end in admin 
 
 ## Affected packages
 
-- [x] `packages/stpm-contracts`
+- [x] `apps/grotinz-contracts`
 - [x] `apps/resolver-agent` — challenge evidence route
 - [x] `apps/checker-agent` — new
 - [x] `apps/app` — challenge UX

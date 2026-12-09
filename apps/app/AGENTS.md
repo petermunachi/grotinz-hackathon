@@ -11,7 +11,7 @@ pnpm install
 pnpm --filter grotinz-app build
 ```
 
-`@stpm/contracts` resolves from `apps/stpm-contracts` (vendored ABIs/types). Point `PLATFORM_CONTRACT_ADDRESS` / `GRAPHQL_QUERIES_URL` at the Arc demo deploy. GraphQL types regenerate on `pnpm dev` via `predev` → `graphql-codegen`.
+`@grotinz/contracts` resolves from `apps/grotinz-contracts` (vendored ABIs/types). Point `PLATFORM_CONTRACT_ADDRESS` / `GRAPHQL_QUERIES_URL` at the Arc demo deploy. GraphQL types regenerate on `pnpm dev` via `predev` → `graphql-codegen`.
 
 ## Networks (local + ARC)
 

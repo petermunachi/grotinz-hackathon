@@ -32,7 +32,7 @@ Do not start Wave C until Waves A–B are green.
 - Full native fees in v1; on Arc `buybackUsdc` may be `NATIVE_TOKEN` (1:1, no swap).
 - EIP-170: library-first; if MOM runtime bytecode > `24576`, split manager (same sentinel API).
 - Do **not** commit unless the user explicitly asks; skip commit steps otherwise.
-- Work in submodules: contracts in `packages/stpm-contracts`, app in `apps/app`.
+- Work in submodules: contracts in `apps/grotinz-contracts`, app in `apps/app`.
 - Package manager: pnpm; Node 22.18.0.
 - Never commit secrets.
 
@@ -42,9 +42,9 @@ Do not start Wave C until Waves A–B are green.
 
 | Path | Responsibility |
 |------|----------------|
-| `packages/stpm-contracts/platform/contracts/library/PaymentAssetLib.sol` | `NATIVE_TOKEN`, `isNative`, `pull`, `push` |
-| `packages/stpm-contracts/platform/test/unit-test/PaymentAssetLib.test.ts` | Lib unit tests (via harness) |
-| `packages/stpm-contracts/platform/contracts/dev/test/PaymentAssetLibHarness.sol` | Expose lib for Hardhat |
+| `apps/grotinz-contracts/platform/contracts/library/PaymentAssetLib.sol` | `NATIVE_TOKEN`, `isNative`, `pull`, `push` |
+| `apps/grotinz-contracts/platform/test/unit-test/PaymentAssetLib.test.ts` | Lib unit tests (via harness) |
+| `apps/grotinz-contracts/platform/contracts/dev/test/PaymentAssetLibHarness.sol` | Expose lib for Hardhat |
 | `MarketCore.sol` | Whitelist + create/commit/claim/fees via lib; payable |
 | `MarketOutcomeOracle.sol` | Native bond pull/push |
 | `library/VirtualMarkets.sol` | Refunds via lib |
@@ -64,9 +64,9 @@ Do not start Wave C until Waves A–B are green.
 ### Task 1: PaymentAssetLib + harness + unit tests (TDD)
 
 **Files:**
-- Create: `packages/stpm-contracts/platform/contracts/library/PaymentAssetLib.sol`
-- Create: `packages/stpm-contracts/platform/contracts/dev/test/PaymentAssetLibHarness.sol`
-- Create: `packages/stpm-contracts/platform/test/unit-test/PaymentAssetLib.test.ts`
+- Create: `apps/grotinz-contracts/platform/contracts/library/PaymentAssetLib.sol`
+- Create: `apps/grotinz-contracts/platform/contracts/dev/test/PaymentAssetLibHarness.sol`
+- Create: `apps/grotinz-contracts/platform/test/unit-test/PaymentAssetLib.test.ts`
 - Modify: Hardhat compile path already includes `contracts/`
 
 **Interfaces:**
@@ -92,7 +92,7 @@ library PaymentAssetLib {
 - [ ] **Step 2: Run tests — expect FAIL** (lib/harness missing)
 
 ```bash
-pnpm --filter @stpm/contracts test -- --grep PaymentAssetLib
+pnpm --filter @grotinz/contracts test -- --grep PaymentAssetLib
 ```
 
 - [ ] **Step 3: Implement library + harness** (minimal)
@@ -106,7 +106,7 @@ ERC-20: `SafeERC20Upgradeable` transferFrom/transfer; if `msg.value != 0` revert
 - [ ] **Step 5: Commit** (only if user asked)
 
 ```bash
-cd packages/stpm-contracts
+cd apps/grotinz-contracts
 git add platform/contracts/library/PaymentAssetLib.sol platform/contracts/dev/test/PaymentAssetLibHarness.sol platform/test/unit-test/PaymentAssetLib.test.ts
 git commit -m "$(cat <<'EOF'
 feat: add PaymentAssetLib for native and ERC-20 asset moves
@@ -137,7 +137,7 @@ EOF
 
 ```bash
 pnpm contracts:build
-pnpm --filter @stpm/contracts test -- --grep "NativePayment|CreateVirtual|commit"
+pnpm --filter @grotinz/contracts test -- --grep "NativePayment|CreateVirtual|commit"
 ```
 
 - [ ] **Step 4: Commit** (if asked)
@@ -176,7 +176,7 @@ pnpm --filter @stpm/contracts test -- --grep "NativePayment|CreateVirtual|commit
 ### Task 5: Bytecode size gate
 
 **Files:**
-- Create: `packages/stpm-contracts/platform/scripts/checkMomSize.ts` (or extend existing size tooling)
+- Create: `apps/grotinz-contracts/platform/scripts/checkMomSize.ts` (or extend existing size tooling)
 - Modify: `package.json` script `check:mom-size`
 
 - [ ] **Step 1:** After `pnpm contracts:build`, read MOM artifact `deployedBytecode` length/2 ≤ 24576
@@ -184,7 +184,7 @@ pnpm --filter @stpm/contracts test -- --grep "NativePayment|CreateVirtual|commit
 - [ ] **Step 3:** Document measured size in task report
 
 ```bash
-pnpm --filter @stpm/contracts exec hardhat run scripts/checkMomSize.ts
+pnpm --filter @grotinz/contracts exec hardhat run scripts/checkMomSize.ts
 ```
 
 ---
@@ -277,8 +277,8 @@ export function isNativePaymentToken(address?: string): boolean {
 
 ```bash
 pnpm contracts:build
-pnpm --filter @stpm/contracts test
-pnpm --filter @stpm/contracts exec hardhat run scripts/checkMomSize.ts
+pnpm --filter @grotinz/contracts test
+pnpm --filter @grotinz/contracts exec hardhat run scripts/checkMomSize.ts
 pnpm --filter grotinz-app exec jest tests/nativeAsset.test.ts
 pnpm --filter grotinz-app exec tsc --noEmit
 ```

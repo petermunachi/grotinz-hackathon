@@ -17,9 +17,7 @@
     "pre-build": "tsc --noEmit && rimraf build",
     "format": "prettier --write . && rimraf build",
     "show-lint-error": "npx eslint . --quiet",
-    "prepare": "husky install",
     "vapid": "web-push generate-vapid-keys",
-    "configure-husky": "npx husky install && npx husky add .husky/pre-commit \"npx --no-install lint-staged\" && npx husky add .husky/pre-push \"npx --no-install tsc --noEmit\"",
     "extract": "lingui extract",
     "compile": "lingui compile"
   },
@@ -110,7 +108,7 @@
     "viem": "~2.58.1",
     "wagmi": "^3.7.11",
     "yup": "^1.0.0",
-    "@stpm/contracts": "workspace:*"
+    "@grotinz/contracts": "workspace:*"
   },
   "devDependencies": {
     "@babel/core": "^7.20.12",

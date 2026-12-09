@@ -24,7 +24,7 @@ What and why (1–3 sentences).
 - [ ] apps/app
 - [ ] apps/bot-frontend
 - [ ] apps/bot-backend
-- [ ] packages/stpm-contracts
+- [ ] apps/grotinz-contracts
 
 ## Plan
 1. …

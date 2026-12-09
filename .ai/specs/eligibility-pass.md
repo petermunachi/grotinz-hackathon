@@ -26,7 +26,7 @@ Anyone can call `createVirtualMarket`, `commitToVirtualMarket`, and `challengeSe
 | Concordium Credential Verification Service | Official Docker image; creates VPRs, verifies VPs, anchors VRA/VAA on Concordium |
 | `apps/verify-backend` | **New** Express service: orchestrates Verify & Access + binds ETH wallet → issues EIP-712 pass |
 | `apps/app` | `@concordium/verification-web-ui` + Reown/WalletConnect → then attach pass to gated txs |
-| `packages/stpm-contracts` | Verify pass on create / commit / challenge; admin-set signer |
+| `apps/grotinz-contracts` | Verify pass on create / commit / challenge; admin-set signer |
 | `apps/bot-backend` | **Not used** |
 
 Demo path: user proves age + denylist country via Concordium ID wallet (ZK) → verifier returns verified → Concordium account ownership signature → SIWE binds ETH address on ARC (`5042002`) → verify-backend signs pass → gated create/bet/challenge → ETH contract recovers signer.
@@ -62,7 +62,7 @@ Demo path: user proves age + denylist country via Concordium ID wallet (ZK) → 
 ## Affected packages
 
 - [x] `apps/verify-backend` — **new**; pass issuer + Verify & Access orchestration
-- [x] `packages/stpm-contracts` — on-chain pass verify + ABI change for gated fns
+- [x] `apps/grotinz-contracts` — on-chain pass verify + ABI change for gated fns
 - [x] `apps/app` — Verify & Access UI + attach pass to txs
 - [x] `grotinz-hackathon` parent — compose/Docker for credential-verification-service, env docs
 - [ ] `apps/bot-frontend` — none
@@ -251,7 +251,7 @@ Rate-limit create/verify/ownership/pass per IP + ETH wallet + Concordium account
 
 Anchor cost note (how-to): ~€0.02 per VRA/VAA; keep CCD on the verifier account or verifications halt.
 
-## Contract changes (`packages/stpm-contracts`)
+## Contract changes (`apps/grotinz-contracts`)
 
 Unchanged intent from prior draft:
 
@@ -364,7 +364,7 @@ docker compose -f infra/docker-compose.concordium-verifier.yml up -d
 curl -s http://localhost:8000/health
 
 pnpm --filter @grotinz/verify-backend build
-pnpm --filter @stpm/contracts test
+pnpm --filter @grotinz/contracts test
 pnpm contracts:build
 pnpm --filter grotinz-app build
 pnpm lint
@@ -385,7 +385,7 @@ Manual demo:
 |-------|--------|
 | Credential Verification Service | **Separate Coolify service**; CCD-funded `private.export`; ports 8000/8001 |
 | `apps/verify-backend` | **Separate Coolify service**; `VERIFIER_SERVICE_URL` points at verifier Coolify URL |
-| Contracts | Deploy/target **ARC testnet `5042002`**; `packages/stpm-contracts` submodule → bump parent pointer |
+| Contracts | Deploy/target **ARC testnet `5042002`**; `apps/grotinz-contracts` submodule → bump parent pointer |
 | `apps/app` | Submodule → bump parent pointer; wagmi/chain config includes ARC `5042002` |
 | Secrets | ETH signer key, CCD export, WalletConnect Project ID — env only per Coolify service |
 

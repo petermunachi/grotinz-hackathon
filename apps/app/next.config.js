@@ -67,7 +67,7 @@ const nextConfig = {
   reactStrictMode: true,
   trailingSlash: false,
   output: "standalone",
-  transpilePackages: ["@stpm/contracts", "@concordium/verification-web-ui"],
+  transpilePackages: ["@grotinz/contracts", "@concordium/verification-web-ui"],
   env: envVariables,
   distDir: "build",
   experimental: {

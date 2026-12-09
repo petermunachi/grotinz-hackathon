@@ -16,7 +16,7 @@
 | `apps/verify-backend` | `@grotinz/verify-backend` |
 | `apps/resolver-agent` | `@grotinz/resolver-agent` |
 | `apps/checker-agent` | `@grotinz/checker-agent` |
-| `apps/stpm-contracts` | `@stpm/contracts` |
+| `apps/grotinz-contracts` | `@grotinz/contracts` |
 
 ## Docker / deploy
 

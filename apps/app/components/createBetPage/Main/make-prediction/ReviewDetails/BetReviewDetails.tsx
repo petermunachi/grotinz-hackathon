@@ -1,10 +1,10 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { shallowEqual } from 'react-redux';
 import { toast } from 'react-toastify';
+import { encodeVirtualMarketMetadata, MarketOperationsManager__factory, RoomEventInfo, VirtualMarketCreationParamsStruct } from '@grotinz/contracts/contracts';
+import { encodeExtraData } from '@grotinz/contracts/graph';
+import { validateRoomEventInfo } from '@grotinz/contracts/metadata';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { encodeVirtualMarketMetadata, MarketOperationsManager__factory, RoomEventInfo, VirtualMarketCreationParamsStruct } from '@stpm/contracts/contracts';
-import { encodeExtraData } from '@stpm/contracts/graph';
-import { validateRoomEventInfo } from '@stpm/contracts/metadata';
 import assert from 'assert';
 import networkConfig from 'config/networkConfig';
 import { useEthersSigner } from 'connectors/ethers';

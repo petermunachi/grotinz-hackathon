@@ -1,5 +1,5 @@
 {
-  "name": "@stpm/contracts",
+  "name": "@grotinz/contracts",
   "version": "0.1.0",
   "private": true,
   "description": "Vendored ABI/types bindings for Grotinz (no Solidity sources)",

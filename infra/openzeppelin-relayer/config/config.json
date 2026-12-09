@@ -1,11 +1,11 @@
 {
   "relayers": [
     {
-      "id": "stpm-polygon",
-      "name": "STPM Polygon",
+      "id": "grotinz-polygon",
+      "name": "Grotinz Polygon",
       "network": "polygon",
       "paused": false,
-      "notification_id": "stpm-webhook",
+      "notification_id": "grotinz-webhook",
       "signer_id": "local-dev-signer",
       "network_type": "evm",
       "policies": {
@@ -18,9 +18,9 @@
   ],
   "notifications": [
     {
-      "id": "stpm-webhook",
+      "id": "grotinz-webhook",
       "type": "webhook",
-      "url": "http://127.0.0.1:65534/stpm-webhook",
+      "url": "http://127.0.0.1:65534/grotinz-webhook",
       "signing_key": {
         "type": "env",
         "value": "WEBHOOK_SIGNING_KEY"

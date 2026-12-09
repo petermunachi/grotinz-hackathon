@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import useResponsive from "hooks/useResponsive";
 import { useAppDispatch, useAppSelector } from "redux/store";
-import { isCorrectNetwork } from "utils/helpers";
 import SwiperCore from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { isCorrectNetwork } from "utils/helpers";
 import { useAccount } from "wagmi";
 
 import { setStep } from "../../createBetPage/ducks";

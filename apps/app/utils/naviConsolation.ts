@@ -1,4 +1,4 @@
-import { VirtualMarketStateEnum } from "@stpm/contracts/graph";
+import { VirtualMarketStateEnum } from "@grotinz/contracts/graph";
 
 import { VirtualMarketI } from "components/shared/Types.type";
 

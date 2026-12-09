@@ -1,7 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import mainClient from 'config/apolloConfig';
 import client, { isProfileSubgraphConfigured } from 'config/apolloConfig-profile';
-import { ipfsHttpUrl } from 'utils/helpers';
 import {
   ALL_PROFILE_SUBMISSIONS_QUERY,
   GLOBAL_STATISTICS_QUERY,
@@ -13,6 +12,7 @@ import {
   USER_PROFILE_QUERY,
   USER_PROFILE_SIMPLE_QUERY,
 } from 'graphql/queries';
+import { ipfsHttpUrl } from 'utils/helpers';
 
 import {
   fetchGlobalStatsFailure,

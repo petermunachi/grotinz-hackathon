@@ -1,4 +1,4 @@
-import { MarketOperationsManager__factory as PayableMarketOperationsManager__factory } from "@stpm/contracts/contracts";
+import { MarketOperationsManager__factory as PayableMarketOperationsManager__factory } from "@grotinz/contracts/contracts";
 import networkConfig from "config/networkConfig";
 import { BigNumber, Contract, Signer } from "ethers";
 import { MarketOperationsManager__factory, MarketReferralModule__factory, VirtualMarketCreationParamsStruct } from "lib/contracts";

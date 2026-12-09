@@ -25,7 +25,7 @@ Users must re-run Concordium ID + SIWE whenever the in-memory EIP-712 pass cache
 
 ## Affected packages
 
-- [x] `packages/stpm-contracts` — EligibilityGate, EligibilityPassLib usage, tests, subgraph
+- [x] `apps/grotinz-contracts` — EligibilityGate, EligibilityPassLib usage, tests, subgraph
 - [x] `apps/app` — `useEligibilityPass`, create/bet/challenge call sites, GraphQL query
 - [ ] `apps/bot-frontend` / `apps/bot-backend` — no
 - [ ] `apps/verify-backend` — still issues pass for **first** verify only; no registry there
@@ -107,7 +107,7 @@ create / bet / challenge:
 - Contract unit tests: first tx with valid pass registers; second tx with empty pass succeeds; unregistered + bad pass reverts; revoke then requires pass again
 - Subgraph build/codegen
 - App: GraphQL query + ensure path unit/integration as existing patterns allow
-- `pnpm contracts:build && pnpm --filter @stpm/contracts test` (+ app lint/typecheck as needed)
+- `pnpm contracts:build && pnpm --filter @grotinz/contracts test` (+ app lint/typecheck as needed)
 
 ## Rollout
 

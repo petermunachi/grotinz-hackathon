@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { fetchChallengeEvidenceReceipt } from "lib/challenge/anchorEvidence";
 import { shallowEqual } from "react-redux";
+import { fetchChallengeEvidenceReceipt } from "lib/challenge/anchorEvidence";
 import { useAppSelector } from "redux/store";
 
 import BetBy from "./shared/BetBy";
